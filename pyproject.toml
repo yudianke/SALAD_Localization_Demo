@@ -1,0 +1,35 @@
+[project]
+name = "salad-localization-demo"
+version = "0.1.0"
+description = "Creative-2 visual localization demo"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "opencv-python>=4.9,<5",
+    "lightglue",
+    "torch==2.8.0+cu128",
+    "torchvision==0.23.0+cu128",
+    "pytorch-lightning>=2.5,<3",
+    "pytorch-metric-learning>=2.8,<3",
+    "numpy>=1.26,<3",
+    "pillow>=10,<13",
+]
+
+[project.optional-dependencies]
+netvlad = ["hloc"]
+demo = ["streamlit>=1.55,<2"]
+
+[tool.uv]
+# hloc also requests LightGlue from GitHub. Use the existing pin for both.
+override-dependencies = ["lightglue @ git+https://github.com/cvg/LightGlue.git@746fac2c042e05d1865315b1413419f1c1e7ba55"]
+
+[tool.uv.sources]
+hloc = { git = "https://github.com/cvg/Hierarchical-Localization.git", rev = "c13273bd0ecc2917a35910fd843712a1c6243193" }
+lightglue = { git = "https://github.com/cvg/LightGlue.git", rev = "746fac2c042e05d1865315b1413419f1c1e7ba55" }
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

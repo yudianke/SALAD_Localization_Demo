@@ -1,0 +1,98 @@
+{
+  "query": "C:\\Users\\levis\\OneDrive\\Desktop\\SALAD_Localization_Demo\\data\\prepared\\query\\frame_000000.jpg",
+  "top_k": 5,
+  "max_keypoints": 2048,
+  "ransac": {
+    "threshold_px": 2.0,
+    "confidence": 0.999,
+    "min_inliers": 30,
+    "min_inlier_ratio": 0.3,
+    "max_iterations": 50000
+  },
+  "selected": {
+    "frame_index": 0,
+    "image": "database/frame_000000.jpg",
+    "salad_rank": 2,
+    "similarity": 0.2829994261264801,
+    "total_matches": 194,
+    "inlier_count": 90,
+    "inlier_ratio": 0.4639175257731959,
+    "accepted": true,
+    "reason": "accepted",
+    "correspondences_png": "rank_02_matches.png",
+    "verification_png": "rank_02_verification.png",
+    "gps_match": true
+  },
+  "candidates": [
+    {
+      "frame_index": 18611,
+      "image": "database/frame_018611.jpg",
+      "salad_rank": 1,
+      "similarity": 0.3059629499912262,
+      "total_matches": 43,
+      "inlier_count": 18,
+      "inlier_ratio": 0.4186046511627907,
+      "accepted": false,
+      "reason": "below minimum inlier count",
+      "correspondences_png": "rank_01_matches.png",
+      "verification_png": "rank_01_verification.png",
+      "gps_match": false
+    },
+    {
+      "frame_index": 0,
+      "image": "database/frame_000000.jpg",
+      "salad_rank": 2,
+      "similarity": 0.2829994261264801,
+      "total_matches": 194,
+      "inlier_count": 90,
+      "inlier_ratio": 0.4639175257731959,
+      "accepted": true,
+      "reason": "accepted",
+      "correspondences_png": "rank_02_matches.png",
+      "verification_png": "rank_02_verification.png",
+      "gps_match": true
+    },
+    {
+      "frame_index": 8458,
+      "image": "database/frame_008458.jpg",
+      "salad_rank": 3,
+      "similarity": 0.2696104049682617,
+      "total_matches": 32,
+      "inlier_count": 15,
+      "inlier_ratio": 0.46875,
+      "accepted": false,
+      "reason": "below minimum inlier count",
+      "correspondences_png": "rank_03_matches.png",
+      "verification_png": "rank_03_verification.png",
+      "gps_match": false
+    },
+    {
+      "frame_index": 18171,
+      "image": "database/frame_018171.jpg",
+      "salad_rank": 4,
+      "similarity": 0.2579619288444519,
+      "total_matches": 26,
+      "inlier_count": 14,
+      "inlier_ratio": 0.5384615384615384,
+      "accepted": false,
+      "reason": "below minimum inlier count",
+      "correspondences_png": "rank_04_matches.png",
+      "verification_png": "rank_04_verification.png",
+      "gps_match": false
+    },
+    {
+      "frame_index": 5387,
+      "image": "database/frame_005387.jpg",
+      "salad_rank": 5,
+      "similarity": 0.2578062117099762,
+      "total_matches": 62,
+      "inlier_count": 30,
+      "inlier_ratio": 0.4838709677419355,
+      "accepted": true,
+      "reason": "accepted",
+      "correspondences_png": "rank_05_matches.png",
+      "verification_png": "rank_05_verification.png",
+      "gps_match": false
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "validation": {
+    "database_images": 400,
+    "query_images": 120,
+    "ground_truth_radius_m": 25.0,
+    "alignment": "Image IDs and coordinates checked against raw fGPS rows and manifest frame counts."
+  },
+  "route_split": "Three consecutive blocks in query-frame order. Middle block is development.",
+  "recall_cutoffs": [
+    1,
+    5,
+    10
+  ],
+  "geometric_verification_top_k": 5,
+  "max_keypoints": 2048,
+  "ransac": {
+    "threshold_px": 2.0,
+    "confidence": 0.999,
+    "min_inliers": 30,
+    "min_inlier_ratio": 0.3,
+    "max_iterations": 50000
+  },
+  "metric_definitions": {
+    "recall_at_k": "Queries with a GPS-positive result in raw Top-K / GPS-matchable queries.",
+    "localization_accuracy": "GPS-correct selected matches / all queries.",
+    "accepted_match_precision": "GPS-correct selected matches / accepted queries.",
+    "false_acceptance_rate": "GPS-incorrect selected matches / all queries.",
+    "unmatchable_acceptance_rate": "Accepted GPS-unmatchable queries / GPS-unmatchable queries.",
+    "rejection_rate": "Queries without a selected match / all queries."
+  },
+  "runtime": {
+    "extractor_setup_ms": {
+      "netvlad": 5361.504199914634,
+      "salad": 7465.765499975532
+    },
+    "matcher_setup_ms": 146.06299996376038,
+    "retrieval_and_verification_wall_ms": 108389.100600034,
+    "notes": "GPU stages are synchronized. Per-mode stage times exclude model setup and report writing. Shared query features and repeated candidate pairs are charged in full to each verified method for comparable per-pipeline estimates."
+  },
+  "results": {
+    "development": {
+      "netvlad_retrieval": {
+        "queries": 40,
+        "gps_matchable_queries": 40,
+        "accepted": 40,
+        "correct_localizations": 8,
+        "false_accepts": 32,
+        "rejected": 0,
+        "unmatchable_queries": 0,
+        "recall_at_1": 0.2,
+        "recall_at_5": 0.4,
+        "recall_at_10": 0.5,
+        "localization_accuracy": 0.2,
+        "accepted_match_precision": 0.2,
+        "false_acceptance_rate": 0.8,
+        "unmatchable_acceptance_rate": null,
+        "rejection_rate": 0.0,
+        "mean_runtime_ms": {
+          "descriptor_ms": 37.40608001826331,
+          "ranking_ms": 0.4580824635922909,
+          "query_features_ms": 0.0,
+          "reference_features_ms": 0.0,
+          "matching_ms": 0.0,
+          "ransac_ms": 0.0,
+          "total_ms": 37.8641624818556
+        }
+      },
+      "netvlad_verified": {
+        "queries": 40,
+        "gps_matchable_queries": 40,
+        "accepted": 27,
+        "correct_localizations": 14,
+        "false_accepts": 13,
+        "rejected": 13,
+        "unmatchable_queries": 0,
+        "recall_at_1": 0.2,
+        "recall_at_5": 0.4,
+        "recall_at_10": 0.5,
+        "localization_accuracy": 0.35,
+        "accepted_match_precision": 0.5185185185185185,
+        "false_acceptance_rate": 0.325,
+        "unmatchable_acceptance_rate": null,
+        "rejection_rate": 0.325,
+        "mean_runtime_ms": {
+          "descriptor_ms": 37.40608001826331,
+          "ranking_ms": 0.4580824635922909,
+          "query_features_ms": 15.796732471790165,
+          "reference_features_ms": 79.56073246896267,
+          "matching_ms": 142.88971250643954,
+          "ransac_ms": 184.7942550899461,
+          "total_ms": 460.90559501899406
+        }
+      },
+      "salad_retrieval": {
+        "queries": 40,
+        "gps_matchable_queries": 40,
+        "accepted": 40,
+        "correct_localizations": 38,
+        "false_accepts": 2,
+        "rejected": 0,
+        "unmatchable_queries": 0,
+        "recall_at_1": 0.95,
+        "recall_at_5": 0.95,
+        "recall_at_10": 0.975,
+        "localization_accuracy": 0.95,
+        "accepted_match_precision": 0.95,
+        "false_acceptance_rate": 0.05,
+        "unmatchable_acceptance_rate": null,
+        "rejection_rate": 0.0,
+        "mean_runtime_ms": {
+          "descriptor_ms": 30.752960010431707,
+          "ranking_ms": 0.5561274709179997,
+          "query_features_ms": 0.0,
+          "reference_features_ms": 0.0,
+          "matching_ms": 0.0,
+          "ransac_ms": 0.0,
+          "total_ms": 31.309087481349707
+        }
+      },
+      "salad_verified": {
+        "queries": 40,
+        "gps_matchable_queries": 40,
+        "accepted": 36,
+        "correct_localizations": 33,
+        "false_accepts": 3,
+        "rejected": 4,
+        "unmatchable_queries": 0,
+        "recall_at_1": 0.95,
+        "recall_at_5": 0.95,
+        "recall_at_10": 0.975,
+        "localization_accuracy": 0.825,
+        "accepted_match_precision": 0.9166666666666666,
+        "false_acceptance_rate": 0.075,
+        "unmatchable_acceptance_rate": null,
+        "rejection_rate": 0.1,
+        "mean_runtime_ms": {
+          "descriptor_ms": 30.752960010431707,
+          "ranking_ms": 0.5561274709179997,
+          "query_features_ms": 15.796732471790165,
+          "reference_features_ms": 81.41806242056191,
+          "matching_ms": 149.53341004438698,
+          "ransac_ms": 166.98107748525217,
+          "total_ms": 445.03836990334094
+        }
+      }
+    },
+    "test": {
+      "netvlad_retrieval": {
+        "queries": 80,
+        "gps_matchable_queries": 80,
+        "accepted": 80,
+        "correct_localizations": 14,
+        "false_accepts": 66,
+        "rejected": 0,
+        "unmatchable_queries": 0,
+        "recall_at_1": 0.175,
+        "recall_at_5": 0.3125,
+        "recall_at_10": 0.3875,
+        "localization_accuracy": 0.175,
+        "accepted_match_precision": 0.175,
+        "false_acceptance_rate": 0.825,
+        "unmatchable_acceptance_rate": null,
+        "rejection_rate": 0.0,
+        "mean_runtime_ms": {
+          "descriptor_ms": 39.886327483691275,
+          "ranking_ms": 0.4543087270576507,
+          "query_features_ms": 0.0,
+          "reference_features_ms": 0.0,
+          "matching_ms": 0.0,
+          "ransac_ms": 0.0,
+          "total_ms": 40.340636210748926
+        }
+      },
+      "netvlad_verified": {
+        "queries": 80,
+        "gps_matchable_queries": 80,
+        "accepted": 39,
+        "correct_localizations": 23,
+        "false_accepts": 16,
+        "rejected": 41,
+        "unmatchable_queries": 0,
+        "recall_at_1": 0.175,
+        "recall_at_5": 0.3125,
+        "recall_at_10": 0.3875,
+        "localization_accuracy": 0.2875,
+        "accepted_match_precision": 0.5897435897435898,
+        "false_acceptance_rate": 0.2,
+        "unmatchable_acceptance_rate": null,
+        "rejection_rate": 0.5125,
+        "mean_runtime_ms": {
+          "descriptor_ms": 39.886327483691275,
+          "ranking_ms": 0.4543087270576507,
+          "query_features_ms": 16.77288247155957,
+          "reference_features_ms": 78.2439575297758,
+          "matching_ms": 137.07912130048499,
+          "ransac_ms": 122.84494881168939,
+          "total_ms": 395.28154632425867
+        }
+      },
+      "salad_retrieval": {
+        "queries": 80,
+        "gps_matchable_queries": 80,
+        "accepted": 80,
+        "correct_localizations": 72,
+        "false_accepts": 8,
+        "rejected": 0,
+        "unmatchable_queries": 0,
+        "recall_at_1": 0.9,
+        "recall_at_5": 0.975,
+        "recall_at_10": 1.0,
+        "localization_accuracy": 0.9,
+        "accepted_match_precision": 0.9,
+        "false_acceptance_rate": 0.1,
+        "unmatchable_acceptance_rate": null,
+        "rejection_rate": 0.0,
+        "mean_runtime_ms": {
+          "descriptor_ms": 36.00569375557825,
+          "ranking_ms": 0.5420024797786027,
+          "query_features_ms": 0.0,
+          "reference_features_ms": 0.0,
+          "matching_ms": 0.0,
+          "ransac_ms": 0.0,
+          "total_ms": 36.54769623535685
+        }
+      },
+      "salad_verified": {
+        "queries": 80,
+        "gps_matchable_queries": 80,
+        "accepted": 73,
+        "correct_localizations": 71,
+        "false_accepts": 2,
+        "rejected": 7,
+        "unmatchable_queries": 0,
+        "recall_at_1": 0.9,
+        "recall_at_5": 0.975,
+        "recall_at_10": 1.0,
+        "localization_accuracy": 0.8875,
+        "accepted_match_precision": 0.9726027397260274,
+        "false_acceptance_rate": 0.025,
+        "unmatchable_acceptance_rate": null,
+        "rejection_rate": 0.0875,
+        "mean_runtime_ms": {
+          "descriptor_ms": 36.00569375557825,
+          "ranking_ms": 0.5420024797786027,
+          "query_features_ms": 16.77288247155957,
+          "reference_features_ms": 79.41906111082062,
+          "matching_ms": 146.8654100841377,
+          "ransac_ms": 139.69458122737706,
+          "total_ms": 419.2996311292518
+        }
+      }
+    }
+  }
+}

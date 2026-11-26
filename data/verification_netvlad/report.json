@@ -1,0 +1,92 @@
+{
+  "query": "C:\\Users\\levis\\OneDrive\\Desktop\\SALAD_Localization_Demo\\data\\prepared\\query\\frame_000000.jpg",
+  "top_k": 5,
+  "max_keypoints": 2048,
+  "ransac": {
+    "threshold_px": 2.0,
+    "confidence": 0.999,
+    "min_inliers": 30,
+    "min_inlier_ratio": 0.3,
+    "max_iterations": 50000
+  },
+  "selected": {
+    "frame_index": 0,
+    "image": "database/frame_000000.jpg",
+    "netvlad_rank": 1,
+    "similarity": 0.15393543243408203,
+    "total_matches": 194,
+    "inlier_count": 90,
+    "inlier_ratio": 0.4639175257731959,
+    "accepted": true,
+    "reason": "accepted",
+    "correspondences_png": "rank_01_matches.png",
+    "verification_png": "rank_01_verification.png"
+  },
+  "candidates": [
+    {
+      "frame_index": 0,
+      "image": "database/frame_000000.jpg",
+      "netvlad_rank": 1,
+      "similarity": 0.15393543243408203,
+      "total_matches": 194,
+      "inlier_count": 90,
+      "inlier_ratio": 0.4639175257731959,
+      "accepted": true,
+      "reason": "accepted",
+      "correspondences_png": "rank_01_matches.png",
+      "verification_png": "rank_01_verification.png"
+    },
+    {
+      "frame_index": 8022,
+      "image": "database/frame_008022.jpg",
+      "netvlad_rank": 2,
+      "similarity": 0.15176045894622803,
+      "total_matches": 30,
+      "inlier_count": 15,
+      "inlier_ratio": 0.5,
+      "accepted": false,
+      "reason": "below minimum inlier count",
+      "correspondences_png": "rank_02_matches.png",
+      "verification_png": "rank_02_verification.png"
+    },
+    {
+      "frame_index": 6306,
+      "image": "database/frame_006306.jpg",
+      "netvlad_rank": 3,
+      "similarity": 0.15068858861923218,
+      "total_matches": 13,
+      "inlier_count": 0,
+      "inlier_ratio": 0.0,
+      "accepted": false,
+      "reason": "too few correspondences for RANSAC",
+      "correspondences_png": "rank_03_matches.png",
+      "verification_png": "rank_03_verification.png"
+    },
+    {
+      "frame_index": 879,
+      "image": "database/frame_000879.jpg",
+      "netvlad_rank": 4,
+      "similarity": 0.14236032962799072,
+      "total_matches": 28,
+      "inlier_count": 14,
+      "inlier_ratio": 0.5,
+      "accepted": false,
+      "reason": "below minimum inlier count",
+      "correspondences_png": "rank_04_matches.png",
+      "verification_png": "rank_04_verification.png"
+    },
+    {
+      "frame_index": 6896,
+      "image": "database/frame_006896.jpg",
+      "netvlad_rank": 5,
+      "similarity": 0.13911321759223938,
+      "total_matches": 24,
+      "inlier_count": 13,
+      "inlier_ratio": 0.5416666666666666,
+      "accepted": false,
+      "reason": "below minimum inlier count",
+      "correspondences_png": "rank_05_matches.png",
+      "verification_png": "rank_05_verification.png"
+    }
+  ]
+}

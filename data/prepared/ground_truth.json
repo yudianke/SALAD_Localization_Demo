@@ -1,0 +1,2378 @@
+[
+  {
+    "query_frame_index": 0,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 0,
+        "distance_m": 4.622577152515938
+      },
+      {
+        "database_frame_index": 13283,
+        "distance_m": 16.309440159318303
+      },
+      {
+        "database_frame_index": 7095,
+        "distance_m": 19.36087691291329
+      },
+      {
+        "database_frame_index": 3758,
+        "distance_m": 20.87353900375401
+      }
+    ]
+  },
+  {
+    "query_frame_index": 579,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 7193,
+        "distance_m": 6.585622530506804
+      },
+      {
+        "database_frame_index": 3848,
+        "distance_m": 7.728063278404294
+      },
+      {
+        "database_frame_index": 279,
+        "distance_m": 15.019950870506815
+      },
+      {
+        "database_frame_index": 14243,
+        "distance_m": 19.002265893905765
+      }
+    ]
+  },
+  {
+    "query_frame_index": 728,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 14373,
+        "distance_m": 1.6087196971052704
+      },
+      {
+        "database_frame_index": 7325,
+        "distance_m": 6.539152176643911
+      },
+      {
+        "database_frame_index": 429,
+        "distance_m": 12.029952224128648
+      },
+      {
+        "database_frame_index": 3950,
+        "distance_m": 22.350103301999738
+      }
+    ]
+  },
+  {
+    "query_frame_index": 1008,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 554,
+        "distance_m": 2.272424539808339
+      },
+      {
+        "database_frame_index": 14579,
+        "distance_m": 2.477233432626443
+      },
+      {
+        "database_frame_index": 7489,
+        "distance_m": 20.587658128756765
+      },
+      {
+        "database_frame_index": 4147,
+        "distance_m": 20.818299022495967
+      }
+    ]
+  },
+  {
+    "query_frame_index": 1272,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 713,
+        "distance_m": 15.517548794441554
+      }
+    ]
+  },
+  {
+    "query_frame_index": 1417,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 879,
+        "distance_m": 7.323697087756807
+      }
+    ]
+  },
+  {
+    "query_frame_index": 1550,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 983,
+        "distance_m": 12.450542166813422
+      }
+    ]
+  },
+  {
+    "query_frame_index": 1697,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 1239,
+        "distance_m": 17.007283291169294
+      },
+      {
+        "database_frame_index": 1102,
+        "distance_m": 24.16842771301796
+      }
+    ]
+  },
+  {
+    "query_frame_index": 1872,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 15694,
+        "distance_m": 8.4963288656834
+      },
+      {
+        "database_frame_index": 1379,
+        "distance_m": 15.937154249537526
+      }
+    ]
+  },
+  {
+    "query_frame_index": 1983,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 1476,
+        "distance_m": 12.089266385256543
+      },
+      {
+        "database_frame_index": 15861,
+        "distance_m": 14.27663311100466
+      },
+      {
+        "database_frame_index": 15822,
+        "distance_m": 20.711610878378128
+      }
+    ]
+  },
+  {
+    "query_frame_index": 2127,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 4884,
+        "distance_m": 2.431556544104779
+      },
+      {
+        "database_frame_index": 10193,
+        "distance_m": 13.280981987912572
+      },
+      {
+        "database_frame_index": 16031,
+        "distance_m": 15.949948780201666
+      },
+      {
+        "database_frame_index": 1617,
+        "distance_m": 19.29045953721426
+      },
+      {
+        "database_frame_index": 1658,
+        "distance_m": 23.7205704099288
+      }
+    ]
+  },
+  {
+    "query_frame_index": 2256,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 1780,
+        "distance_m": 1.1595381933790816
+      }
+    ]
+  },
+  {
+    "query_frame_index": 2387,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 1903,
+        "distance_m": 5.782501083590053
+      },
+      {
+        "database_frame_index": 5248,
+        "distance_m": 10.724101842610425
+      }
+    ]
+  },
+  {
+    "query_frame_index": 2578,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 5387,
+        "distance_m": 3.6354811700410137
+      },
+      {
+        "database_frame_index": 2102,
+        "distance_m": 20.173731802242315
+      }
+    ]
+  },
+  {
+    "query_frame_index": 2732,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 2228,
+        "distance_m": 7.713005956360912
+      },
+      {
+        "database_frame_index": 16795,
+        "distance_m": 15.083772620056056
+      },
+      {
+        "database_frame_index": 5510,
+        "distance_m": 16.81765274700665
+      },
+      {
+        "database_frame_index": 16829,
+        "distance_m": 19.537072015983806
+      },
+      {
+        "database_frame_index": 5565,
+        "distance_m": 22.791620104505416
+      }
+    ]
+  },
+  {
+    "query_frame_index": 2888,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 16985,
+        "distance_m": 11.590235179998398
+      },
+      {
+        "database_frame_index": 2366,
+        "distance_m": 21.0612254121993
+      }
+    ]
+  },
+  {
+    "query_frame_index": 3032,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 11870,
+        "distance_m": 9.36996404034243
+      },
+      {
+        "database_frame_index": 2542,
+        "distance_m": 10.009739863414211
+      },
+      {
+        "database_frame_index": 17098,
+        "distance_m": 11.464565583430453
+      }
+    ]
+  },
+  {
+    "query_frame_index": 3252,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 2726,
+        "distance_m": 0.810934837207258
+      },
+      {
+        "database_frame_index": 12043,
+        "distance_m": 9.588851537522677
+      }
+    ]
+  },
+  {
+    "query_frame_index": 3505,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 12227,
+        "distance_m": 18.002276114889156
+      },
+      {
+        "database_frame_index": 12283,
+        "distance_m": 18.826312251848474
+      },
+      {
+        "database_frame_index": 2924,
+        "distance_m": 22.37064135156206
+      },
+      {
+        "database_frame_index": 3006,
+        "distance_m": 24.655830362850946
+      }
+    ]
+  },
+  {
+    "query_frame_index": 3699,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 3267,
+        "distance_m": 11.819118519257216
+      }
+    ]
+  },
+  {
+    "query_frame_index": 3833,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 3371,
+        "distance_m": 20.26005573806142
+      }
+    ]
+  },
+  {
+    "query_frame_index": 3957,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 13913,
+        "distance_m": 4.622567716370474
+      },
+      {
+        "database_frame_index": 13044,
+        "distance_m": 10.753921601643704
+      },
+      {
+        "database_frame_index": 6850,
+        "distance_m": 13.975088893693302
+      },
+      {
+        "database_frame_index": 3496,
+        "distance_m": 14.581975074066854
+      },
+      {
+        "database_frame_index": 3525,
+        "distance_m": 18.132904295850835
+      }
+    ]
+  },
+  {
+    "query_frame_index": 4081,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 13161,
+        "distance_m": 3.783415738096181
+      },
+      {
+        "database_frame_index": 14036,
+        "distance_m": 5.537281351891638
+      },
+      {
+        "database_frame_index": 3652,
+        "distance_m": 18.196175983648953
+      },
+      {
+        "database_frame_index": 7001,
+        "distance_m": 20.846825908611425
+      }
+    ]
+  },
+  {
+    "query_frame_index": 4211,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 14179,
+        "distance_m": 8.45143947633644
+      },
+      {
+        "database_frame_index": 3758,
+        "distance_m": 10.059383276759897
+      },
+      {
+        "database_frame_index": 188,
+        "distance_m": 12.796738112213514
+      },
+      {
+        "database_frame_index": 7095,
+        "distance_m": 15.585121163265066
+      },
+      {
+        "database_frame_index": 13283,
+        "distance_m": 22.81117763583571
+      }
+    ]
+  },
+  {
+    "query_frame_index": 4335,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 14280,
+        "distance_m": 1.6850664898130847
+      },
+      {
+        "database_frame_index": 319,
+        "distance_m": 1.9725559591949804
+      },
+      {
+        "database_frame_index": 3892,
+        "distance_m": 22.38535590419151
+      },
+      {
+        "database_frame_index": 3848,
+        "distance_m": 23.792483334843897
+      },
+      {
+        "database_frame_index": 7193,
+        "distance_m": 24.800768077720633
+      }
+    ]
+  },
+  {
+    "query_frame_index": 4445,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 3989,
+        "distance_m": 5.294554685417042
+      },
+      {
+        "database_frame_index": 7348,
+        "distance_m": 6.024590782456233
+      },
+      {
+        "database_frame_index": 429,
+        "distance_m": 7.9949120501461435
+      },
+      {
+        "database_frame_index": 14373,
+        "distance_m": 19.777416273033175
+      },
+      {
+        "database_frame_index": 456,
+        "distance_m": 24.839129176892182
+      }
+    ]
+  },
+  {
+    "query_frame_index": 4643,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 14909,
+        "distance_m": 7.7614463599060555
+      },
+      {
+        "database_frame_index": 599,
+        "distance_m": 8.122189141554863
+      },
+      {
+        "database_frame_index": 4147,
+        "distance_m": 9.30684113236921
+      },
+      {
+        "database_frame_index": 7489,
+        "distance_m": 9.482427094570246
+      }
+    ]
+  },
+  {
+    "query_frame_index": 4871,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 4376,
+        "distance_m": 13.002596705359721
+      },
+      {
+        "database_frame_index": 15089,
+        "distance_m": 13.60813110114996
+      },
+      {
+        "database_frame_index": 7695,
+        "distance_m": 14.53023897293703
+      },
+      {
+        "database_frame_index": 7646,
+        "distance_m": 23.945143796517886
+      },
+      {
+        "database_frame_index": 15170,
+        "distance_m": 24.273287796818106
+      }
+    ]
+  },
+  {
+    "query_frame_index": 5013,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 7868,
+        "distance_m": 6.260359548756131
+      },
+      {
+        "database_frame_index": 4532,
+        "distance_m": 7.274264748715896
+      },
+      {
+        "database_frame_index": 9889,
+        "distance_m": 21.334225508806345
+      },
+      {
+        "database_frame_index": 9853,
+        "distance_m": 22.22139584901266
+      }
+    ]
+  },
+  {
+    "query_frame_index": 5135,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 10005,
+        "distance_m": 4.451785802316144
+      },
+      {
+        "database_frame_index": 4655,
+        "distance_m": 15.439745390697183
+      }
+    ]
+  },
+  {
+    "query_frame_index": 5493,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 10229,
+        "distance_m": 6.154109394367131
+      },
+      {
+        "database_frame_index": 4930,
+        "distance_m": 9.700673943949358
+      },
+      {
+        "database_frame_index": 16058,
+        "distance_m": 10.772584951094775
+      },
+      {
+        "database_frame_index": 1658,
+        "distance_m": 16.186317123809555
+      },
+      {
+        "database_frame_index": 16031,
+        "distance_m": 24.720398641486252
+      }
+    ]
+  },
+  {
+    "query_frame_index": 5659,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 5049,
+        "distance_m": 5.2897317833149495
+      },
+      {
+        "database_frame_index": 1780,
+        "distance_m": 21.33583315539637
+      },
+      {
+        "database_frame_index": 1813,
+        "distance_m": 22.886802751864213
+      }
+    ]
+  },
+  {
+    "query_frame_index": 5947,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 1941,
+        "distance_m": 1.4544074429610183
+      },
+      {
+        "database_frame_index": 5248,
+        "distance_m": 18.055806585317182
+      }
+    ]
+  },
+  {
+    "query_frame_index": 6167,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 2102,
+        "distance_m": 10.592525629028508
+      },
+      {
+        "database_frame_index": 5440,
+        "distance_m": 18.14061525152408
+      }
+    ]
+  },
+  {
+    "query_frame_index": 6352,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 5565,
+        "distance_m": 4.55357105387426
+      },
+      {
+        "database_frame_index": 16829,
+        "distance_m": 7.883490466232936
+      },
+      {
+        "database_frame_index": 2278,
+        "distance_m": 19.705086142805627
+      }
+    ]
+  },
+  {
+    "query_frame_index": 6528,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 8600,
+        "distance_m": 16.168753988819223
+      },
+      {
+        "database_frame_index": 18753,
+        "distance_m": 19.388174649928878
+      },
+      {
+        "database_frame_index": 11189,
+        "distance_m": 19.43976758601346
+      },
+      {
+        "database_frame_index": 5829,
+        "distance_m": 20.666337957266357
+      },
+      {
+        "database_frame_index": 5923,
+        "distance_m": 24.097314154650647
+      }
+    ]
+  },
+  {
+    "query_frame_index": 6703,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 6078,
+        "distance_m": 3.9417038155604454
+      },
+      {
+        "database_frame_index": 18940,
+        "distance_m": 8.444760142375225
+      },
+      {
+        "database_frame_index": 11367,
+        "distance_m": 13.087380911050104
+      },
+      {
+        "database_frame_index": 20340,
+        "distance_m": 15.068828743740015
+      },
+      {
+        "database_frame_index": 8761,
+        "distance_m": 19.46140339319327
+      },
+      {
+        "database_frame_index": 11445,
+        "distance_m": 23.150786960936546
+      },
+      {
+        "database_frame_index": 20272,
+        "distance_m": 24.38513789552561
+      }
+    ]
+  },
+  {
+    "query_frame_index": 6822,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 6211,
+        "distance_m": 5.1887977351620105
+      },
+      {
+        "database_frame_index": 17538,
+        "distance_m": 18.8210135211993
+      },
+      {
+        "database_frame_index": 8894,
+        "distance_m": 20.504456147895855
+      },
+      {
+        "database_frame_index": 19066,
+        "distance_m": 24.902972928126175
+      }
+    ]
+  },
+  {
+    "query_frame_index": 7090,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 12814,
+        "distance_m": 1.4826010693946192
+      },
+      {
+        "database_frame_index": 13671,
+        "distance_m": 9.00506224998143
+      },
+      {
+        "database_frame_index": 6670,
+        "distance_m": 15.865081052600829
+      },
+      {
+        "database_frame_index": 6607,
+        "distance_m": 22.758635803807703
+      }
+    ]
+  },
+  {
+    "query_frame_index": 7450,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 3525,
+        "distance_m": 3.631651460484662
+      },
+      {
+        "database_frame_index": 13044,
+        "distance_m": 4.1188754493703446
+      },
+      {
+        "database_frame_index": 6896,
+        "distance_m": 15.585088188717435
+      },
+      {
+        "database_frame_index": 13913,
+        "distance_m": 19.12388899239306
+      }
+    ]
+  },
+  {
+    "query_frame_index": 7586,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 14063,
+        "distance_m": 3.1005167949177466
+      },
+      {
+        "database_frame_index": 7001,
+        "distance_m": 10.246983872309201
+      },
+      {
+        "database_frame_index": 3652,
+        "distance_m": 13.04445110090192
+      },
+      {
+        "database_frame_index": 3676,
+        "distance_m": 19.554566290774975
+      },
+      {
+        "database_frame_index": 13199,
+        "distance_m": 21.661275791805295
+      },
+      {
+        "database_frame_index": 7026,
+        "distance_m": 24.435148390271248
+      }
+    ]
+  },
+  {
+    "query_frame_index": 7705,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 188,
+        "distance_m": 6.465265001366765
+      },
+      {
+        "database_frame_index": 14179,
+        "distance_m": 10.672260108447485
+      },
+      {
+        "database_frame_index": 7132,
+        "distance_m": 16.948228235247853
+      },
+      {
+        "database_frame_index": 3795,
+        "distance_m": 20.18134500153607
+      }
+    ]
+  },
+  {
+    "query_frame_index": 7804,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 3892,
+        "distance_m": 1.3382853456044304
+      },
+      {
+        "database_frame_index": 7253,
+        "distance_m": 3.415687122109357
+      },
+      {
+        "database_frame_index": 360,
+        "distance_m": 18.92357652500958
+      },
+      {
+        "database_frame_index": 14280,
+        "distance_m": 23.9094444387931
+      },
+      {
+        "database_frame_index": 14316,
+        "distance_m": 24.175392714144905
+      },
+      {
+        "database_frame_index": 319,
+        "distance_m": 24.334152690282032
+      }
+    ]
+  },
+  {
+    "query_frame_index": 7928,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 456,
+        "distance_m": 1.1240354699880353
+      },
+      {
+        "database_frame_index": 14426,
+        "distance_m": 6.1684078359792744
+      },
+      {
+        "database_frame_index": 7348,
+        "distance_m": 17.836438678441034
+      },
+      {
+        "database_frame_index": 3989,
+        "distance_m": 18.61821641112702
+      },
+      {
+        "database_frame_index": 4026,
+        "distance_m": 24.772281457554733
+      }
+    ]
+  },
+  {
+    "query_frame_index": 8186,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 599,
+        "distance_m": 6.887203603936943
+      },
+      {
+        "database_frame_index": 14909,
+        "distance_m": 8.446196591580549
+      },
+      {
+        "database_frame_index": 4183,
+        "distance_m": 12.302925547094954
+      },
+      {
+        "database_frame_index": 7520,
+        "distance_m": 14.580940229000458
+      },
+      {
+        "database_frame_index": 4147,
+        "distance_m": 24.062446277116855
+      },
+      {
+        "database_frame_index": 7489,
+        "distance_m": 24.244726546764397
+      }
+    ]
+  },
+  {
+    "query_frame_index": 8379,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 7695,
+        "distance_m": 3.352014263464969
+      },
+      {
+        "database_frame_index": 4376,
+        "distance_m": 4.888051348839785
+      },
+      {
+        "database_frame_index": 15170,
+        "distance_m": 13.310720259051308
+      },
+      {
+        "database_frame_index": 9762,
+        "distance_m": 20.52909721146128
+      }
+    ]
+  },
+  {
+    "query_frame_index": 8544,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 7868,
+        "distance_m": 18.812072454838244
+      },
+      {
+        "database_frame_index": 7956,
+        "distance_m": 23.677194975648135
+      },
+      {
+        "database_frame_index": 4532,
+        "distance_m": 24.510996983169473
+      }
+    ]
+  },
+  {
+    "query_frame_index": 8737,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 8116,
+        "distance_m": 12.543739545924005
+      },
+      {
+        "database_frame_index": 8076,
+        "distance_m": 23.206029195214665
+      }
+    ]
+  },
+  {
+    "query_frame_index": 8888,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 10789,
+        "distance_m": 2.704886949066278
+      },
+      {
+        "database_frame_index": 18386,
+        "distance_m": 7.504637945619533
+      },
+      {
+        "database_frame_index": 8244,
+        "distance_m": 10.002489629035786
+      }
+    ]
+  },
+  {
+    "query_frame_index": 9042,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 19899,
+        "distance_m": 4.322149719757337
+      },
+      {
+        "database_frame_index": 8410,
+        "distance_m": 18.946252460874557
+      },
+      {
+        "database_frame_index": 21021,
+        "distance_m": 19.14024697375401
+      },
+      {
+        "database_frame_index": 10988,
+        "distance_m": 19.196032134937425
+      },
+      {
+        "database_frame_index": 18558,
+        "distance_m": 20.180065437778794
+      }
+    ]
+  },
+  {
+    "query_frame_index": 9233,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 21204,
+        "distance_m": 2.6765758294053357
+      },
+      {
+        "database_frame_index": 18753,
+        "distance_m": 8.83765216525455
+      },
+      {
+        "database_frame_index": 20085,
+        "distance_m": 10.070207573197514
+      },
+      {
+        "database_frame_index": 11189,
+        "distance_m": 10.723902953017522
+      },
+      {
+        "database_frame_index": 8600,
+        "distance_m": 14.178905959383384
+      }
+    ]
+  },
+  {
+    "query_frame_index": 9416,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 11367,
+        "distance_m": 4.561394195026955
+      },
+      {
+        "database_frame_index": 18940,
+        "distance_m": 5.532981760153088
+      },
+      {
+        "database_frame_index": 8761,
+        "distance_m": 6.793255073601279
+      },
+      {
+        "database_frame_index": 20272,
+        "distance_m": 11.314532879266974
+      },
+      {
+        "database_frame_index": 6078,
+        "distance_m": 16.176828235055172
+      }
+    ]
+  },
+  {
+    "query_frame_index": 9603,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 8894,
+        "distance_m": 17.53611208799699
+      },
+      {
+        "database_frame_index": 17538,
+        "distance_m": 18.69849974417597
+      },
+      {
+        "database_frame_index": 6211,
+        "distance_m": 18.92658278643111
+      },
+      {
+        "database_frame_index": 19066,
+        "distance_m": 21.214287517547323
+      },
+      {
+        "database_frame_index": 8968,
+        "distance_m": 21.223952441924922
+      },
+      {
+        "database_frame_index": 19153,
+        "distance_m": 23.178115514102767
+      },
+      {
+        "database_frame_index": 17611,
+        "distance_m": 23.502275890453983
+      }
+    ]
+  },
+  {
+    "query_frame_index": 9745,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 9111,
+        "distance_m": 7.138742229981103
+      },
+      {
+        "database_frame_index": 19278,
+        "distance_m": 11.589975111450727
+      },
+      {
+        "database_frame_index": 17757,
+        "distance_m": 11.649747937407659
+      }
+    ]
+  },
+  {
+    "query_frame_index": 9870,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 17899,
+        "distance_m": 8.72833312087846
+      },
+      {
+        "database_frame_index": 9244,
+        "distance_m": 14.34061265743063
+      },
+      {
+        "database_frame_index": 19491,
+        "distance_m": 22.259349362613165
+      }
+    ]
+  },
+  {
+    "query_frame_index": 9979,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 9457,
+        "distance_m": 18.1726122489035
+      },
+      {
+        "database_frame_index": 18031,
+        "distance_m": 22.536848967577026
+      }
+    ]
+  },
+  {
+    "query_frame_index": 10134,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 9631,
+        "distance_m": 2.168889891768534
+      }
+    ]
+  },
+  {
+    "query_frame_index": 10317,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 9816,
+        "distance_m": 3.35408983000424
+      },
+      {
+        "database_frame_index": 4479,
+        "distance_m": 9.68724843453197
+      },
+      {
+        "database_frame_index": 7801,
+        "distance_m": 13.12187916641491
+      },
+      {
+        "database_frame_index": 7759,
+        "distance_m": 23.33022439532162
+      }
+    ]
+  },
+  {
+    "query_frame_index": 10445,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 4615,
+        "distance_m": 3.582046856562274
+      },
+      {
+        "database_frame_index": 9968,
+        "distance_m": 21.999217815877092
+      }
+    ]
+  },
+  {
+    "query_frame_index": 10674,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 10193,
+        "distance_m": 2.142001141739012
+      },
+      {
+        "database_frame_index": 1617,
+        "distance_m": 5.675428859132108
+      },
+      {
+        "database_frame_index": 4884,
+        "distance_m": 14.311222441141615
+      },
+      {
+        "database_frame_index": 15986,
+        "distance_m": 16.303981504965133
+      }
+    ]
+  },
+  {
+    "query_frame_index": 10828,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 10315,
+        "distance_m": 9.411661591491177
+      },
+      {
+        "database_frame_index": 1742,
+        "distance_m": 12.543242275228785
+      },
+      {
+        "database_frame_index": 16172,
+        "distance_m": 15.787308971840154
+      },
+      {
+        "database_frame_index": 4998,
+        "distance_m": 16.386499095090944
+      }
+    ]
+  },
+  {
+    "query_frame_index": 10987,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 16334,
+        "distance_m": 8.733361047300379
+      },
+      {
+        "database_frame_index": 10528,
+        "distance_m": 14.139164700623384
+      },
+      {
+        "database_frame_index": 10488,
+        "distance_m": 23.931459047653046
+      }
+    ]
+  },
+  {
+    "query_frame_index": 11127,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 10659,
+        "distance_m": 7.412259528276683
+      }
+    ]
+  },
+  {
+    "query_frame_index": 11408,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 18470,
+        "distance_m": 1.1068315587649145
+      },
+      {
+        "database_frame_index": 8318,
+        "distance_m": 1.3150691700934023
+      },
+      {
+        "database_frame_index": 20921,
+        "distance_m": 9.377195867735821
+      },
+      {
+        "database_frame_index": 10893,
+        "distance_m": 10.69136366977656
+      },
+      {
+        "database_frame_index": 19845,
+        "distance_m": 21.737451308238455
+      },
+      {
+        "database_frame_index": 19799,
+        "distance_m": 21.913238563431957
+      }
+    ]
+  },
+  {
+    "query_frame_index": 11569,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 20016,
+        "distance_m": 6.273216502128621
+      },
+      {
+        "database_frame_index": 21150,
+        "distance_m": 16.832688428106827
+      },
+      {
+        "database_frame_index": 18611,
+        "distance_m": 17.475268250521456
+      },
+      {
+        "database_frame_index": 8458,
+        "distance_m": 18.440306539278666
+      },
+      {
+        "database_frame_index": 11125,
+        "distance_m": 19.233935142647212
+      },
+      {
+        "database_frame_index": 8538,
+        "distance_m": 24.210032110932914
+      }
+    ]
+  },
+  {
+    "query_frame_index": 11807,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 20225,
+        "distance_m": 3.361314954521592
+      },
+      {
+        "database_frame_index": 21414,
+        "distance_m": 4.4601402696298615
+      },
+      {
+        "database_frame_index": 18871,
+        "distance_m": 5.497366730508521
+      },
+      {
+        "database_frame_index": 11313,
+        "distance_m": 8.35419920719142
+      },
+      {
+        "database_frame_index": 8723,
+        "distance_m": 11.28958309093801
+      },
+      {
+        "database_frame_index": 5973,
+        "distance_m": 13.711003972140883
+      }
+    ]
+  },
+  {
+    "query_frame_index": 12051,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 11556,
+        "distance_m": 14.388891253085953
+      }
+    ]
+  },
+  {
+    "query_frame_index": 12174,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 11691,
+        "distance_m": 4.990133229531487
+      }
+    ]
+  },
+  {
+    "query_frame_index": 12489,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 11870,
+        "distance_m": 4.438404019699817
+      },
+      {
+        "database_frame_index": 2542,
+        "distance_m": 5.665519909967602
+      },
+      {
+        "database_frame_index": 17188,
+        "distance_m": 21.768237480919243
+      }
+    ]
+  },
+  {
+    "query_frame_index": 12691,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 2771,
+        "distance_m": 12.913588147021873
+      },
+      {
+        "database_frame_index": 12088,
+        "distance_m": 14.766965639012392
+      },
+      {
+        "database_frame_index": 2726,
+        "distance_m": 23.614396378856068
+      }
+    ]
+  },
+  {
+    "query_frame_index": 12983,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 12283,
+        "distance_m": 0.9016222544685172
+      },
+      {
+        "database_frame_index": 3006,
+        "distance_m": 6.702574394140486
+      }
+    ]
+  },
+  {
+    "query_frame_index": 13188,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 12466,
+        "distance_m": 5.289551257773389
+      }
+    ]
+  },
+  {
+    "query_frame_index": 13311,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 12617,
+        "distance_m": 20.10522781124685
+      }
+    ]
+  },
+  {
+    "query_frame_index": 13507,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 12814,
+        "distance_m": 1.2779383930209425
+      },
+      {
+        "database_frame_index": 13671,
+        "distance_m": 8.995533789545918
+      },
+      {
+        "database_frame_index": 6670,
+        "distance_m": 16.194604693618054
+      },
+      {
+        "database_frame_index": 6607,
+        "distance_m": 22.520482349516204
+      }
+    ]
+  },
+  {
+    "query_frame_index": 13837,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 3525,
+        "distance_m": 5.76518211939305
+      },
+      {
+        "database_frame_index": 6896,
+        "distance_m": 7.5712779220859785
+      },
+      {
+        "database_frame_index": 13044,
+        "distance_m": 12.096787090156232
+      },
+      {
+        "database_frame_index": 13959,
+        "distance_m": 17.23959450378304
+      }
+    ]
+  },
+  {
+    "query_frame_index": 13961,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 14063,
+        "distance_m": 9.562726891104518
+      },
+      {
+        "database_frame_index": 3676,
+        "distance_m": 12.771727852612596
+      },
+      {
+        "database_frame_index": 13199,
+        "distance_m": 14.904643887928597
+      },
+      {
+        "database_frame_index": 7001,
+        "distance_m": 17.02896541826014
+      },
+      {
+        "database_frame_index": 7026,
+        "distance_m": 17.66437075135245
+      },
+      {
+        "database_frame_index": 3652,
+        "distance_m": 19.811934164835396
+      }
+    ]
+  },
+  {
+    "query_frame_index": 14134,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 13352,
+        "distance_m": 4.499726428113693
+      },
+      {
+        "database_frame_index": 0,
+        "distance_m": 22.10741991352787
+      }
+    ]
+  },
+  {
+    "query_frame_index": 14277,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 13481,
+        "distance_m": 12.489754987270071
+      }
+    ]
+  },
+  {
+    "query_frame_index": 14515,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 6670,
+        "distance_m": 5.422311373563646
+      },
+      {
+        "database_frame_index": 13761,
+        "distance_m": 17.954552475003535
+      },
+      {
+        "database_frame_index": 12814,
+        "distance_m": 20.19391876512368
+      },
+      {
+        "database_frame_index": 12892,
+        "distance_m": 24.83618795294116
+      }
+    ]
+  },
+  {
+    "query_frame_index": 14745,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 13959,
+        "distance_m": 2.261849143572105
+      },
+      {
+        "database_frame_index": 13089,
+        "distance_m": 9.72217640633892
+      },
+      {
+        "database_frame_index": 6896,
+        "distance_m": 12.839854129112405
+      },
+      {
+        "database_frame_index": 6927,
+        "distance_m": 19.91218585099133
+      },
+      {
+        "database_frame_index": 3570,
+        "distance_m": 23.60283840405107
+      },
+      {
+        "database_frame_index": 3525,
+        "distance_m": 24.6321106866917
+      }
+    ]
+  },
+  {
+    "query_frame_index": 14880,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 7026,
+        "distance_m": 3.361269402131912
+      },
+      {
+        "database_frame_index": 13199,
+        "distance_m": 5.754190035519561
+      },
+      {
+        "database_frame_index": 3676,
+        "distance_m": 8.151685948498711
+      },
+      {
+        "database_frame_index": 14101,
+        "distance_m": 17.656235083297986
+      },
+      {
+        "database_frame_index": 13225,
+        "distance_m": 24.503853089014292
+      }
+    ]
+  },
+  {
+    "query_frame_index": 15002,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 241,
+        "distance_m": 8.320723296442365
+      },
+      {
+        "database_frame_index": 3795,
+        "distance_m": 9.527275130896607
+      },
+      {
+        "database_frame_index": 14218,
+        "distance_m": 10.298801447886321
+      },
+      {
+        "database_frame_index": 7132,
+        "distance_m": 12.622507262604046
+      },
+      {
+        "database_frame_index": 7153,
+        "distance_m": 21.248483913402087
+      },
+      {
+        "database_frame_index": 3824,
+        "distance_m": 23.32227250521103
+      }
+    ]
+  },
+  {
+    "query_frame_index": 15114,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 14316,
+        "distance_m": 7.051497266086118
+      },
+      {
+        "database_frame_index": 360,
+        "distance_m": 12.26296551303519
+      },
+      {
+        "database_frame_index": 3928,
+        "distance_m": 16.116660631891346
+      },
+      {
+        "database_frame_index": 7290,
+        "distance_m": 16.135597405775556
+      }
+    ]
+  },
+  {
+    "query_frame_index": 15228,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 4026,
+        "distance_m": 1.1506694576075094
+      },
+      {
+        "database_frame_index": 7387,
+        "distance_m": 5.094587182074644
+      },
+      {
+        "database_frame_index": 14426,
+        "distance_m": 17.8795194546136
+      },
+      {
+        "database_frame_index": 492,
+        "distance_m": 21.880228663807884
+      },
+      {
+        "database_frame_index": 456,
+        "distance_m": 23.069099537674163
+      },
+      {
+        "database_frame_index": 14480,
+        "distance_m": 23.281498888542973
+      }
+    ]
+  },
+  {
+    "query_frame_index": 15488,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 7520,
+        "distance_m": 11.347209103323555
+      },
+      {
+        "database_frame_index": 14989,
+        "distance_m": 13.139969933323213
+      },
+      {
+        "database_frame_index": 4183,
+        "distance_m": 13.797858011207342
+      },
+      {
+        "database_frame_index": 648,
+        "distance_m": 13.86198313061906
+      }
+    ]
+  },
+  {
+    "query_frame_index": 15709,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 15170,
+        "distance_m": 8.566034708134607
+      },
+      {
+        "database_frame_index": 9762,
+        "distance_m": 15.987160096232085
+      },
+      {
+        "database_frame_index": 7695,
+        "distance_m": 22.277536231003825
+      },
+      {
+        "database_frame_index": 4376,
+        "distance_m": 22.71488468250178
+      }
+    ]
+  },
+  {
+    "query_frame_index": 15843,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 15320,
+        "distance_m": 16.87251229884386
+      },
+      {
+        "database_frame_index": 15356,
+        "distance_m": 24.059701058624256
+      }
+    ]
+  },
+  {
+    "query_frame_index": 15954,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 15470,
+        "distance_m": 5.11476946448545
+      }
+    ]
+  },
+  {
+    "query_frame_index": 16132,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 1379,
+        "distance_m": 2.6699283507169116
+      },
+      {
+        "database_frame_index": 15694,
+        "distance_m": 22.766840849578738
+      }
+    ]
+  },
+  {
+    "query_frame_index": 16235,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 15861,
+        "distance_m": 5.953899587266028
+      },
+      {
+        "database_frame_index": 1516,
+        "distance_m": 20.15865602973166
+      },
+      {
+        "database_frame_index": 1476,
+        "distance_m": 20.6528013058522
+      }
+    ]
+  },
+  {
+    "query_frame_index": 16356,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 16031,
+        "distance_m": 6.320324314528572
+      },
+      {
+        "database_frame_index": 1658,
+        "distance_m": 7.618416921563074
+      },
+      {
+        "database_frame_index": 4884,
+        "distance_m": 15.712899858530294
+      },
+      {
+        "database_frame_index": 10229,
+        "distance_m": 18.247084024519637
+      }
+    ]
+  },
+  {
+    "query_frame_index": 16506,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 10380,
+        "distance_m": 1.9818171909025857
+      },
+      {
+        "database_frame_index": 16172,
+        "distance_m": 16.776996466821874
+      }
+    ]
+  },
+  {
+    "query_frame_index": 16656,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 16378,
+        "distance_m": 12.17258187411534
+      }
+    ]
+  },
+  {
+    "query_frame_index": 16771,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 16489,
+        "distance_m": 7.98145306756826
+      }
+    ]
+  },
+  {
+    "query_frame_index": 16880,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 16611,
+        "distance_m": 18.08550803760432
+      },
+      {
+        "database_frame_index": 16663,
+        "distance_m": 22.08087113938419
+      }
+    ]
+  },
+  {
+    "query_frame_index": 17124,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 16882,
+        "distance_m": 5.315159063399161
+      },
+      {
+        "database_frame_index": 2278,
+        "distance_m": 15.26352454511363
+      },
+      {
+        "database_frame_index": 5694,
+        "distance_m": 22.081587701113094
+      },
+      {
+        "database_frame_index": 2313,
+        "distance_m": 24.067682726724925
+      }
+    ]
+  },
+  {
+    "query_frame_index": 17306,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 17017,
+        "distance_m": 4.214629580020834
+      },
+      {
+        "database_frame_index": 2468,
+        "distance_m": 10.071594605113011
+      },
+      {
+        "database_frame_index": 11782,
+        "distance_m": 12.417731758158455
+      }
+    ]
+  },
+  {
+    "query_frame_index": 17515,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 17188,
+        "distance_m": 16.99207012787664
+      },
+      {
+        "database_frame_index": 17241,
+        "distance_m": 19.676874224782836
+      }
+    ]
+  },
+  {
+    "query_frame_index": 17633,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 17365,
+        "distance_m": 13.777284750193418
+      }
+    ]
+  },
+  {
+    "query_frame_index": 17748,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 17456,
+        "distance_m": 9.582386209352826
+      }
+    ]
+  },
+  {
+    "query_frame_index": 17957,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 9073,
+        "distance_m": 8.305939263886286
+      },
+      {
+        "database_frame_index": 19239,
+        "distance_m": 10.563964483130167
+      },
+      {
+        "database_frame_index": 17719,
+        "distance_m": 12.615168443159249
+      }
+    ]
+  },
+  {
+    "query_frame_index": 18080,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 9204,
+        "distance_m": 7.406434930202881
+      },
+      {
+        "database_frame_index": 19400,
+        "distance_m": 8.782877356643954
+      },
+      {
+        "database_frame_index": 17860,
+        "distance_m": 12.68016360742941
+      }
+    ]
+  },
+  {
+    "query_frame_index": 18194,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 17991,
+        "distance_m": 13.66536489799076
+      },
+      {
+        "database_frame_index": 9348,
+        "distance_m": 15.421061521244956
+      },
+      {
+        "database_frame_index": 9383,
+        "distance_m": 24.642607230021046
+      }
+    ]
+  },
+  {
+    "query_frame_index": 18320,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 18171,
+        "distance_m": 12.265144248742692
+      }
+    ]
+  },
+  {
+    "query_frame_index": 18526,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 18386,
+        "distance_m": 2.9496630847537046
+      },
+      {
+        "database_frame_index": 8244,
+        "distance_m": 5.094621560433096
+      },
+      {
+        "database_frame_index": 10789,
+        "distance_m": 7.292013872503102
+      }
+    ]
+  },
+  {
+    "query_frame_index": 18660,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 19899,
+        "distance_m": 5.33774533503612
+      },
+      {
+        "database_frame_index": 8410,
+        "distance_m": 19.930697259737197
+      },
+      {
+        "database_frame_index": 21021,
+        "distance_m": 19.990634580152523
+      },
+      {
+        "database_frame_index": 10988,
+        "distance_m": 20.24729634558234
+      },
+      {
+        "database_frame_index": 18558,
+        "distance_m": 21.156459806966144
+      }
+    ]
+  },
+  {
+    "query_frame_index": 18822,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 21204,
+        "distance_m": 4.568474788842867
+      },
+      {
+        "database_frame_index": 20085,
+        "distance_m": 8.150107090415721
+      },
+      {
+        "database_frame_index": 18753,
+        "distance_m": 11.455544566351497
+      },
+      {
+        "database_frame_index": 11189,
+        "distance_m": 13.458057837214511
+      },
+      {
+        "database_frame_index": 8600,
+        "distance_m": 16.777066866449857
+      }
+    ]
+  },
+  {
+    "query_frame_index": 19001,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 18940,
+        "distance_m": 1.9664411362263658
+      },
+      {
+        "database_frame_index": 11367,
+        "distance_m": 5.637981627220477
+      },
+      {
+        "database_frame_index": 8761,
+        "distance_m": 10.453580073741543
+      },
+      {
+        "database_frame_index": 6078,
+        "distance_m": 12.61925130268558
+      },
+      {
+        "database_frame_index": 20272,
+        "distance_m": 15.195178510831116
+      }
+    ]
+  },
+  {
+    "query_frame_index": 19146,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 8894,
+        "distance_m": 12.27978160323936
+      },
+      {
+        "database_frame_index": 6211,
+        "distance_m": 12.79854912021746
+      },
+      {
+        "database_frame_index": 17538,
+        "distance_m": 12.889997579789663
+      },
+      {
+        "database_frame_index": 19066,
+        "distance_m": 16.660486618973476
+      }
+    ]
+  },
+  {
+    "query_frame_index": 19283,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 9111,
+        "distance_m": 4.624000355735638
+      },
+      {
+        "database_frame_index": 19278,
+        "distance_m": 9.090337775517792
+      },
+      {
+        "database_frame_index": 17757,
+        "distance_m": 9.092899345803273
+      }
+    ]
+  },
+  {
+    "query_frame_index": 19437,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 19491,
+        "distance_m": 4.058369913761523
+      },
+      {
+        "database_frame_index": 9244,
+        "distance_m": 21.280289365520865
+      }
+    ]
+  },
+  {
+    "query_frame_index": 19571,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 20737,
+        "distance_m": 12.259042901163232
+      },
+      {
+        "database_frame_index": 19708,
+        "distance_m": 17.9885593949137
+      },
+      {
+        "database_frame_index": 19647,
+        "distance_m": 20.63666462554237
+      },
+      {
+        "database_frame_index": 20852,
+        "distance_m": 22.98059864011615
+      },
+      {
+        "database_frame_index": 10854,
+        "distance_m": 24.409806356803017
+      },
+      {
+        "database_frame_index": 18426,
+        "distance_m": 24.79913523516146
+      }
+    ]
+  },
+  {
+    "query_frame_index": 19803,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 19899,
+        "distance_m": 4.063647608862974
+      },
+      {
+        "database_frame_index": 8410,
+        "distance_m": 18.589678396380698
+      },
+      {
+        "database_frame_index": 21021,
+        "distance_m": 18.619656277344284
+      },
+      {
+        "database_frame_index": 10988,
+        "distance_m": 18.92944045952212
+      },
+      {
+        "database_frame_index": 18558,
+        "distance_m": 19.812304552975203
+      }
+    ]
+  },
+  {
+    "query_frame_index": 19980,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 21204,
+        "distance_m": 4.475059243117944
+      },
+      {
+        "database_frame_index": 20085,
+        "distance_m": 9.301888030731346
+      },
+      {
+        "database_frame_index": 18753,
+        "distance_m": 10.41194763478537
+      },
+      {
+        "database_frame_index": 11189,
+        "distance_m": 12.473193649021466
+      },
+      {
+        "database_frame_index": 8600,
+        "distance_m": 15.712623458768496
+      }
+    ]
+  },
+  {
+    "query_frame_index": 20141,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 18940,
+        "distance_m": 2.7216257424164856
+      },
+      {
+        "database_frame_index": 11367,
+        "distance_m": 4.109584562240415
+      },
+      {
+        "database_frame_index": 8761,
+        "distance_m": 8.860162033400899
+      },
+      {
+        "database_frame_index": 6078,
+        "distance_m": 13.368699531879077
+      },
+      {
+        "database_frame_index": 20272,
+        "distance_m": 13.656614055990609
+      }
+    ]
+  },
+  {
+    "query_frame_index": 20300,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 20492,
+        "distance_m": 7.72428635337608
+      }
+    ]
+  },
+  {
+    "query_frame_index": 20448,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 20662,
+        "distance_m": 5.040461402077639
+      },
+      {
+        "database_frame_index": 19585,
+        "distance_m": 15.653721671767881
+      }
+    ]
+  },
+  {
+    "query_frame_index": 20694,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 19845,
+        "distance_m": 8.730057252768626
+      },
+      {
+        "database_frame_index": 18470,
+        "distance_m": 12.3177885473617
+      },
+      {
+        "database_frame_index": 8318,
+        "distance_m": 14.56891678572446
+      },
+      {
+        "database_frame_index": 20921,
+        "distance_m": 22.530470343906458
+      },
+      {
+        "database_frame_index": 10893,
+        "distance_m": 23.826854596356657
+      },
+      {
+        "database_frame_index": 20965,
+        "distance_m": 24.800441694745277
+      }
+    ]
+  },
+  {
+    "query_frame_index": 20841,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 20016,
+        "distance_m": 2.706616266347798
+      },
+      {
+        "database_frame_index": 21150,
+        "distance_m": 10.00972432328893
+      },
+      {
+        "database_frame_index": 11125,
+        "distance_m": 12.778958471170766
+      },
+      {
+        "database_frame_index": 8538,
+        "distance_m": 17.13301199709676
+      },
+      {
+        "database_frame_index": 18706,
+        "distance_m": 17.83738463773007
+      }
+    ]
+  },
+  {
+    "query_frame_index": 21121,
+    "has_match": true,
+    "matches": [
+      {
+        "database_frame_index": 11313,
+        "distance_m": 2.09737759858759
+      },
+      {
+        "database_frame_index": 21414,
+        "distance_m": 2.866253961456137
+      },
+      {
+        "database_frame_index": 18871,
+        "distance_m": 3.3966359889547637
+      },
+      {
+        "database_frame_index": 8723,
+        "distance_m": 5.630247824010306
+      },
+      {
+        "database_frame_index": 20225,
+        "distance_m": 9.148691163469048
+      },
+      {
+        "database_frame_index": 5973,
+        "distance_m": 19.77824655741851
+      },
+      {
+        "database_frame_index": 6025,
+        "distance_m": 19.96071467461514
+      }
+    ]
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "split": "development",
+  "parameters": {
+    "temperature": 0.1,
+    "inlier_cap": 100,
+    "a_weights": [
+      0.6,
+      0.3,
+      0.1
+    ],
+    "ab_weights": [
+      0.55,
+      0.25,
+      0.1,
+      0.1
+    ],
+    "grid_size": 4,
+    "min_inliers": 30,
+    "min_ratio": 0.3,
+    "max_similarity_drop": 0.1,
+    "relaxed_min_inliers": 15,
+    "relaxed_min_similarity": 0.4,
+    "relaxed_min_margin": 0.08,
+    "relaxed_min_ratio": 0.35,
+    "relaxed_min_coverage": 0.375,
+    "early_min_inliers": 60,
+    "early_min_ratio": 0.4,
+    "early_min_coverage": 0.375,
+    "stages": [
+      1,
+      3,
+      5
+    ]
+  },
+  "estimated_runtime": "Cached descriptor, ranking, and query feature time plus the cached reference extraction, matching, and RANSAC times of examined candidates. This estimate excludes AVGR bookkeeping and plotting.",
+  "results": {
+    "netvlad": {
+      "baseline": {
+        "queries": 40,
+        "accuracy": 0.35,
+        "accepted_match_precision": 0.5185185185185185,
+        "false_accepts": 13,
+        "false_acceptance_rate": 0.325,
+        "rejections": 13,
+        "rejection_rate": 0.325,
+        "candidates_verified": 200,
+        "mean_candidates_verified": 5.0,
+        "early_stops": 0,
+        "mean_estimated_runtime_ms": 460.90559501899406
+      },
+      "A": {
+        "queries": 40,
+        "accuracy": 0.375,
+        "accepted_match_precision": 0.5555555555555556,
+        "false_accepts": 12,
+        "false_acceptance_rate": 0.3,
+        "rejections": 13,
+        "rejection_rate": 0.325,
+        "candidates_verified": 200,
+        "mean_candidates_verified": 5.0,
+        "early_stops": 0,
+        "mean_estimated_runtime_ms": 460.90559501899406
+      },
+      "AB": {
+        "queries": 40,
+        "accuracy": 0.375,
+        "accepted_match_precision": 0.5555555555555556,
+        "false_accepts": 12,
+        "false_acceptance_rate": 0.3,
+        "rejections": 13,
+        "rejection_rate": 0.325,
+        "candidates_verified": 200,
+        "mean_candidates_verified": 5.0,
+        "early_stops": 0,
+        "mean_estimated_runtime_ms": 460.90559501899406
+      },
+      "ABC": {
+        "queries": 40,
+        "accuracy": 0.375,
+        "accepted_match_precision": 0.5555555555555556,
+        "false_accepts": 12,
+        "false_acceptance_rate": 0.3,
+        "rejections": 13,
+        "rejection_rate": 0.325,
+        "candidates_verified": 200,
+        "mean_candidates_verified": 5.0,
+        "early_stops": 0,
+        "mean_estimated_runtime_ms": 460.90559501899406
+      },
+      "ABCE": {
+        "queries": 40,
+        "accuracy": 0.375,
+        "accepted_match_precision": 0.5555555555555556,
+        "false_accepts": 12,
+        "false_acceptance_rate": 0.3,
+        "rejections": 13,
+        "rejection_rate": 0.325,
+        "candidates_verified": 178,
+        "mean_candidates_verified": 4.45,
+        "early_stops": 6,
+        "mean_estimated_runtime_ms": 426.2913200072944
+      }
+    },
+    "salad": {
+      "baseline": {
+        "queries": 40,
+        "accuracy": 0.825,
+        "accepted_match_precision": 0.9166666666666666,
+        "false_accepts": 3,
+        "false_acceptance_rate": 0.075,
+        "rejections": 4,
+        "rejection_rate": 0.1,
+        "candidates_verified": 200,
+        "mean_candidates_verified": 5.0,
+        "early_stops": 0,
+        "mean_estimated_runtime_ms": 445.03836990334094
+      },
+      "A": {
+        "queries": 40,
+        "accuracy": 0.825,
+        "accepted_match_precision": 0.9166666666666666,
+        "false_accepts": 3,
+        "false_acceptance_rate": 0.075,
+        "rejections": 4,
+        "rejection_rate": 0.1,
+        "candidates_verified": 200,
+        "mean_candidates_verified": 5.0,
+        "early_stops": 0,
+        "mean_estimated_runtime_ms": 445.03836990334094
+      },
+      "AB": {
+        "queries": 40,
+        "accuracy": 0.825,
+        "accepted_match_precision": 0.9166666666666666,
+        "false_accepts": 3,
+        "false_acceptance_rate": 0.075,
+        "rejections": 4,
+        "rejection_rate": 0.1,
+        "candidates_verified": 200,
+        "mean_candidates_verified": 5.0,
+        "early_stops": 0,
+        "mean_estimated_runtime_ms": 445.03836990334094
+      },
+      "ABC": {
+        "queries": 40,
+        "accuracy": 0.85,
+        "accepted_match_precision": 0.9444444444444444,
+        "false_accepts": 2,
+        "false_acceptance_rate": 0.05,
+        "rejections": 4,
+        "rejection_rate": 0.1,
+        "candidates_verified": 200,
+        "mean_candidates_verified": 5.0,
+        "early_stops": 0,
+        "mean_estimated_runtime_ms": 445.03836990334094
+      },
+      "ABCE": {
+        "queries": 40,
+        "accuracy": 0.85,
+        "accepted_match_precision": 0.9444444444444444,
+        "false_accepts": 2,
+        "false_acceptance_rate": 0.05,
+        "rejections": 4,
+        "rejection_rate": 0.1,
+        "candidates_verified": 80,
+        "mean_candidates_verified": 2.0,
+        "early_stops": 31,
+        "mean_estimated_runtime_ms": 205.65330240642652
+      }
+    }
+  }
+}

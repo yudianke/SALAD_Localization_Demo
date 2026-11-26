@@ -1,0 +1,3155 @@
+{
+  "source": "https://huggingface.co/datasets/medwa126/UQStLuciaMultipleToD",
+  "source_revision": "fbe3e2a5fbbb84f4367ad968b0eb2a3272c48b7c",
+  "source_files_per_traversal": [
+    "webcam_video.avi",
+    "fGPS.txt"
+  ],
+  "sampling": "Nearest unique frames to evenly spaced cumulative GPS distances",
+  "frame_index_base": 0,
+  "ground_truth_radius_m": 25.0,
+  "earth_radius_m": 6371008.8,
+  "splits": {
+    "database": {
+      "traversal": "180809_1545",
+      "gps_rows": 21434,
+      "video_frames": 21434,
+      "valid_gps_rows": 21434,
+      "target_images": 400,
+      "image_count": 400,
+      "frames": [
+        {
+          "frame_index": 0,
+          "latitude": -27.50405,
+          "longitude": 153.00232499999998,
+          "image": "database/frame_000000.jpg"
+        },
+        {
+          "frame_index": 188,
+          "latitude": -27.504101666666664,
+          "longitude": 153.00269500000002,
+          "image": "database/frame_000188.jpg"
+        },
+        {
+          "frame_index": 241,
+          "latitude": -27.50397666666667,
+          "longitude": 153.00312,
+          "image": "database/frame_000241.jpg"
+        },
+        {
+          "frame_index": 279,
+          "latitude": -27.503911666666667,
+          "longitude": 153.0035266666667,
+          "image": "database/frame_000279.jpg"
+        },
+        {
+          "frame_index": 319,
+          "latitude": -27.50384166666667,
+          "longitude": 153.00397,
+          "image": "database/frame_000319.jpg"
+        },
+        {
+          "frame_index": 360,
+          "latitude": -27.50369333333333,
+          "longitude": 153.00437333333332,
+          "image": "database/frame_000360.jpg"
+        },
+        {
+          "frame_index": 390,
+          "latitude": -27.503421666666668,
+          "longitude": 153.00472666666667,
+          "image": "database/frame_000390.jpg"
+        },
+        {
+          "frame_index": 429,
+          "latitude": -27.50309333333333,
+          "longitude": 153.00504,
+          "image": "database/frame_000429.jpg"
+        },
+        {
+          "frame_index": 456,
+          "latitude": -27.50286833333333,
+          "longitude": 153.00525333333331,
+          "image": "database/frame_000456.jpg"
+        },
+        {
+          "frame_index": 492,
+          "latitude": -27.50255666666667,
+          "longitude": 153.00554333333332,
+          "image": "database/frame_000492.jpg"
+        },
+        {
+          "frame_index": 554,
+          "latitude": -27.50227,
+          "longitude": 153.00597000000002,
+          "image": "database/frame_000554.jpg"
+        },
+        {
+          "frame_index": 599,
+          "latitude": -27.502108333333332,
+          "longitude": 153.00633333333332,
+          "image": "database/frame_000599.jpg"
+        },
+        {
+          "frame_index": 648,
+          "latitude": -27.501883333333332,
+          "longitude": 153.00672833333334,
+          "image": "database/frame_000648.jpg"
+        },
+        {
+          "frame_index": 713,
+          "latitude": -27.501696666666664,
+          "longitude": 153.007125,
+          "image": "database/frame_000713.jpg"
+        },
+        {
+          "frame_index": 767,
+          "latitude": -27.50148,
+          "longitude": 153.00747833333335,
+          "image": "database/frame_000767.jpg"
+        },
+        {
+          "frame_index": 810,
+          "latitude": -27.50124,
+          "longitude": 153.0077916666667,
+          "image": "database/frame_000810.jpg"
+        },
+        {
+          "frame_index": 849,
+          "latitude": -27.500953333333335,
+          "longitude": 153.00816833333334,
+          "image": "database/frame_000849.jpg"
+        },
+        {
+          "frame_index": 879,
+          "latitude": -27.50074833333333,
+          "longitude": 153.00843500000002,
+          "image": "database/frame_000879.jpg"
+        },
+        {
+          "frame_index": 922,
+          "latitude": -27.500440000000005,
+          "longitude": 153.00883333333334,
+          "image": "database/frame_000922.jpg"
+        },
+        {
+          "frame_index": 962,
+          "latitude": -27.500141666666664,
+          "longitude": 153.00922666666665,
+          "image": "database/frame_000962.jpg"
+        },
+        {
+          "frame_index": 983,
+          "latitude": -27.499945000000004,
+          "longitude": 153.00948666666667,
+          "image": "database/frame_000983.jpg"
+        },
+        {
+          "frame_index": 1027,
+          "latitude": -27.499655,
+          "longitude": 153.00986,
+          "image": "database/frame_001027.jpg"
+        },
+        {
+          "frame_index": 1063,
+          "latitude": -27.499378333333333,
+          "longitude": 153.01021166666666,
+          "image": "database/frame_001063.jpg"
+        },
+        {
+          "frame_index": 1102,
+          "latitude": -27.499138333333335,
+          "longitude": 153.01053166666668,
+          "image": "database/frame_001102.jpg"
+        },
+        {
+          "frame_index": 1239,
+          "latitude": -27.49883333333333,
+          "longitude": 153.01062833333333,
+          "image": "database/frame_001239.jpg"
+        },
+        {
+          "frame_index": 1289,
+          "latitude": -27.49871333333333,
+          "longitude": 153.01023666666666,
+          "image": "database/frame_001289.jpg"
+        },
+        {
+          "frame_index": 1343,
+          "latitude": -27.49847666666667,
+          "longitude": 153.00975666666668,
+          "image": "database/frame_001343.jpg"
+        },
+        {
+          "frame_index": 1379,
+          "latitude": -27.498411666666666,
+          "longitude": 153.00934,
+          "image": "database/frame_001379.jpg"
+        },
+        {
+          "frame_index": 1417,
+          "latitude": -27.49849,
+          "longitude": 153.008865,
+          "image": "database/frame_001417.jpg"
+        },
+        {
+          "frame_index": 1438,
+          "latitude": -27.498516666666667,
+          "longitude": 153.00853,
+          "image": "database/frame_001438.jpg"
+        },
+        {
+          "frame_index": 1476,
+          "latitude": -27.498445,
+          "longitude": 153.00806,
+          "image": "database/frame_001476.jpg"
+        },
+        {
+          "frame_index": 1516,
+          "latitude": -27.49837166666667,
+          "longitude": 153.00765666666666,
+          "image": "database/frame_001516.jpg"
+        },
+        {
+          "frame_index": 1577,
+          "latitude": -27.498300000000004,
+          "longitude": 153.00714333333332,
+          "image": "database/frame_001577.jpg"
+        },
+        {
+          "frame_index": 1617,
+          "latitude": -27.49823666666667,
+          "longitude": 153.00675,
+          "image": "database/frame_001617.jpg"
+        },
+        {
+          "frame_index": 1658,
+          "latitude": -27.498171666666668,
+          "longitude": 153.00632166666668,
+          "image": "database/frame_001658.jpg"
+        },
+        {
+          "frame_index": 1699,
+          "latitude": -27.498103333333333,
+          "longitude": 153.005865,
+          "image": "database/frame_001699.jpg"
+        },
+        {
+          "frame_index": 1742,
+          "latitude": -27.49804166666667,
+          "longitude": 153.00539833333332,
+          "image": "database/frame_001742.jpg"
+        },
+        {
+          "frame_index": 1780,
+          "latitude": -27.497961666666665,
+          "longitude": 153.004935,
+          "image": "database/frame_001780.jpg"
+        },
+        {
+          "frame_index": 1813,
+          "latitude": -27.49789333333333,
+          "longitude": 153.00449666666665,
+          "image": "database/frame_001813.jpg"
+        },
+        {
+          "frame_index": 1852,
+          "latitude": -27.497903333333337,
+          "longitude": 153.00409,
+          "image": "database/frame_001852.jpg"
+        },
+        {
+          "frame_index": 1903,
+          "latitude": -27.49799666666667,
+          "longitude": 153.00361833333332,
+          "image": "database/frame_001903.jpg"
+        },
+        {
+          "frame_index": 1941,
+          "latitude": -27.498071666666668,
+          "longitude": 153.00327000000001,
+          "image": "database/frame_001941.jpg"
+        },
+        {
+          "frame_index": 1993,
+          "latitude": -27.498178333333332,
+          "longitude": 153.00271833333332,
+          "image": "database/frame_001993.jpg"
+        },
+        {
+          "frame_index": 2031,
+          "latitude": -27.498195000000003,
+          "longitude": 153.00234833333334,
+          "image": "database/frame_002031.jpg"
+        },
+        {
+          "frame_index": 2102,
+          "latitude": -27.498286666666665,
+          "longitude": 153.00188166666666,
+          "image": "database/frame_002102.jpg"
+        },
+        {
+          "frame_index": 2153,
+          "latitude": -27.498448333333332,
+          "longitude": 153.00145,
+          "image": "database/frame_002153.jpg"
+        },
+        {
+          "frame_index": 2186,
+          "latitude": -27.49864166666667,
+          "longitude": 153.00112499999997,
+          "image": "database/frame_002186.jpg"
+        },
+        {
+          "frame_index": 2228,
+          "latitude": -27.498928333333332,
+          "longitude": 153.00085333333334,
+          "image": "database/frame_002228.jpg"
+        },
+        {
+          "frame_index": 2278,
+          "latitude": -27.499334999999995,
+          "longitude": 153.00054333333335,
+          "image": "database/frame_002278.jpg"
+        },
+        {
+          "frame_index": 2313,
+          "latitude": -27.499631666666666,
+          "longitude": 153.00032666666667,
+          "image": "database/frame_002313.jpg"
+        },
+        {
+          "frame_index": 2366,
+          "latitude": -27.49990833333333,
+          "longitude": 153.00005666666667,
+          "image": "database/frame_002366.jpg"
+        },
+        {
+          "frame_index": 2428,
+          "latitude": -27.499973333333333,
+          "longitude": 152.99959500000003,
+          "image": "database/frame_002428.jpg"
+        },
+        {
+          "frame_index": 2468,
+          "latitude": -27.500005,
+          "longitude": 152.99914333333334,
+          "image": "database/frame_002468.jpg"
+        },
+        {
+          "frame_index": 2507,
+          "latitude": -27.500038333333336,
+          "longitude": 152.99867166666667,
+          "image": "database/frame_002507.jpg"
+        },
+        {
+          "frame_index": 2542,
+          "latitude": -27.50007666666667,
+          "longitude": 152.99823333333333,
+          "image": "database/frame_002542.jpg"
+        },
+        {
+          "frame_index": 2608,
+          "latitude": -27.50016833333333,
+          "longitude": 152.99779500000002,
+          "image": "database/frame_002608.jpg"
+        },
+        {
+          "frame_index": 2676,
+          "latitude": -27.500429999999998,
+          "longitude": 152.997465,
+          "image": "database/frame_002676.jpg"
+        },
+        {
+          "frame_index": 2726,
+          "latitude": -27.500723333333333,
+          "longitude": 152.9971383333333,
+          "image": "database/frame_002726.jpg"
+        },
+        {
+          "frame_index": 2771,
+          "latitude": -27.500954999999998,
+          "longitude": 152.99687666666665,
+          "image": "database/frame_002771.jpg"
+        },
+        {
+          "frame_index": 2828,
+          "latitude": -27.501258333333332,
+          "longitude": 152.99654,
+          "image": "database/frame_002828.jpg"
+        },
+        {
+          "frame_index": 2924,
+          "latitude": -27.501576666666665,
+          "longitude": 152.99636833333335,
+          "image": "database/frame_002924.jpg"
+        },
+        {
+          "frame_index": 3006,
+          "latitude": -27.501920000000002,
+          "longitude": 152.99664666666666,
+          "image": "database/frame_003006.jpg"
+        },
+        {
+          "frame_index": 3152,
+          "latitude": -27.502156666666664,
+          "longitude": 152.99698166666667,
+          "image": "database/frame_003152.jpg"
+        },
+        {
+          "frame_index": 3231,
+          "latitude": -27.502368333333333,
+          "longitude": 152.99735666666666,
+          "image": "database/frame_003231.jpg"
+        },
+        {
+          "frame_index": 3267,
+          "latitude": -27.502523333333336,
+          "longitude": 152.99773166666668,
+          "image": "database/frame_003267.jpg"
+        },
+        {
+          "frame_index": 3302,
+          "latitude": -27.5028,
+          "longitude": 152.99808833333333,
+          "image": "database/frame_003302.jpg"
+        },
+        {
+          "frame_index": 3343,
+          "latitude": -27.50314166666667,
+          "longitude": 152.9983983333333,
+          "image": "database/frame_003343.jpg"
+        },
+        {
+          "frame_index": 3371,
+          "latitude": -27.503373333333336,
+          "longitude": 152.99860666666666,
+          "image": "database/frame_003371.jpg"
+        },
+        {
+          "frame_index": 3416,
+          "latitude": -27.503716666666666,
+          "longitude": 152.99893166666666,
+          "image": "database/frame_003416.jpg"
+        },
+        {
+          "frame_index": 3458,
+          "latitude": -27.504035,
+          "longitude": 152.99924833333336,
+          "image": "database/frame_003458.jpg"
+        },
+        {
+          "frame_index": 3496,
+          "latitude": -27.504323333333332,
+          "longitude": 152.99961,
+          "image": "database/frame_003496.jpg"
+        },
+        {
+          "frame_index": 3525,
+          "latitude": -27.504478333333335,
+          "longitude": 152.99989,
+          "image": "database/frame_003525.jpg"
+        },
+        {
+          "frame_index": 3570,
+          "latitude": -27.50463333333333,
+          "longitude": 153.00034666666667,
+          "image": "database/frame_003570.jpg"
+        },
+        {
+          "frame_index": 3614,
+          "latitude": -27.504716666666663,
+          "longitude": 153.00082,
+          "image": "database/frame_003614.jpg"
+        },
+        {
+          "frame_index": 3652,
+          "latitude": -27.504695,
+          "longitude": 153.001315,
+          "image": "database/frame_003652.jpg"
+        },
+        {
+          "frame_index": 3676,
+          "latitude": -27.504611666666666,
+          "longitude": 153.00163166666667,
+          "image": "database/frame_003676.jpg"
+        },
+        {
+          "frame_index": 3717,
+          "latitude": -27.50442666666667,
+          "longitude": 153.00206333333333,
+          "image": "database/frame_003717.jpg"
+        },
+        {
+          "frame_index": 3758,
+          "latitude": -27.504215,
+          "longitude": 153.0025016666667,
+          "image": "database/frame_003758.jpg"
+        },
+        {
+          "frame_index": 3795,
+          "latitude": -27.504031666666666,
+          "longitude": 153.00295333333332,
+          "image": "database/frame_003795.jpg"
+        },
+        {
+          "frame_index": 3824,
+          "latitude": -27.503965,
+          "longitude": 153.00327166666665,
+          "image": "database/frame_003824.jpg"
+        },
+        {
+          "frame_index": 3848,
+          "latitude": -27.503890000000002,
+          "longitude": 153.003755,
+          "image": "database/frame_003848.jpg"
+        },
+        {
+          "frame_index": 3892,
+          "latitude": -27.503786666666663,
+          "longitude": 153.00420833333334,
+          "image": "database/frame_003892.jpg"
+        },
+        {
+          "frame_index": 3928,
+          "latitude": -27.503555,
+          "longitude": 153.004615,
+          "image": "database/frame_003928.jpg"
+        },
+        {
+          "frame_index": 3950,
+          "latitude": -27.503341666666664,
+          "longitude": 153.00483333333335,
+          "image": "database/frame_003950.jpg"
+        },
+        {
+          "frame_index": 3989,
+          "latitude": -27.503013333333335,
+          "longitude": 153.00514,
+          "image": "database/frame_003989.jpg"
+        },
+        {
+          "frame_index": 4026,
+          "latitude": -27.502711666666663,
+          "longitude": 153.00541833333332,
+          "image": "database/frame_004026.jpg"
+        },
+        {
+          "frame_index": 4085,
+          "latitude": -27.502395,
+          "longitude": 153.00576,
+          "image": "database/frame_004085.jpg"
+        },
+        {
+          "frame_index": 4147,
+          "latitude": -27.50218166666667,
+          "longitude": 153.00617833333334,
+          "image": "database/frame_004147.jpg"
+        },
+        {
+          "frame_index": 4183,
+          "latitude": -27.502031666666667,
+          "longitude": 153.00650333333334,
+          "image": "database/frame_004183.jpg"
+        },
+        {
+          "frame_index": 4262,
+          "latitude": -27.501723333333334,
+          "longitude": 153.00685333333334,
+          "image": "database/frame_004262.jpg"
+        },
+        {
+          "frame_index": 4312,
+          "latitude": -27.501384999999996,
+          "longitude": 153.00678333333332,
+          "image": "database/frame_004312.jpg"
+        },
+        {
+          "frame_index": 4376,
+          "latitude": -27.500993333333334,
+          "longitude": 153.00660000000002,
+          "image": "database/frame_004376.jpg"
+        },
+        {
+          "frame_index": 4436,
+          "latitude": -27.500590000000003,
+          "longitude": 153.00672833333334,
+          "image": "database/frame_004436.jpg"
+        },
+        {
+          "frame_index": 4479,
+          "latitude": -27.500271666666663,
+          "longitude": 153.0068,
+          "image": "database/frame_004479.jpg"
+        },
+        {
+          "frame_index": 4532,
+          "latitude": -27.49977666666667,
+          "longitude": 153.00690333333333,
+          "image": "database/frame_004532.jpg"
+        },
+        {
+          "frame_index": 4572,
+          "latitude": -27.49943,
+          "longitude": 153.007035,
+          "image": "database/frame_004572.jpg"
+        },
+        {
+          "frame_index": 4615,
+          "latitude": -27.499068333333337,
+          "longitude": 153.00718833333335,
+          "image": "database/frame_004615.jpg"
+        },
+        {
+          "frame_index": 4655,
+          "latitude": -27.49871,
+          "longitude": 153.00733833333334,
+          "image": "database/frame_004655.jpg"
+        },
+        {
+          "frame_index": 4771,
+          "latitude": -27.49835333333333,
+          "longitude": 153.00739000000002,
+          "image": "database/frame_004771.jpg"
+        },
+        {
+          "frame_index": 4842,
+          "latitude": -27.49826666666667,
+          "longitude": 153.00697833333334,
+          "image": "database/frame_004842.jpg"
+        },
+        {
+          "frame_index": 4884,
+          "latitude": -27.498201666666667,
+          "longitude": 153.00655166666667,
+          "image": "database/frame_004884.jpg"
+        },
+        {
+          "frame_index": 4930,
+          "latitude": -27.49813,
+          "longitude": 153.00606666666667,
+          "image": "database/frame_004930.jpg"
+        },
+        {
+          "frame_index": 4975,
+          "latitude": -27.498055,
+          "longitude": 153.00556666666668,
+          "image": "database/frame_004975.jpg"
+        },
+        {
+          "frame_index": 4998,
+          "latitude": -27.498003333333333,
+          "longitude": 153.00524,
+          "image": "database/frame_004998.jpg"
+        },
+        {
+          "frame_index": 5049,
+          "latitude": -27.49791,
+          "longitude": 153.00467500000002,
+          "image": "database/frame_005049.jpg"
+        },
+        {
+          "frame_index": 5120,
+          "latitude": -27.497884999999997,
+          "longitude": 153.004305,
+          "image": "database/frame_005120.jpg"
+        },
+        {
+          "frame_index": 5197,
+          "latitude": -27.497958333333333,
+          "longitude": 153.00383166666668,
+          "image": "database/frame_005197.jpg"
+        },
+        {
+          "frame_index": 5248,
+          "latitude": -27.49804,
+          "longitude": 153.00345833333333,
+          "image": "database/frame_005248.jpg"
+        },
+        {
+          "frame_index": 5298,
+          "latitude": -27.49813,
+          "longitude": 153.00301666666667,
+          "image": "database/frame_005298.jpg"
+        },
+        {
+          "frame_index": 5346,
+          "latitude": -27.498195000000003,
+          "longitude": 153.00248666666667,
+          "image": "database/frame_005346.jpg"
+        },
+        {
+          "frame_index": 5387,
+          "latitude": -27.49822,
+          "longitude": 153.00211,
+          "image": "database/frame_005387.jpg"
+        },
+        {
+          "frame_index": 5440,
+          "latitude": -27.498381666666667,
+          "longitude": 153.00161333333332,
+          "image": "database/frame_005440.jpg"
+        },
+        {
+          "frame_index": 5475,
+          "latitude": -27.49858,
+          "longitude": 153.001225,
+          "image": "database/frame_005475.jpg"
+        },
+        {
+          "frame_index": 5510,
+          "latitude": -27.498870000000004,
+          "longitude": 153.00091833333332,
+          "image": "database/frame_005510.jpg"
+        },
+        {
+          "frame_index": 5565,
+          "latitude": -27.499155000000005,
+          "longitude": 153.00068000000002,
+          "image": "database/frame_005565.jpg"
+        },
+        {
+          "frame_index": 5694,
+          "latitude": -27.499496666666666,
+          "longitude": 153.00066999999999,
+          "image": "database/frame_005694.jpg"
+        },
+        {
+          "frame_index": 5756,
+          "latitude": -27.49980833333333,
+          "longitude": 153.000915,
+          "image": "database/frame_005756.jpg"
+        },
+        {
+          "frame_index": 5829,
+          "latitude": -27.500053333333334,
+          "longitude": 153.00130166666668,
+          "image": "database/frame_005829.jpg"
+        },
+        {
+          "frame_index": 5923,
+          "latitude": -27.500396666666667,
+          "longitude": 153.00146,
+          "image": "database/frame_005923.jpg"
+        },
+        {
+          "frame_index": 5973,
+          "latitude": -27.500784999999997,
+          "longitude": 153.0015116666667,
+          "image": "database/frame_005973.jpg"
+        },
+        {
+          "frame_index": 6025,
+          "latitude": -27.501128333333334,
+          "longitude": 153.00140166666668,
+          "image": "database/frame_006025.jpg"
+        },
+        {
+          "frame_index": 6078,
+          "latitude": -27.501471666666664,
+          "longitude": 153.00119333333333,
+          "image": "database/frame_006078.jpg"
+        },
+        {
+          "frame_index": 6130,
+          "latitude": -27.501826666666663,
+          "longitude": 153.00098,
+          "image": "database/frame_006130.jpg"
+        },
+        {
+          "frame_index": 6177,
+          "latitude": -27.50224166666667,
+          "longitude": 153.00073166666667,
+          "image": "database/frame_006177.jpg"
+        },
+        {
+          "frame_index": 6211,
+          "latitude": -27.502538333333337,
+          "longitude": 153.00055,
+          "image": "database/frame_006211.jpg"
+        },
+        {
+          "frame_index": 6249,
+          "latitude": -27.50289,
+          "longitude": 153.00035,
+          "image": "database/frame_006249.jpg"
+        },
+        {
+          "frame_index": 6306,
+          "latitude": -27.503265000000003,
+          "longitude": 153.00005666666667,
+          "image": "database/frame_006306.jpg"
+        },
+        {
+          "frame_index": 6607,
+          "latitude": -27.503496666666667,
+          "longitude": 152.99973166666666,
+          "image": "database/frame_006607.jpg"
+        },
+        {
+          "frame_index": 6670,
+          "latitude": -27.503721666666667,
+          "longitude": 152.99943333333334,
+          "image": "database/frame_006670.jpg"
+        },
+        {
+          "frame_index": 6780,
+          "latitude": -27.504033333333336,
+          "longitude": 152.99922999999998,
+          "image": "database/frame_006780.jpg"
+        },
+        {
+          "frame_index": 6850,
+          "latitude": -27.504329999999996,
+          "longitude": 152.99961333333334,
+          "image": "database/frame_006850.jpg"
+        },
+        {
+          "frame_index": 6896,
+          "latitude": -27.504526666666667,
+          "longitude": 152.99999833333334,
+          "image": "database/frame_006896.jpg"
+        },
+        {
+          "frame_index": 6927,
+          "latitude": -27.504628333333336,
+          "longitude": 153.00030833333332,
+          "image": "database/frame_006927.jpg"
+        },
+        {
+          "frame_index": 6965,
+          "latitude": -27.50471333333333,
+          "longitude": 153.00081166666666,
+          "image": "database/frame_006965.jpg"
+        },
+        {
+          "frame_index": 7001,
+          "latitude": -27.50468166666667,
+          "longitude": 153.00134,
+          "image": "database/frame_007001.jpg"
+        },
+        {
+          "frame_index": 7026,
+          "latitude": -27.50459166666667,
+          "longitude": 153.00167666666667,
+          "image": "database/frame_007026.jpg"
+        },
+        {
+          "frame_index": 7066,
+          "latitude": -27.50438166666667,
+          "longitude": 153.00213833333333,
+          "image": "database/frame_007066.jpg"
+        },
+        {
+          "frame_index": 7095,
+          "latitude": -27.50423,
+          "longitude": 153.00244666666669,
+          "image": "database/frame_007095.jpg"
+        },
+        {
+          "frame_index": 7132,
+          "latitude": -27.504035,
+          "longitude": 153.00292,
+          "image": "database/frame_007132.jpg"
+        },
+        {
+          "frame_index": 7153,
+          "latitude": -27.50396166666667,
+          "longitude": 153.00325,
+          "image": "database/frame_007153.jpg"
+        },
+        {
+          "frame_index": 7193,
+          "latitude": -27.503885,
+          "longitude": 153.00374333333332,
+          "image": "database/frame_007193.jpg"
+        },
+        {
+          "frame_index": 7253,
+          "latitude": -27.503766666666667,
+          "longitude": 153.00423833333335,
+          "image": "database/frame_007253.jpg"
+        },
+        {
+          "frame_index": 7290,
+          "latitude": -27.50354666666666,
+          "longitude": 153.00460833333332,
+          "image": "database/frame_007290.jpg"
+        },
+        {
+          "frame_index": 7325,
+          "latitude": -27.503226666666666,
+          "longitude": 153.00492833333334,
+          "image": "database/frame_007325.jpg"
+        },
+        {
+          "frame_index": 7348,
+          "latitude": -27.50300333333333,
+          "longitude": 153.00513833333335,
+          "image": "database/frame_007348.jpg"
+        },
+        {
+          "frame_index": 7387,
+          "latitude": -27.50267666666667,
+          "longitude": 153.00544,
+          "image": "database/frame_007387.jpg"
+        },
+        {
+          "frame_index": 7430,
+          "latitude": -27.50240833333333,
+          "longitude": 153.00571833333333,
+          "image": "database/frame_007430.jpg"
+        },
+        {
+          "frame_index": 7489,
+          "latitude": -27.50218,
+          "longitude": 153.006175,
+          "image": "database/frame_007489.jpg"
+        },
+        {
+          "frame_index": 7520,
+          "latitude": -27.50201666666667,
+          "longitude": 153.00652166666666,
+          "image": "database/frame_007520.jpg"
+        },
+        {
+          "frame_index": 7581,
+          "latitude": -27.501744999999996,
+          "longitude": 153.0068433333333,
+          "image": "database/frame_007581.jpg"
+        },
+        {
+          "frame_index": 7646,
+          "latitude": -27.501293333333333,
+          "longitude": 153.00675833333335,
+          "image": "database/frame_007646.jpg"
+        },
+        {
+          "frame_index": 7695,
+          "latitude": -27.500979999999995,
+          "longitude": 153.00659499999998,
+          "image": "database/frame_007695.jpg"
+        },
+        {
+          "frame_index": 7759,
+          "latitude": -27.500561666666666,
+          "longitude": 153.00673166666667,
+          "image": "database/frame_007759.jpg"
+        },
+        {
+          "frame_index": 7801,
+          "latitude": -27.50024166666667,
+          "longitude": 153.00681,
+          "image": "database/frame_007801.jpg"
+        },
+        {
+          "frame_index": 7868,
+          "latitude": -27.499828333333333,
+          "longitude": 153.00683333333333,
+          "image": "database/frame_007868.jpg"
+        },
+        {
+          "frame_index": 7956,
+          "latitude": -27.49987666666667,
+          "longitude": 153.00644833333334,
+          "image": "database/frame_007956.jpg"
+        },
+        {
+          "frame_index": 8022,
+          "latitude": -27.500036666666666,
+          "longitude": 153.0059566666667,
+          "image": "database/frame_008022.jpg"
+        },
+        {
+          "frame_index": 8076,
+          "latitude": -27.500071666666667,
+          "longitude": 153.005515,
+          "image": "database/frame_008076.jpg"
+        },
+        {
+          "frame_index": 8116,
+          "latitude": -27.500251666666667,
+          "longitude": 153.00521666666666,
+          "image": "database/frame_008116.jpg"
+        },
+        {
+          "frame_index": 8164,
+          "latitude": -27.500541666666663,
+          "longitude": 153.00478166666664,
+          "image": "database/frame_008164.jpg"
+        },
+        {
+          "frame_index": 8201,
+          "latitude": -27.500736666666665,
+          "longitude": 153.00438333333335,
+          "image": "database/frame_008201.jpg"
+        },
+        {
+          "frame_index": 8244,
+          "latitude": -27.50092833333333,
+          "longitude": 153.00396666666666,
+          "image": "database/frame_008244.jpg"
+        },
+        {
+          "frame_index": 8271,
+          "latitude": -27.501044999999998,
+          "longitude": 153.003695,
+          "image": "database/frame_008271.jpg"
+        },
+        {
+          "frame_index": 8318,
+          "latitude": -27.501174999999996,
+          "longitude": 153.00319499999998,
+          "image": "database/frame_008318.jpg"
+        },
+        {
+          "frame_index": 8356,
+          "latitude": -27.501114999999995,
+          "longitude": 153.00279666666665,
+          "image": "database/frame_008356.jpg"
+        },
+        {
+          "frame_index": 8410,
+          "latitude": -27.500861666666665,
+          "longitude": 153.00241499999998,
+          "image": "database/frame_008410.jpg"
+        },
+        {
+          "frame_index": 8458,
+          "latitude": -27.50044666666667,
+          "longitude": 153.00232333333332,
+          "image": "database/frame_008458.jpg"
+        },
+        {
+          "frame_index": 8538,
+          "latitude": -27.500271666666663,
+          "longitude": 153.00203666666667,
+          "image": "database/frame_008538.jpg"
+        },
+        {
+          "frame_index": 8600,
+          "latitude": -27.500291666666666,
+          "longitude": 153.00156,
+          "image": "database/frame_008600.jpg"
+        },
+        {
+          "frame_index": 8676,
+          "latitude": -27.50063,
+          "longitude": 153.00146833333335,
+          "image": "database/frame_008676.jpg"
+        },
+        {
+          "frame_index": 8723,
+          "latitude": -27.500998333333335,
+          "longitude": 153.00143166666666,
+          "image": "database/frame_008723.jpg"
+        },
+        {
+          "frame_index": 8761,
+          "latitude": -27.50129666666667,
+          "longitude": 153.00126666666665,
+          "image": "database/frame_008761.jpg"
+        },
+        {
+          "frame_index": 8807,
+          "latitude": -27.50173,
+          "longitude": 153.00101333333333,
+          "image": "database/frame_008807.jpg"
+        },
+        {
+          "frame_index": 8843,
+          "latitude": -27.502086666666667,
+          "longitude": 153.00081,
+          "image": "database/frame_008843.jpg"
+        },
+        {
+          "frame_index": 8894,
+          "latitude": -27.502414999999996,
+          "longitude": 153.00062,
+          "image": "database/frame_008894.jpg"
+        },
+        {
+          "frame_index": 8968,
+          "latitude": -27.502571666666668,
+          "longitude": 153.00095166666668,
+          "image": "database/frame_008968.jpg"
+        },
+        {
+          "frame_index": 9033,
+          "latitude": -27.502650000000003,
+          "longitude": 153.00142666666667,
+          "image": "database/frame_009033.jpg"
+        },
+        {
+          "frame_index": 9073,
+          "latitude": -27.50270833333333,
+          "longitude": 153.00181333333333,
+          "image": "database/frame_009073.jpg"
+        },
+        {
+          "frame_index": 9111,
+          "latitude": -27.502776666666666,
+          "longitude": 153.00222666666664,
+          "image": "database/frame_009111.jpg"
+        },
+        {
+          "frame_index": 9163,
+          "latitude": -27.502823333333335,
+          "longitude": 153.00268666666668,
+          "image": "database/frame_009163.jpg"
+        },
+        {
+          "frame_index": 9204,
+          "latitude": -27.502805,
+          "longitude": 153.00317333333334,
+          "image": "database/frame_009204.jpg"
+        },
+        {
+          "frame_index": 9244,
+          "latitude": -27.502779999999998,
+          "longitude": 153.00356333333332,
+          "image": "database/frame_009244.jpg"
+        },
+        {
+          "frame_index": 9295,
+          "latitude": -27.502650000000003,
+          "longitude": 153.00397166666667,
+          "image": "database/frame_009295.jpg"
+        },
+        {
+          "frame_index": 9348,
+          "latitude": -27.502284999999997,
+          "longitude": 153.00431166666667,
+          "image": "database/frame_009348.jpg"
+        },
+        {
+          "frame_index": 9383,
+          "latitude": -27.502006666666663,
+          "longitude": 153.00456833333334,
+          "image": "database/frame_009383.jpg"
+        },
+        {
+          "frame_index": 9457,
+          "latitude": -27.50166166666667,
+          "longitude": 153.00478333333334,
+          "image": "database/frame_009457.jpg"
+        },
+        {
+          "frame_index": 9532,
+          "latitude": -27.501695,
+          "longitude": 153.00522,
+          "image": "database/frame_009532.jpg"
+        },
+        {
+          "frame_index": 9584,
+          "latitude": -27.50153833333333,
+          "longitude": 153.00558666666666,
+          "image": "database/frame_009584.jpg"
+        },
+        {
+          "frame_index": 9631,
+          "latitude": -27.501335,
+          "longitude": 153.00601,
+          "image": "database/frame_009631.jpg"
+        },
+        {
+          "frame_index": 9687,
+          "latitude": -27.501141666666665,
+          "longitude": 153.00641666666667,
+          "image": "database/frame_009687.jpg"
+        },
+        {
+          "frame_index": 9762,
+          "latitude": -27.50077666666667,
+          "longitude": 153.0066633333333,
+          "image": "database/frame_009762.jpg"
+        },
+        {
+          "frame_index": 9816,
+          "latitude": -27.500386666666667,
+          "longitude": 153.00677833333333,
+          "image": "database/frame_009816.jpg"
+        },
+        {
+          "frame_index": 9853,
+          "latitude": -27.500038333333336,
+          "longitude": 153.006855,
+          "image": "database/frame_009853.jpg"
+        },
+        {
+          "frame_index": 9889,
+          "latitude": -27.499655,
+          "longitude": 153.006945,
+          "image": "database/frame_009889.jpg"
+        },
+        {
+          "frame_index": 9930,
+          "latitude": -27.499259999999996,
+          "longitude": 153.007105,
+          "image": "database/frame_009930.jpg"
+        },
+        {
+          "frame_index": 9968,
+          "latitude": -27.498855000000002,
+          "longitude": 153.00728333333333,
+          "image": "database/frame_009968.jpg"
+        },
+        {
+          "frame_index": 10005,
+          "latitude": -27.498546666666666,
+          "longitude": 153.00741833333333,
+          "image": "database/frame_010005.jpg"
+        },
+        {
+          "frame_index": 10136,
+          "latitude": -27.498313333333332,
+          "longitude": 153.00717500000002,
+          "image": "database/frame_010136.jpg"
+        },
+        {
+          "frame_index": 10193,
+          "latitude": -27.498240000000003,
+          "longitude": 153.00668833333333,
+          "image": "database/frame_010193.jpg"
+        },
+        {
+          "frame_index": 10229,
+          "latitude": -27.49816333333333,
+          "longitude": 153.0062133333333,
+          "image": "database/frame_010229.jpg"
+        },
+        {
+          "frame_index": 10260,
+          "latitude": -27.498111666666667,
+          "longitude": 153.00588333333332,
+          "image": "database/frame_010260.jpg"
+        },
+        {
+          "frame_index": 10315,
+          "latitude": -27.498083333333337,
+          "longitude": 153.0054,
+          "image": "database/frame_010315.jpg"
+        },
+        {
+          "frame_index": 10380,
+          "latitude": -27.49842833333333,
+          "longitude": 153.00526166666666,
+          "image": "database/frame_010380.jpg"
+        },
+        {
+          "frame_index": 10439,
+          "latitude": -27.498840000000005,
+          "longitude": 153.00506166666668,
+          "image": "database/frame_010439.jpg"
+        },
+        {
+          "frame_index": 10488,
+          "latitude": -27.499086666666667,
+          "longitude": 153.00471166666665,
+          "image": "database/frame_010488.jpg"
+        },
+        {
+          "frame_index": 10528,
+          "latitude": -27.499363333333335,
+          "longitude": 153.00450166666667,
+          "image": "database/frame_010528.jpg"
+        },
+        {
+          "frame_index": 10577,
+          "latitude": -27.49982166666667,
+          "longitude": 153.00439,
+          "image": "database/frame_010577.jpg"
+        },
+        {
+          "frame_index": 10614,
+          "latitude": -27.500161666666667,
+          "longitude": 153.00431333333333,
+          "image": "database/frame_010614.jpg"
+        },
+        {
+          "frame_index": 10659,
+          "latitude": -27.500561666666666,
+          "longitude": 153.00423333333336,
+          "image": "database/frame_010659.jpg"
+        },
+        {
+          "frame_index": 10789,
+          "latitude": -27.500885,
+          "longitude": 153.00407333333334,
+          "image": "database/frame_010789.jpg"
+        },
+        {
+          "frame_index": 10854,
+          "latitude": -27.501081666666664,
+          "longitude": 153.00363000000002,
+          "image": "database/frame_010854.jpg"
+        },
+        {
+          "frame_index": 10893,
+          "latitude": -27.501178333333336,
+          "longitude": 153.00329,
+          "image": "database/frame_010893.jpg"
+        },
+        {
+          "frame_index": 10934,
+          "latitude": -27.501113333333333,
+          "longitude": 153.00277333333332,
+          "image": "database/frame_010934.jpg"
+        },
+        {
+          "frame_index": 10988,
+          "latitude": -27.500868333333333,
+          "longitude": 153.002405,
+          "image": "database/frame_010988.jpg"
+        },
+        {
+          "frame_index": 11028,
+          "latitude": -27.50057,
+          "longitude": 153.00232833333334,
+          "image": "database/frame_011028.jpg"
+        },
+        {
+          "frame_index": 11125,
+          "latitude": -27.500283333333332,
+          "longitude": 153.00208666666668,
+          "image": "database/frame_011125.jpg"
+        },
+        {
+          "frame_index": 11189,
+          "latitude": -27.5003,
+          "longitude": 153.00159833333333,
+          "image": "database/frame_011189.jpg"
+        },
+        {
+          "frame_index": 11264,
+          "latitude": -27.500608333333336,
+          "longitude": 153.00147,
+          "image": "database/frame_011264.jpg"
+        },
+        {
+          "frame_index": 11313,
+          "latitude": -27.500976666666663,
+          "longitude": 153.00146166666667,
+          "image": "database/frame_011313.jpg"
+        },
+        {
+          "frame_index": 11367,
+          "latitude": -27.501351666666665,
+          "longitude": 153.00124333333332,
+          "image": "database/frame_011367.jpg"
+        },
+        {
+          "frame_index": 11445,
+          "latitude": -27.501638333333336,
+          "longitude": 153.00107333333332,
+          "image": "database/frame_011445.jpg"
+        },
+        {
+          "frame_index": 11514,
+          "latitude": -27.501371666666667,
+          "longitude": 153.00074833333335,
+          "image": "database/frame_011514.jpg"
+        },
+        {
+          "frame_index": 11556,
+          "latitude": -27.501116666666668,
+          "longitude": 153.00046666666668,
+          "image": "database/frame_011556.jpg"
+        },
+        {
+          "frame_index": 11599,
+          "latitude": -27.500818333333335,
+          "longitude": 153.00016666666667,
+          "image": "database/frame_011599.jpg"
+        },
+        {
+          "frame_index": 11634,
+          "latitude": -27.50052333333333,
+          "longitude": 152.99985833333332,
+          "image": "database/frame_011634.jpg"
+        },
+        {
+          "frame_index": 11691,
+          "latitude": -27.500198333333334,
+          "longitude": 152.99949833333332,
+          "image": "database/frame_011691.jpg"
+        },
+        {
+          "frame_index": 11782,
+          "latitude": -27.499973333333333,
+          "longitude": 152.9991183333333,
+          "image": "database/frame_011782.jpg"
+        },
+        {
+          "frame_index": 11832,
+          "latitude": -27.500003333333332,
+          "longitude": 152.99865499999999,
+          "image": "database/frame_011832.jpg"
+        },
+        {
+          "frame_index": 11870,
+          "latitude": -27.500045,
+          "longitude": 152.99823333333333,
+          "image": "database/frame_011870.jpg"
+        },
+        {
+          "frame_index": 11919,
+          "latitude": -27.50012166666667,
+          "longitude": 152.99785666666668,
+          "image": "database/frame_011919.jpg"
+        },
+        {
+          "frame_index": 12003,
+          "latitude": -27.500428333333335,
+          "longitude": 152.99745333333334,
+          "image": "database/frame_012003.jpg"
+        },
+        {
+          "frame_index": 12043,
+          "latitude": -27.500650000000004,
+          "longitude": 152.99720333333335,
+          "image": "database/frame_012043.jpg"
+        },
+        {
+          "frame_index": 12088,
+          "latitude": -27.500958333333333,
+          "longitude": 152.99685333333335,
+          "image": "database/frame_012088.jpg"
+        },
+        {
+          "frame_index": 12128,
+          "latitude": -27.501273333333334,
+          "longitude": 152.99651,
+          "image": "database/frame_012128.jpg"
+        },
+        {
+          "frame_index": 12227,
+          "latitude": -27.50159833333333,
+          "longitude": 152.99641166666666,
+          "image": "database/frame_012227.jpg"
+        },
+        {
+          "frame_index": 12283,
+          "latitude": -27.50187,
+          "longitude": 152.99662333333333,
+          "image": "database/frame_012283.jpg"
+        },
+        {
+          "frame_index": 12353,
+          "latitude": -27.501950000000004,
+          "longitude": 152.99702833333333,
+          "image": "database/frame_012353.jpg"
+        },
+        {
+          "frame_index": 12407,
+          "latitude": -27.501795,
+          "longitude": 152.99745,
+          "image": "database/frame_012407.jpg"
+        },
+        {
+          "frame_index": 12466,
+          "latitude": -27.50170333333333,
+          "longitude": 152.99794166666666,
+          "image": "database/frame_012466.jpg"
+        },
+        {
+          "frame_index": 12505,
+          "latitude": -27.50179666666667,
+          "longitude": 152.99829166666666,
+          "image": "database/frame_012505.jpg"
+        },
+        {
+          "frame_index": 12554,
+          "latitude": -27.502143333333333,
+          "longitude": 152.998675,
+          "image": "database/frame_012554.jpg"
+        },
+        {
+          "frame_index": 12582,
+          "latitude": -27.502459999999996,
+          "longitude": 152.99896833333332,
+          "image": "database/frame_012582.jpg"
+        },
+        {
+          "frame_index": 12617,
+          "latitude": -27.502776666666666,
+          "longitude": 152.99926,
+          "image": "database/frame_012617.jpg"
+        },
+        {
+          "frame_index": 12660,
+          "latitude": -27.503058333333335,
+          "longitude": 152.99951666666666,
+          "image": "database/frame_012660.jpg"
+        },
+        {
+          "frame_index": 12733,
+          "latitude": -27.503356666666665,
+          "longitude": 152.99979,
+          "image": "database/frame_012733.jpg"
+        },
+        {
+          "frame_index": 12814,
+          "latitude": -27.503641666666667,
+          "longitude": 152.999555,
+          "image": "database/frame_012814.jpg"
+        },
+        {
+          "frame_index": 12892,
+          "latitude": -27.503908333333335,
+          "longitude": 152.99921833333335,
+          "image": "database/frame_012892.jpg"
+        },
+        {
+          "frame_index": 13000,
+          "latitude": -27.504238333333333,
+          "longitude": 152.99951833333336,
+          "image": "database/frame_013000.jpg"
+        },
+        {
+          "frame_index": 13044,
+          "latitude": -27.504430000000003,
+          "longitude": 152.99983666666668,
+          "image": "database/frame_013044.jpg"
+        },
+        {
+          "frame_index": 13089,
+          "latitude": -27.50457666666667,
+          "longitude": 153.00021999999998,
+          "image": "database/frame_013089.jpg"
+        },
+        {
+          "frame_index": 13127,
+          "latitude": -27.504685000000002,
+          "longitude": 153.00067333333334,
+          "image": "database/frame_013127.jpg"
+        },
+        {
+          "frame_index": 13161,
+          "latitude": -27.504703333333335,
+          "longitude": 153.00116833333334,
+          "image": "database/frame_013161.jpg"
+        },
+        {
+          "frame_index": 13199,
+          "latitude": -27.504595000000002,
+          "longitude": 153.00164833333335,
+          "image": "database/frame_013199.jpg"
+        },
+        {
+          "frame_index": 13225,
+          "latitude": -27.504485,
+          "longitude": 153.00192833333332,
+          "image": "database/frame_013225.jpg"
+        },
+        {
+          "frame_index": 13283,
+          "latitude": -27.50421833333333,
+          "longitude": 153.00236333333334,
+          "image": "database/frame_013283.jpg"
+        },
+        {
+          "frame_index": 13352,
+          "latitude": -27.504011666666663,
+          "longitude": 153.00206166666666,
+          "image": "database/frame_013352.jpg"
+        },
+        {
+          "frame_index": 13398,
+          "latitude": -27.503999999999998,
+          "longitude": 153.00157833333333,
+          "image": "database/frame_013398.jpg"
+        },
+        {
+          "frame_index": 13436,
+          "latitude": -27.503995,
+          "longitude": 153.00114833333333,
+          "image": "database/frame_013436.jpg"
+        },
+        {
+          "frame_index": 13481,
+          "latitude": -27.503938333333334,
+          "longitude": 153.00071166666666,
+          "image": "database/frame_013481.jpg"
+        },
+        {
+          "frame_index": 13522,
+          "latitude": -27.503785,
+          "longitude": 153.000285,
+          "image": "database/frame_013522.jpg"
+        },
+        {
+          "frame_index": 13579,
+          "latitude": -27.50357,
+          "longitude": 152.99994833333332,
+          "image": "database/frame_013579.jpg"
+        },
+        {
+          "frame_index": 13671,
+          "latitude": -27.50357,
+          "longitude": 152.99961833333333,
+          "image": "database/frame_013671.jpg"
+        },
+        {
+          "frame_index": 13761,
+          "latitude": -27.503845000000002,
+          "longitude": 152.999245,
+          "image": "database/frame_013761.jpg"
+        },
+        {
+          "frame_index": 13873,
+          "latitude": -27.504158333333333,
+          "longitude": 152.9994,
+          "image": "database/frame_013873.jpg"
+        },
+        {
+          "frame_index": 13913,
+          "latitude": -27.504358333333336,
+          "longitude": 152.99970333333334,
+          "image": "database/frame_013913.jpg"
+        },
+        {
+          "frame_index": 13959,
+          "latitude": -27.50454666666667,
+          "longitude": 153.00010333333333,
+          "image": "database/frame_013959.jpg"
+        },
+        {
+          "frame_index": 14004,
+          "latitude": -27.504671666666663,
+          "longitude": 153.000575,
+          "image": "database/frame_014004.jpg"
+        },
+        {
+          "frame_index": 14036,
+          "latitude": -27.504703333333335,
+          "longitude": 153.00107666666665,
+          "image": "database/frame_014036.jpg"
+        },
+        {
+          "frame_index": 14063,
+          "latitude": -27.50464833333333,
+          "longitude": 153.00141,
+          "image": "database/frame_014063.jpg"
+        },
+        {
+          "frame_index": 14101,
+          "latitude": -27.504503333333332,
+          "longitude": 153.00186166666666,
+          "image": "database/frame_014101.jpg"
+        },
+        {
+          "frame_index": 14138,
+          "latitude": -27.504318333333337,
+          "longitude": 153.00224666666665,
+          "image": "database/frame_014138.jpg"
+        },
+        {
+          "frame_index": 14179,
+          "latitude": -27.504123333333336,
+          "longitude": 153.00265833333333,
+          "image": "database/frame_014179.jpg"
+        },
+        {
+          "frame_index": 14218,
+          "latitude": -27.503975,
+          "longitude": 153.00313999999997,
+          "image": "database/frame_014218.jpg"
+        },
+        {
+          "frame_index": 14243,
+          "latitude": -27.50391666666667,
+          "longitude": 153.00348666666665,
+          "image": "database/frame_014243.jpg"
+        },
+        {
+          "frame_index": 14280,
+          "latitude": -27.503838333333338,
+          "longitude": 153.00397333333333,
+          "image": "database/frame_014280.jpg"
+        },
+        {
+          "frame_index": 14316,
+          "latitude": -27.503673333333335,
+          "longitude": 153.00442166666664,
+          "image": "database/frame_014316.jpg"
+        },
+        {
+          "frame_index": 14338,
+          "latitude": -27.503490000000003,
+          "longitude": 153.00467666666665,
+          "image": "database/frame_014338.jpg"
+        },
+        {
+          "frame_index": 14373,
+          "latitude": -27.50318333333333,
+          "longitude": 153.00497333333334,
+          "image": "database/frame_014373.jpg"
+        },
+        {
+          "frame_index": 14426,
+          "latitude": -27.502838333333337,
+          "longitude": 153.005295,
+          "image": "database/frame_014426.jpg"
+        },
+        {
+          "frame_index": 14480,
+          "latitude": -27.502549999999996,
+          "longitude": 153.00555666666665,
+          "image": "database/frame_014480.jpg"
+        },
+        {
+          "frame_index": 14579,
+          "latitude": -27.50227,
+          "longitude": 153.00596666666667,
+          "image": "database/frame_014579.jpg"
+        },
+        {
+          "frame_index": 14909,
+          "latitude": -27.502128333333335,
+          "longitude": 153.006335,
+          "image": "database/frame_014909.jpg"
+        },
+        {
+          "frame_index": 14989,
+          "latitude": -27.501888333333333,
+          "longitude": 153.00672333333333,
+          "image": "database/frame_014989.jpg"
+        },
+        {
+          "frame_index": 15041,
+          "latitude": -27.501590000000004,
+          "longitude": 153.00682833333335,
+          "image": "database/frame_015041.jpg"
+        },
+        {
+          "frame_index": 15089,
+          "latitude": -27.50121,
+          "longitude": 153.00671,
+          "image": "database/frame_015089.jpg"
+        },
+        {
+          "frame_index": 15170,
+          "latitude": -27.500876666666667,
+          "longitude": 153.00669833333333,
+          "image": "database/frame_015170.jpg"
+        },
+        {
+          "frame_index": 15238,
+          "latitude": -27.500715,
+          "longitude": 153.00711666666666,
+          "image": "database/frame_015238.jpg"
+        },
+        {
+          "frame_index": 15274,
+          "latitude": -27.500500000000002,
+          "longitude": 153.00739333333334,
+          "image": "database/frame_015274.jpg"
+        },
+        {
+          "frame_index": 15320,
+          "latitude": -27.50018,
+          "longitude": 153.007815,
+          "image": "database/frame_015320.jpg"
+        },
+        {
+          "frame_index": 15356,
+          "latitude": -27.49994333333333,
+          "longitude": 153.00813166666666,
+          "image": "database/frame_015356.jpg"
+        },
+        {
+          "frame_index": 15380,
+          "latitude": -27.499705000000002,
+          "longitude": 153.00845333333334,
+          "image": "database/frame_015380.jpg"
+        },
+        {
+          "frame_index": 15415,
+          "latitude": -27.49946166666667,
+          "longitude": 153.00877833333334,
+          "image": "database/frame_015415.jpg"
+        },
+        {
+          "frame_index": 15470,
+          "latitude": -27.499136666666665,
+          "longitude": 153.00919166666665,
+          "image": "database/frame_015470.jpg"
+        },
+        {
+          "frame_index": 15501,
+          "latitude": -27.498901666666665,
+          "longitude": 153.00950333333333,
+          "image": "database/frame_015501.jpg"
+        },
+        {
+          "frame_index": 15558,
+          "latitude": -27.49864,
+          "longitude": 153.00981,
+          "image": "database/frame_015558.jpg"
+        },
+        {
+          "frame_index": 15694,
+          "latitude": -27.498420000000003,
+          "longitude": 153.00958,
+          "image": "database/frame_015694.jpg"
+        },
+        {
+          "frame_index": 15745,
+          "latitude": -27.49847666666667,
+          "longitude": 153.00902333333335,
+          "image": "database/frame_015745.jpg"
+        },
+        {
+          "frame_index": 15770,
+          "latitude": -27.498525000000004,
+          "longitude": 153.00871,
+          "image": "database/frame_015770.jpg"
+        },
+        {
+          "frame_index": 15822,
+          "latitude": -27.498496666666664,
+          "longitude": 153.00815,
+          "image": "database/frame_015822.jpg"
+        },
+        {
+          "frame_index": 15861,
+          "latitude": -27.498420000000003,
+          "longitude": 153.00781,
+          "image": "database/frame_015861.jpg"
+        },
+        {
+          "frame_index": 15923,
+          "latitude": -27.498355,
+          "longitude": 153.00736999999998,
+          "image": "database/frame_015923.jpg"
+        },
+        {
+          "frame_index": 15986,
+          "latitude": -27.49830833333333,
+          "longitude": 153.00682833333335,
+          "image": "database/frame_015986.jpg"
+        },
+        {
+          "frame_index": 16031,
+          "latitude": -27.49822,
+          "longitude": 153.0063933333333,
+          "image": "database/frame_016031.jpg"
+        },
+        {
+          "frame_index": 16058,
+          "latitude": -27.498154999999997,
+          "longitude": 153.00606000000002,
+          "image": "database/frame_016058.jpg"
+        },
+        {
+          "frame_index": 16106,
+          "latitude": -27.49808666666667,
+          "longitude": 153.00558666666666,
+          "image": "database/frame_016106.jpg"
+        },
+        {
+          "frame_index": 16172,
+          "latitude": -27.498265,
+          "longitude": 153.00526666666667,
+          "image": "database/frame_016172.jpg"
+        },
+        {
+          "frame_index": 16217,
+          "latitude": -27.49863833333333,
+          "longitude": 153.00518,
+          "image": "database/frame_016217.jpg"
+        },
+        {
+          "frame_index": 16268,
+          "latitude": -27.498965,
+          "longitude": 153.00491833333334,
+          "image": "database/frame_016268.jpg"
+        },
+        {
+          "frame_index": 16334,
+          "latitude": -27.499188333333336,
+          "longitude": 153.00447833333334,
+          "image": "database/frame_016334.jpg"
+        },
+        {
+          "frame_index": 16378,
+          "latitude": -27.499168333333333,
+          "longitude": 153.00400333333334,
+          "image": "database/frame_016378.jpg"
+        },
+        {
+          "frame_index": 16414,
+          "latitude": -27.499188333333336,
+          "longitude": 153.00359833333331,
+          "image": "database/frame_016414.jpg"
+        },
+        {
+          "frame_index": 16450,
+          "latitude": -27.499205,
+          "longitude": 153.003175,
+          "image": "database/frame_016450.jpg"
+        },
+        {
+          "frame_index": 16489,
+          "latitude": -27.499226666666665,
+          "longitude": 153.00272166666667,
+          "image": "database/frame_016489.jpg"
+        },
+        {
+          "frame_index": 16524,
+          "latitude": -27.499248333333338,
+          "longitude": 153.00226333333333,
+          "image": "database/frame_016524.jpg"
+        },
+        {
+          "frame_index": 16559,
+          "latitude": -27.499256666666664,
+          "longitude": 153.00183166666665,
+          "image": "database/frame_016559.jpg"
+        },
+        {
+          "frame_index": 16611,
+          "latitude": -27.49898333333333,
+          "longitude": 153.00149166666668,
+          "image": "database/frame_016611.jpg"
+        },
+        {
+          "frame_index": 16663,
+          "latitude": -27.498681666666666,
+          "longitude": 153.00126833333334,
+          "image": "database/frame_016663.jpg"
+        },
+        {
+          "frame_index": 16795,
+          "latitude": -27.498881666666662,
+          "longitude": 153.00090666666668,
+          "image": "database/frame_016795.jpg"
+        },
+        {
+          "frame_index": 16829,
+          "latitude": -27.49913333333333,
+          "longitude": 153.00070333333332,
+          "image": "database/frame_016829.jpg"
+        },
+        {
+          "frame_index": 16882,
+          "latitude": -27.49949333333333,
+          "longitude": 153.00044166666666,
+          "image": "database/frame_016882.jpg"
+        },
+        {
+          "frame_index": 16928,
+          "latitude": -27.499840000000003,
+          "longitude": 153.00016166666668,
+          "image": "database/frame_016928.jpg"
+        },
+        {
+          "frame_index": 16985,
+          "latitude": -27.49997,
+          "longitude": 152.999735,
+          "image": "database/frame_016985.jpg"
+        },
+        {
+          "frame_index": 17017,
+          "latitude": -27.5,
+          "longitude": 152.99928333333335,
+          "image": "database/frame_017017.jpg"
+        },
+        {
+          "frame_index": 17057,
+          "latitude": -27.50003333333333,
+          "longitude": 152.99880666666667,
+          "image": "database/frame_017057.jpg"
+        },
+        {
+          "frame_index": 17098,
+          "latitude": -27.50006,
+          "longitude": 152.99844333333334,
+          "image": "database/frame_017098.jpg"
+        },
+        {
+          "frame_index": 17188,
+          "latitude": -27.50020833333333,
+          "longitude": 152.99806666666666,
+          "image": "database/frame_017188.jpg"
+        },
+        {
+          "frame_index": 17241,
+          "latitude": -27.50044666666667,
+          "longitude": 152.99832166666664,
+          "image": "database/frame_017241.jpg"
+        },
+        {
+          "frame_index": 17296,
+          "latitude": -27.500780000000002,
+          "longitude": 152.99871,
+          "image": "database/frame_017296.jpg"
+        },
+        {
+          "frame_index": 17329,
+          "latitude": -27.50106,
+          "longitude": 152.99903,
+          "image": "database/frame_017329.jpg"
+        },
+        {
+          "frame_index": 17365,
+          "latitude": -27.501354999999997,
+          "longitude": 152.99935666666667,
+          "image": "database/frame_017365.jpg"
+        },
+        {
+          "frame_index": 17389,
+          "latitude": -27.50155833333333,
+          "longitude": 152.99959833333332,
+          "image": "database/frame_017389.jpg"
+        },
+        {
+          "frame_index": 17427,
+          "latitude": -27.501865,
+          "longitude": 152.99995166666668,
+          "image": "database/frame_017427.jpg"
+        },
+        {
+          "frame_index": 17456,
+          "latitude": -27.502164999999998,
+          "longitude": 153.00028,
+          "image": "database/frame_017456.jpg"
+        },
+        {
+          "frame_index": 17538,
+          "latitude": -27.50242166666667,
+          "longitude": 153.00059666666667,
+          "image": "database/frame_017538.jpg"
+        },
+        {
+          "frame_index": 17611,
+          "latitude": -27.502564999999997,
+          "longitude": 153.00097666666667,
+          "image": "database/frame_017611.jpg"
+        },
+        {
+          "frame_index": 17684,
+          "latitude": -27.502654999999997,
+          "longitude": 153.001475,
+          "image": "database/frame_017684.jpg"
+        },
+        {
+          "frame_index": 17719,
+          "latitude": -27.50272,
+          "longitude": 153.001855,
+          "image": "database/frame_017719.jpg"
+        },
+        {
+          "frame_index": 17757,
+          "latitude": -27.50279666666667,
+          "longitude": 153.00226666666669,
+          "image": "database/frame_017757.jpg"
+        },
+        {
+          "frame_index": 17819,
+          "latitude": -27.50285,
+          "longitude": 153.00281166666667,
+          "image": "database/frame_017819.jpg"
+        },
+        {
+          "frame_index": 17860,
+          "latitude": -27.502828333333333,
+          "longitude": 153.00322333333332,
+          "image": "database/frame_017860.jpg"
+        },
+        {
+          "frame_index": 17899,
+          "latitude": -27.5028,
+          "longitude": 153.00363166666665,
+          "image": "database/frame_017899.jpg"
+        },
+        {
+          "frame_index": 17953,
+          "latitude": -27.50260166666667,
+          "longitude": 153.0040666666667,
+          "image": "database/frame_017953.jpg"
+        },
+        {
+          "frame_index": 17991,
+          "latitude": -27.502288333333333,
+          "longitude": 153.004345,
+          "image": "database/frame_017991.jpg"
+        },
+        {
+          "frame_index": 18031,
+          "latitude": -27.50199166666666,
+          "longitude": 153.004605,
+          "image": "database/frame_018031.jpg"
+        },
+        {
+          "frame_index": 18084,
+          "latitude": -27.501573333333333,
+          "longitude": 153.00477333333336,
+          "image": "database/frame_018084.jpg"
+        },
+        {
+          "frame_index": 18125,
+          "latitude": -27.50121166666667,
+          "longitude": 153.00483833333334,
+          "image": "database/frame_018125.jpg"
+        },
+        {
+          "frame_index": 18171,
+          "latitude": -27.50085166666667,
+          "longitude": 153.00489833333333,
+          "image": "database/frame_018171.jpg"
+        },
+        {
+          "frame_index": 18268,
+          "latitude": -27.500541666666663,
+          "longitude": 153.00480166666665,
+          "image": "database/frame_018268.jpg"
+        },
+        {
+          "frame_index": 18331,
+          "latitude": -27.50071833333333,
+          "longitude": 153.00442,
+          "image": "database/frame_018331.jpg"
+        },
+        {
+          "frame_index": 18386,
+          "latitude": -27.500918333333335,
+          "longitude": 153.00399000000002,
+          "image": "database/frame_018386.jpg"
+        },
+        {
+          "frame_index": 18426,
+          "latitude": -27.501071666666668,
+          "longitude": 153.00364,
+          "image": "database/frame_018426.jpg"
+        },
+        {
+          "frame_index": 18470,
+          "latitude": -27.501168333333332,
+          "longitude": 153.00317333333334,
+          "image": "database/frame_018470.jpg"
+        },
+        {
+          "frame_index": 18510,
+          "latitude": -27.501105,
+          "longitude": 153.00279166666667,
+          "image": "database/frame_018510.jpg"
+        },
+        {
+          "frame_index": 18558,
+          "latitude": -27.500853333333332,
+          "longitude": 153.00240666666664,
+          "image": "database/frame_018558.jpg"
+        },
+        {
+          "frame_index": 18611,
+          "latitude": -27.500429999999998,
+          "longitude": 153.00235,
+          "image": "database/frame_018611.jpg"
+        },
+        {
+          "frame_index": 18706,
+          "latitude": -27.50026666666667,
+          "longitude": 153.00202833333333,
+          "image": "database/frame_018706.jpg"
+        },
+        {
+          "frame_index": 18753,
+          "latitude": -27.500283333333332,
+          "longitude": 153.00161333333332,
+          "image": "database/frame_018753.jpg"
+        },
+        {
+          "frame_index": 18827,
+          "latitude": -27.500594999999997,
+          "longitude": 153.00147,
+          "image": "database/frame_018827.jpg"
+        },
+        {
+          "frame_index": 18871,
+          "latitude": -27.500943333333332,
+          "longitude": 153.00143666666665,
+          "image": "database/frame_018871.jpg"
+        },
+        {
+          "frame_index": 18940,
+          "latitude": -27.501375,
+          "longitude": 153.00119333333333,
+          "image": "database/frame_018940.jpg"
+        },
+        {
+          "frame_index": 18978,
+          "latitude": -27.50170166666667,
+          "longitude": 153.00101,
+          "image": "database/frame_018978.jpg"
+        },
+        {
+          "frame_index": 19016,
+          "latitude": -27.50205,
+          "longitude": 153.00080833333334,
+          "image": "database/frame_019016.jpg"
+        },
+        {
+          "frame_index": 19066,
+          "latitude": -27.502371666666665,
+          "longitude": 153.00062166666666,
+          "image": "database/frame_019066.jpg"
+        },
+        {
+          "frame_index": 19153,
+          "latitude": -27.502564999999997,
+          "longitude": 153.00097333333332,
+          "image": "database/frame_019153.jpg"
+        },
+        {
+          "frame_index": 19205,
+          "latitude": -27.502636666666664,
+          "longitude": 153.00140000000002,
+          "image": "database/frame_019205.jpg"
+        },
+        {
+          "frame_index": 19239,
+          "latitude": -27.50271,
+          "longitude": 153.00183666666666,
+          "image": "database/frame_019239.jpg"
+        },
+        {
+          "frame_index": 19278,
+          "latitude": -27.502788333333335,
+          "longitude": 153.00227,
+          "image": "database/frame_019278.jpg"
+        },
+        {
+          "frame_index": 19330,
+          "latitude": -27.502838333333337,
+          "longitude": 153.00273333333334,
+          "image": "database/frame_019330.jpg"
+        },
+        {
+          "frame_index": 19400,
+          "latitude": -27.50281166666667,
+          "longitude": 153.00318666666666,
+          "image": "database/frame_019400.jpg"
+        },
+        {
+          "frame_index": 19491,
+          "latitude": -27.502626666666668,
+          "longitude": 153.00353666666666,
+          "image": "database/frame_019491.jpg"
+        },
+        {
+          "frame_index": 19534,
+          "latitude": -27.502256666666668,
+          "longitude": 153.00358999999997,
+          "image": "database/frame_019534.jpg"
+        },
+        {
+          "frame_index": 19585,
+          "latitude": -27.501876666666664,
+          "longitude": 153.00366,
+          "image": "database/frame_019585.jpg"
+        },
+        {
+          "frame_index": 19647,
+          "latitude": -27.501446666666666,
+          "longitude": 153.003755,
+          "image": "database/frame_019647.jpg"
+        },
+        {
+          "frame_index": 19708,
+          "latitude": -27.501099999999997,
+          "longitude": 153.00377833333332,
+          "image": "database/frame_019708.jpg"
+        },
+        {
+          "frame_index": 19799,
+          "latitude": -27.50116166666667,
+          "longitude": 153.00340333333332,
+          "image": "database/frame_019799.jpg"
+        },
+        {
+          "frame_index": 19845,
+          "latitude": -27.501148333333337,
+          "longitude": 153.00296333333333,
+          "image": "database/frame_019845.jpg"
+        },
+        {
+          "frame_index": 19899,
+          "latitude": -27.500949999999996,
+          "longitude": 153.002525,
+          "image": "database/frame_019899.jpg"
+        },
+        {
+          "frame_index": 19952,
+          "latitude": -27.500593333333335,
+          "longitude": 153.00235833333332,
+          "image": "database/frame_019952.jpg"
+        },
+        {
+          "frame_index": 20016,
+          "latitude": -27.50025666666667,
+          "longitude": 153.00222666666664,
+          "image": "database/frame_020016.jpg"
+        },
+        {
+          "frame_index": 20085,
+          "latitude": -27.500278333333334,
+          "longitude": 153.00180333333336,
+          "image": "database/frame_020085.jpg"
+        },
+        {
+          "frame_index": 20164,
+          "latitude": -27.500421666666664,
+          "longitude": 153.00145,
+          "image": "database/frame_020164.jpg"
+        },
+        {
+          "frame_index": 20225,
+          "latitude": -27.500878333333336,
+          "longitude": 153.00148833333333,
+          "image": "database/frame_020225.jpg"
+        },
+        {
+          "frame_index": 20272,
+          "latitude": -27.501258333333332,
+          "longitude": 153.00129166666665,
+          "image": "database/frame_020272.jpg"
+        },
+        {
+          "frame_index": 20340,
+          "latitude": -27.501581666666667,
+          "longitude": 153.0011516666667,
+          "image": "database/frame_020340.jpg"
+        },
+        {
+          "frame_index": 20427,
+          "latitude": -27.501710000000003,
+          "longitude": 153.00158666666667,
+          "image": "database/frame_020427.jpg"
+        },
+        {
+          "frame_index": 20453,
+          "latitude": -27.501759999999997,
+          "longitude": 153.00193833333333,
+          "image": "database/frame_020453.jpg"
+        },
+        {
+          "frame_index": 20492,
+          "latitude": -27.501843333333333,
+          "longitude": 153.00237833333333,
+          "image": "database/frame_020492.jpg"
+        },
+        {
+          "frame_index": 20533,
+          "latitude": -27.501939999999998,
+          "longitude": 153.00286833333334,
+          "image": "database/frame_020533.jpg"
+        },
+        {
+          "frame_index": 20572,
+          "latitude": -27.501941666666667,
+          "longitude": 153.00328333333334,
+          "image": "database/frame_020572.jpg"
+        },
+        {
+          "frame_index": 20662,
+          "latitude": -27.501785,
+          "longitude": 153.00369,
+          "image": "database/frame_020662.jpg"
+        },
+        {
+          "frame_index": 20737,
+          "latitude": -27.501371666666667,
+          "longitude": 153.00378,
+          "image": "database/frame_020737.jpg"
+        },
+        {
+          "frame_index": 20852,
+          "latitude": -27.501075,
+          "longitude": 153.0036716666667,
+          "image": "database/frame_020852.jpg"
+        },
+        {
+          "frame_index": 20921,
+          "latitude": -27.501178333333336,
+          "longitude": 153.00327666666666,
+          "image": "database/frame_020921.jpg"
+        },
+        {
+          "frame_index": 20965,
+          "latitude": -27.50110833333333,
+          "longitude": 153.00280333333333,
+          "image": "database/frame_020965.jpg"
+        },
+        {
+          "frame_index": 21021,
+          "latitude": -27.500846666666668,
+          "longitude": 153.00243,
+          "image": "database/frame_021021.jpg"
+        },
+        {
+          "frame_index": 21059,
+          "latitude": -27.500549999999997,
+          "longitude": 153.00236166666667,
+          "image": "database/frame_021059.jpg"
+        },
+        {
+          "frame_index": 21150,
+          "latitude": -27.500271666666663,
+          "longitude": 153.00211166666668,
+          "image": "database/frame_021150.jpg"
+        },
+        {
+          "frame_index": 21204,
+          "latitude": -27.500293333333335,
+          "longitude": 153.00170833333334,
+          "image": "database/frame_021204.jpg"
+        },
+        {
+          "frame_index": 21293,
+          "latitude": -27.50057,
+          "longitude": 153.00148166666668,
+          "image": "database/frame_021293.jpg"
+        },
+        {
+          "frame_index": 21414,
+          "latitude": -27.500938333333337,
+          "longitude": 153.00148499999997,
+          "image": "database/frame_021414.jpg"
+        }
+      ]
+    },
+    "query": {
+      "traversal": "100909_0845",
+      "gps_rows": 21135,
+      "video_frames": 21135,
+      "valid_gps_rows": 21135,
+      "target_images": 120,
+      "image_count": 120,
+      "frames": [
+        {
+          "frame_index": 0,
+          "latitude": -27.504071666666665,
+          "longitude": 153.002365,
+          "image": "query/frame_000000.jpg"
+        },
+        {
+          "frame_index": 579,
+          "latitude": -27.503888333333332,
+          "longitude": 153.00367666666668,
+          "image": "query/frame_000579.jpg"
+        },
+        {
+          "frame_index": 728,
+          "latitude": -27.503175000000002,
+          "longitude": 153.00496,
+          "image": "query/frame_000728.jpg"
+        },
+        {
+          "frame_index": 1008,
+          "latitude": -27.502253333333336,
+          "longitude": 153.00598333333335,
+          "image": "query/frame_001008.jpg"
+        },
+        {
+          "frame_index": 1272,
+          "latitude": -27.501624999999997,
+          "longitude": 153.00726,
+          "image": "query/frame_001272.jpg"
+        },
+        {
+          "frame_index": 1417,
+          "latitude": -27.500698333333336,
+          "longitude": 153.00848333333334,
+          "image": "query/frame_001417.jpg"
+        },
+        {
+          "frame_index": 1550,
+          "latitude": -27.49987666666667,
+          "longitude": 153.00958666666665,
+          "image": "query/frame_001550.jpg"
+        },
+        {
+          "frame_index": 1697,
+          "latitude": -27.498975000000005,
+          "longitude": 153.01069333333334,
+          "image": "query/frame_001697.jpg"
+        },
+        {
+          "frame_index": 1872,
+          "latitude": -27.498391666666667,
+          "longitude": 153.0095,
+          "image": "query/frame_001872.jpg"
+        },
+        {
+          "frame_index": 1983,
+          "latitude": -27.49847333333333,
+          "longitude": 153.00794166666668,
+          "image": "query/frame_001983.jpg"
+        },
+        {
+          "frame_index": 2127,
+          "latitude": -27.498223333333332,
+          "longitude": 153.006555,
+          "image": "query/frame_002127.jpg"
+        },
+        {
+          "frame_index": 2256,
+          "latitude": -27.497971666666665,
+          "longitude": 153.00493833333334,
+          "image": "query/frame_002256.jpg"
+        },
+        {
+          "frame_index": 2387,
+          "latitude": -27.49801,
+          "longitude": 153.00356166666668,
+          "image": "query/frame_002387.jpg"
+        },
+        {
+          "frame_index": 2578,
+          "latitude": -27.498223333333332,
+          "longitude": 153.00207333333336,
+          "image": "query/frame_002578.jpg"
+        },
+        {
+          "frame_index": 2732,
+          "latitude": -27.49898166666667,
+          "longitude": 153.00080333333332,
+          "image": "query/frame_002732.jpg"
+        },
+        {
+          "frame_index": 2888,
+          "latitude": -27.499933333333335,
+          "longitude": 152.999845,
+          "image": "query/frame_002888.jpg"
+        },
+        {
+          "frame_index": 3032,
+          "latitude": -27.500045,
+          "longitude": 152.99832833333332,
+          "image": "query/frame_003032.jpg"
+        },
+        {
+          "frame_index": 3252,
+          "latitude": -27.50071666666667,
+          "longitude": 152.99714166666666,
+          "image": "query/frame_003252.jpg"
+        },
+        {
+          "frame_index": 3505,
+          "latitude": -27.501738333333332,
+          "longitude": 152.99650333333332,
+          "image": "query/frame_003505.jpg"
+        },
+        {
+          "frame_index": 3699,
+          "latitude": -27.502456666666664,
+          "longitude": 152.99763833333333,
+          "image": "query/frame_003699.jpg"
+        },
+        {
+          "frame_index": 3833,
+          "latitude": -27.503506666666667,
+          "longitude": 152.99874666666668,
+          "image": "query/frame_003833.jpg"
+        },
+        {
+          "frame_index": 3957,
+          "latitude": -27.50438,
+          "longitude": 152.99974333333333,
+          "image": "query/frame_003957.jpg"
+        },
+        {
+          "frame_index": 4081,
+          "latitude": -27.50471333333333,
+          "longitude": 153.00113166666668,
+          "image": "query/frame_004081.jpg"
+        },
+        {
+          "frame_index": 4211,
+          "latitude": -27.504164999999997,
+          "longitude": 153.00258666666664,
+          "image": "query/frame_004211.jpg"
+        },
+        {
+          "frame_index": 4335,
+          "latitude": -27.50384166666667,
+          "longitude": 153.00399000000002,
+          "image": "query/frame_004335.jpg"
+        },
+        {
+          "frame_index": 4445,
+          "latitude": -27.503046666666666,
+          "longitude": 153.00510166666666,
+          "image": "query/frame_004445.jpg"
+        },
+        {
+          "frame_index": 4643,
+          "latitude": -27.502135,
+          "longitude": 153.00625666666667,
+          "image": "query/frame_004643.jpg"
+        },
+        {
+          "frame_index": 4871,
+          "latitude": -27.501093333333333,
+          "longitude": 153.00666833333335,
+          "image": "query/frame_004871.jpg"
+        },
+        {
+          "frame_index": 5013,
+          "latitude": -27.499841666666665,
+          "longitude": 153.006895,
+          "image": "query/frame_005013.jpg"
+        },
+        {
+          "frame_index": 5135,
+          "latitude": -27.49858,
+          "longitude": 153.00739333333334,
+          "image": "query/frame_005135.jpg"
+        },
+        {
+          "frame_index": 5493,
+          "latitude": -27.498128333333337,
+          "longitude": 153.00616499999998,
+          "image": "query/frame_005493.jpg"
+        },
+        {
+          "frame_index": 5659,
+          "latitude": -27.497905,
+          "longitude": 153.00472833333333,
+          "image": "query/frame_005659.jpg"
+        },
+        {
+          "frame_index": 5947,
+          "latitude": -27.498060000000002,
+          "longitude": 153.00327666666666,
+          "image": "query/frame_005947.jpg"
+        },
+        {
+          "frame_index": 6167,
+          "latitude": -27.498306666666668,
+          "longitude": 153.00177666666664,
+          "image": "query/frame_006167.jpg"
+        },
+        {
+          "frame_index": 6352,
+          "latitude": -27.499183333333335,
+          "longitude": 153.00064666666668,
+          "image": "query/frame_006352.jpg"
+        },
+        {
+          "frame_index": 6528,
+          "latitude": -27.50018,
+          "longitude": 153.001455,
+          "image": "query/frame_006528.jpg"
+        },
+        {
+          "frame_index": 6703,
+          "latitude": -27.501446666666666,
+          "longitude": 153.00116500000001,
+          "image": "query/frame_006703.jpg"
+        },
+        {
+          "frame_index": 6822,
+          "latitude": -27.502576666666663,
+          "longitude": 153.00052,
+          "image": "query/frame_006822.jpg"
+        },
+        {
+          "frame_index": 7090,
+          "latitude": -27.503628333333335,
+          "longitude": 152.999555,
+          "image": "query/frame_007090.jpg"
+        },
+        {
+          "frame_index": 7450,
+          "latitude": -27.504461666666664,
+          "longitude": 152.99985833333332,
+          "image": "query/frame_007450.jpg"
+        },
+        {
+          "frame_index": 7586,
+          "latitude": -27.504656666666666,
+          "longitude": 153.00144,
+          "image": "query/frame_007586.jpg"
+        },
+        {
+          "frame_index": 7705,
+          "latitude": -27.504086666666662,
+          "longitude": 153.00275833333333,
+          "image": "query/frame_007705.jpg"
+        },
+        {
+          "frame_index": 7804,
+          "latitude": -27.503775000000005,
+          "longitude": 153.004205,
+          "image": "query/frame_007804.jpg"
+        },
+        {
+          "frame_index": 7928,
+          "latitude": -27.502878333333335,
+          "longitude": 153.00525166666665,
+          "image": "query/frame_007928.jpg"
+        },
+        {
+          "frame_index": 8186,
+          "latitude": -27.502066666666664,
+          "longitude": 153.006385,
+          "image": "query/frame_008186.jpg"
+        },
+        {
+          "frame_index": 8379,
+          "latitude": -27.500949999999996,
+          "longitude": 153.00659166666668,
+          "image": "query/frame_008379.jpg"
+        },
+        {
+          "frame_index": 8544,
+          "latitude": -27.499768333333336,
+          "longitude": 153.006655,
+          "image": "query/frame_008544.jpg"
+        },
+        {
+          "frame_index": 8737,
+          "latitude": -27.50017666666667,
+          "longitude": 153.00531166666667,
+          "image": "query/frame_008737.jpg"
+        },
+        {
+          "frame_index": 8888,
+          "latitude": -27.500874999999997,
+          "longitude": 153.00404833333332,
+          "image": "query/frame_008888.jpg"
+        },
+        {
+          "frame_index": 9042,
+          "latitude": -27.500978333333332,
+          "longitude": 153.002555,
+          "image": "query/frame_009042.jpg"
+        },
+        {
+          "frame_index": 9233,
+          "latitude": -27.50027,
+          "longitude": 153.00170166666666,
+          "image": "query/frame_009233.jpg"
+        },
+        {
+          "frame_index": 9416,
+          "latitude": -27.501326666666667,
+          "longitude": 153.00120666666666,
+          "image": "query/frame_009416.jpg"
+        },
+        {
+          "frame_index": 9603,
+          "latitude": -27.50253,
+          "longitude": 153.00074166666667,
+          "image": "query/frame_009603.jpg"
+        },
+        {
+          "frame_index": 9745,
+          "latitude": -27.50275166666667,
+          "longitude": 153.00216,
+          "image": "query/frame_009745.jpg"
+        },
+        {
+          "frame_index": 9870,
+          "latitude": -27.502758333333336,
+          "longitude": 153.0037066666667,
+          "image": "query/frame_009870.jpg"
+        },
+        {
+          "frame_index": 9979,
+          "latitude": -27.501806666666667,
+          "longitude": 153.00469833333332,
+          "image": "query/frame_009979.jpg"
+        },
+        {
+          "frame_index": 10134,
+          "latitude": -27.501338333333333,
+          "longitude": 153.00598833333333,
+          "image": "query/frame_010134.jpg"
+        },
+        {
+          "frame_index": 10317,
+          "latitude": -27.50035833333333,
+          "longitude": 153.00679,
+          "image": "query/frame_010317.jpg"
+        },
+        {
+          "frame_index": 10445,
+          "latitude": -27.499036666666665,
+          "longitude": 153.007195,
+          "image": "query/frame_010445.jpg"
+        },
+        {
+          "frame_index": 10674,
+          "latitude": -27.49822166666667,
+          "longitude": 153.006695,
+          "image": "query/frame_010674.jpg"
+        },
+        {
+          "frame_index": 10828,
+          "latitude": -27.49813166666667,
+          "longitude": 153.00532166666665,
+          "image": "query/frame_010828.jpg"
+        },
+        {
+          "frame_index": 10987,
+          "latitude": -27.499241666666663,
+          "longitude": 153.00454333333334,
+          "image": "query/frame_010987.jpg"
+        },
+        {
+          "frame_index": 11127,
+          "latitude": -27.500496666666663,
+          "longitude": 153.00424999999998,
+          "image": "query/frame_011127.jpg"
+        },
+        {
+          "frame_index": 11408,
+          "latitude": -27.501174999999996,
+          "longitude": 153.00318166666665,
+          "image": "query/frame_011408.jpg"
+        },
+        {
+          "frame_index": 11569,
+          "latitude": -27.500285,
+          "longitude": 153.00228166666665,
+          "image": "query/frame_011569.jpg"
+        },
+        {
+          "frame_index": 11807,
+          "latitude": -27.500901666666664,
+          "longitude": 153.00146666666666,
+          "image": "query/frame_011807.jpg"
+        },
+        {
+          "frame_index": 12051,
+          "latitude": -27.501201666666663,
+          "longitude": 153.0005766666667,
+          "image": "query/frame_012051.jpg"
+        },
+        {
+          "frame_index": 12174,
+          "latitude": -27.500233333333334,
+          "longitude": 152.99953,
+          "image": "query/frame_012174.jpg"
+        },
+        {
+          "frame_index": 12489,
+          "latitude": -27.500045,
+          "longitude": 152.99818833333333,
+          "image": "query/frame_012489.jpg"
+        },
+        {
+          "frame_index": 12691,
+          "latitude": -27.50086666666667,
+          "longitude": 152.99696166666666,
+          "image": "query/frame_012691.jpg"
+        },
+        {
+          "frame_index": 12983,
+          "latitude": -27.50186666666667,
+          "longitude": 152.996615,
+          "image": "query/frame_012983.jpg"
+        },
+        {
+          "frame_index": 13188,
+          "latitude": -27.501708333333333,
+          "longitude": 152.997995,
+          "image": "query/frame_013188.jpg"
+        },
+        {
+          "frame_index": 13311,
+          "latitude": -27.502635,
+          "longitude": 152.99913333333333,
+          "image": "query/frame_013311.jpg"
+        },
+        {
+          "frame_index": 13507,
+          "latitude": -27.50363666666666,
+          "longitude": 152.99956666666668,
+          "image": "query/frame_013507.jpg"
+        },
+        {
+          "frame_index": 13837,
+          "latitude": -27.504475000000003,
+          "longitude": 152.99994833333332,
+          "image": "query/frame_013837.jpg"
+        },
+        {
+          "frame_index": 13961,
+          "latitude": -27.504641666666664,
+          "longitude": 153.00150666666664,
+          "image": "query/frame_013961.jpg"
+        },
+        {
+          "frame_index": 14134,
+          "latitude": -27.504005,
+          "longitude": 153.00210666666666,
+          "image": "query/frame_014134.jpg"
+        },
+        {
+          "frame_index": 14277,
+          "latitude": -27.503898333333336,
+          "longitude": 153.0005933333333,
+          "image": "query/frame_014277.jpg"
+        },
+        {
+          "frame_index": 14515,
+          "latitude": -27.50373833333333,
+          "longitude": 152.99938166666666,
+          "image": "query/frame_014515.jpg"
+        },
+        {
+          "frame_index": 14745,
+          "latitude": -27.504553333333334,
+          "longitude": 153.000125,
+          "image": "query/frame_014745.jpg"
+        },
+        {
+          "frame_index": 14880,
+          "latitude": -27.504568333333335,
+          "longitude": 153.00169833333334,
+          "image": "query/frame_014880.jpg"
+        },
+        {
+          "frame_index": 15002,
+          "latitude": -27.503988333333336,
+          "longitude": 153.00303666666665,
+          "image": "query/frame_015002.jpg"
+        },
+        {
+          "frame_index": 15114,
+          "latitude": -27.50363666666666,
+          "longitude": 153.00448,
+          "image": "query/frame_015114.jpg"
+        },
+        {
+          "frame_index": 15228,
+          "latitude": -27.502711666666663,
+          "longitude": 153.00540666666666,
+          "image": "query/frame_015228.jpg"
+        },
+        {
+          "frame_index": 15488,
+          "latitude": -27.501955,
+          "longitude": 153.00661333333335,
+          "image": "query/frame_015488.jpg"
+        },
+        {
+          "frame_index": 15709,
+          "latitude": -27.500871666666665,
+          "longitude": 153.006785,
+          "image": "query/frame_015709.jpg"
+        },
+        {
+          "frame_index": 15843,
+          "latitude": -27.50007333333333,
+          "longitude": 153.00793666666667,
+          "image": "query/frame_015843.jpg"
+        },
+        {
+          "frame_index": 15954,
+          "latitude": -27.499153333333332,
+          "longitude": 153.00914333333333,
+          "image": "query/frame_015954.jpg"
+        },
+        {
+          "frame_index": 16132,
+          "latitude": -27.498390000000004,
+          "longitude": 153.00935166666667,
+          "image": "query/frame_016132.jpg"
+        },
+        {
+          "frame_index": 16235,
+          "latitude": -27.498390000000004,
+          "longitude": 153.00786000000002,
+          "image": "query/frame_016235.jpg"
+        },
+        {
+          "frame_index": 16356,
+          "latitude": -27.49816333333333,
+          "longitude": 153.00639833333335,
+          "image": "query/frame_016356.jpg"
+        },
+        {
+          "frame_index": 16506,
+          "latitude": -27.498415,
+          "longitude": 153.00524833333333,
+          "image": "query/frame_016506.jpg"
+        },
+        {
+          "frame_index": 16656,
+          "latitude": -27.499125000000003,
+          "longitude": 153.00411666666665,
+          "image": "query/frame_016656.jpg"
+        },
+        {
+          "frame_index": 16771,
+          "latitude": -27.49919333333333,
+          "longitude": 153.00265,
+          "image": "query/frame_016771.jpg"
+        },
+        {
+          "frame_index": 16880,
+          "latitude": -27.498843333333337,
+          "longitude": 153.00139833333333,
+          "image": "query/frame_016880.jpg"
+        },
+        {
+          "frame_index": 17124,
+          "latitude": -27.499446666666667,
+          "longitude": 153.00045333333335,
+          "image": "query/frame_017124.jpg"
+        },
+        {
+          "frame_index": 17306,
+          "latitude": -27.49998666666667,
+          "longitude": 152.9992433333333,
+          "image": "query/frame_017306.jpg"
+        },
+        {
+          "frame_index": 17515,
+          "latitude": -27.500328333333332,
+          "longitude": 152.99817333333334,
+          "image": "query/frame_017515.jpg"
+        },
+        {
+          "frame_index": 17633,
+          "latitude": -27.501275000000003,
+          "longitude": 152.99925,
+          "image": "query/frame_017633.jpg"
+        },
+        {
+          "frame_index": 17748,
+          "latitude": -27.502235000000002,
+          "longitude": 153.00033666666667,
+          "image": "query/frame_017748.jpg"
+        },
+        {
+          "frame_index": 17957,
+          "latitude": -27.502684999999996,
+          "longitude": 153.00173333333333,
+          "image": "query/frame_017957.jpg"
+        },
+        {
+          "frame_index": 18080,
+          "latitude": -27.502801666666663,
+          "longitude": 153.00309833333333,
+          "image": "query/frame_018080.jpg"
+        },
+        {
+          "frame_index": 18194,
+          "latitude": -27.502185,
+          "longitude": 153.00442,
+          "image": "query/frame_018194.jpg"
+        },
+        {
+          "frame_index": 18320,
+          "latitude": -27.500958333333333,
+          "longitude": 153.00486666666666,
+          "image": "query/frame_018320.jpg"
+        },
+        {
+          "frame_index": 18526,
+          "latitude": -27.500893333333337,
+          "longitude": 153.004,
+          "image": "query/frame_018526.jpg"
+        },
+        {
+          "frame_index": 18660,
+          "latitude": -27.500976666666663,
+          "longitude": 153.00257000000002,
+          "image": "query/frame_018660.jpg"
+        },
+        {
+          "frame_index": 18822,
+          "latitude": -27.500255,
+          "longitude": 153.001725,
+          "image": "query/frame_018822.jpg"
+        },
+        {
+          "frame_index": 19001,
+          "latitude": -27.50135833333333,
+          "longitude": 153.00118666666668,
+          "image": "query/frame_019001.jpg"
+        },
+        {
+          "frame_index": 19146,
+          "latitude": -27.502513333333333,
+          "longitude": 153.00067666666666,
+          "image": "query/frame_019146.jpg"
+        },
+        {
+          "frame_index": 19283,
+          "latitude": -27.502765,
+          "longitude": 153.00218166666667,
+          "image": "query/frame_019283.jpg"
+        },
+        {
+          "frame_index": 19437,
+          "latitude": -27.502591666666664,
+          "longitude": 153.003525,
+          "image": "query/frame_019437.jpg"
+        },
+        {
+          "frame_index": 19571,
+          "latitude": -27.501261666666664,
+          "longitude": 153.00377166666667,
+          "image": "query/frame_019571.jpg"
+        },
+        {
+          "frame_index": 19803,
+          "latitude": -27.500966666666667,
+          "longitude": 153.00256166666668,
+          "image": "query/frame_019803.jpg"
+        },
+        {
+          "frame_index": 19980,
+          "latitude": -27.50025333333333,
+          "longitude": 153.00171333333336,
+          "image": "query/frame_019980.jpg"
+        },
+        {
+          "frame_index": 20141,
+          "latitude": -27.501351666666665,
+          "longitude": 153.00120166666665,
+          "image": "query/frame_020141.jpg"
+        },
+        {
+          "frame_index": 20300,
+          "latitude": -27.50182333333333,
+          "longitude": 153.00230333333332,
+          "image": "query/frame_020300.jpg"
+        },
+        {
+          "frame_index": 20448,
+          "latitude": -27.501741666666664,
+          "longitude": 153.003705,
+          "image": "query/frame_020448.jpg"
+        },
+        {
+          "frame_index": 20694,
+          "latitude": -27.501143333333335,
+          "longitude": 153.00305166666666,
+          "image": "query/frame_020694.jpg"
+        },
+        {
+          "frame_index": 20841,
+          "latitude": -27.50024,
+          "longitude": 153.00220666666667,
+          "image": "query/frame_020841.jpg"
+        },
+        {
+          "frame_index": 21121,
+          "latitude": -27.500958333333333,
+          "longitude": 153.00146666666666,
+          "image": "query/frame_021121.jpg"
+        }
+      ]
+    }
+  },
+  "unmatched_queries": 0
+}
