@@ -1,4 +1,4 @@
-# Creative-2 · SALAD Localization Demo
+# Robust Visual Localization
 
 This Python 3.12 project is structured for visual localization. DINOv2-SALAD retrieves candidate reference images, SuperPoint and LightGlue match local features, and RANSAC verifies matches geometrically. NetVLAD serves as the retrieval baseline. The evaluation and Streamlit entry points are placeholders.
 
