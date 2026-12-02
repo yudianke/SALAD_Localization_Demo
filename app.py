@@ -12,7 +12,9 @@ from src.salad_localization.demo_live import (
     DATA, METHOD_LABELS, MODE_LABELS, PREPARED, PRESETS, cached_case, frozen_config,
     live_query, manifest, read_saved,
 )
-from src.salad_localization.demo_maps import ST_LUCIA, available_maps, import_map
+from src.salad_localization.demo_maps import (
+    ST_LUCIA, available_maps, change_map_status, import_map, trashed_maps,
+)
 from src.salad_localization.evaluation import VERIFY_K
 from src.salad_localization.verification.ransac import RansacConfig
 
@@ -149,6 +151,7 @@ def about_page():
 2. Open **Maps**, enter a **Map name**, and choose the **Reference photo ZIP**. Optionally upload a CSV with `filename,latitude,longitude` to display the coordinates of a selected reference.
 3. Click **Build map indexes**. Once both descriptors are ready, open **Live Demo** and choose your named map from **Map**.
 4. Upload a different photo from the same area and click **Localize image**. The system only searches the selected map. Select **St Lucia** to use the built-in examples again.
+5. To remove an imported map, open **Remove or restore an imported map**, choose the map, confirm, and click **Move to Trash**. Choose **Restore map** to make it available again.
 """)
         st.code("filename,latitude,longitude\nentrance.jpg,-27.49750,153.01320", language="text")
     elif guide == "Live Demo":
@@ -244,6 +247,7 @@ def maps_page():
            for _, item in maps.values()],
         hide_index=True, width="stretch",
     )
+    manage_maps(maps)
     st.subheader("Create a map")
     st.write("Collect reference photos along the route and put them in a ZIP. Use unique filenames across all folders.")
     st.caption("JPEG, PNG or WebP · Up to 400 images · 20 MB per image · 200 MB total")
@@ -273,11 +277,56 @@ def maps_page():
 
 
 
+def manage_maps(active):
+    trash = trashed_maps()
+    with st.expander("Remove or restore an imported map"):
+        st.caption("St Lucia is built in. Removing an imported map moves its photos, coordinates and indexes to Trash on this computer.")
+        if active:
+            remove = st.selectbox(
+                "Map to remove", list(active), index=None, placeholder="Choose an imported map",
+                format_func=lambda item: active[item][1]["name"],
+            )
+            if remove is not None:
+                confirm = st.checkbox("Confirm moving this map to Trash", key=f"confirm_remove_{remove}")
+                if st.button("Move to Trash", disabled=not confirm):
+                    update_map_status(remove)
+        else:
+            st.caption("There are no active imported maps to remove.")
+        if trash:
+            restore = st.selectbox(
+                "Map in Trash", list(trash), index=None, placeholder="Choose a map to restore",
+                format_func=lambda item: trash[item][1]["name"],
+            )
+            if restore is not None and st.button("Restore map"):
+                update_map_status(restore, restore=True)
+
+
+def update_map_status(map_id, *, restore=False):
+    try:
+        name = change_map_status(map_id, restore=restore)
+    except (OSError, ValueError) as error:
+        st.error(f"Map could not be moved. {error}")
+        return
+    message = f"{name} restored." if restore else f"{name} moved to Trash."
+    st.session_state["map_notice"] = message
+    st.rerun()
+
+
+def latest_live_result():
+    result = st.session_state.get("live_result")
+    if result is not None and not result.get("reference_root", PREPARED).is_dir():
+        st.session_state.pop("live_result", None)
+        return None
+    return result
+
+
 def live_page():
     source_label("Live inference", "Runs on CUDA when you select Localize image.")
     maps = available_maps()
     if "pending_map" in st.session_state:
         st.session_state["live_map"] = st.session_state.pop("pending_map")
+    if st.session_state.get("live_map", ST_LUCIA) not in (ST_LUCIA, *maps):
+        st.session_state["live_map"] = ST_LUCIA
     map_id = st.selectbox(
         "Map", (ST_LUCIA, *maps), key="live_map",
         format_func=lambda key: "St Lucia" if key == ST_LUCIA else maps[key][1]["name"],
@@ -330,7 +379,7 @@ def live_page():
             except (OSError, RuntimeError, ValueError, ImportError, KeyError) as error:
                 st.error(f"Localization failed. {error}")
 
-    result = st.session_state.get("live_result")
+    result = latest_live_result()
     if result is None:
         return
     st.subheader("Latest live run")
@@ -417,7 +466,7 @@ def coverage_view(image, points, pair, size, grid):
 def geometry_page():
     source = st.radio("Evidence source", ("Latest live run", "Cached preset"), horizontal=True)
     if source == "Latest live run":
-        result = st.session_state.get("live_result")
+        result = latest_live_result()
         if not result or not result["observed"]:
             st.info("Run Geometric verification or AVGR on the Live Demo page to inspect live geometry.")
             return
@@ -526,7 +575,7 @@ def avgr_page():
         ], hide_index=True, width="stretch")
         st.caption("Frozen search checkpoints: " + " → ".join(map(str, config.stages)))
 
-    result = st.session_state.get("live_result")
+    result = latest_live_result()
     if not result or result["mode"] != "avgr":
         st.info("Select AVGR on the Live Demo page to inspect a live scoring and search trace.")
         return
