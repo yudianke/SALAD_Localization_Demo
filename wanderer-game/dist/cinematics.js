@@ -18,6 +18,12 @@ export function menuShot(time){time=Math.max(0,Number.isFinite(time)?time:0);con
 export function frameFov(fov,frameHeight,viewportHeight){return 2*Math.atan(Math.tan(fov*Math.PI/360)*viewportHeight/frameHeight)*180/Math.PI;}
 
 export const DRIVE_SHOTS=['SIDE TRACK','LOW FRONT','STREET CORNER','HIGH PURSUIT','SLOW PULLBACK'];
+// Repeat the Agnes composition exactly after the reverse shot, now with an empty frame.
+export function farewellShot(name,distance,aspect=16/9){
+  const ryan=name==='ryan',position=ryan?[-4.8,2.1,-distance+8]:[2,3.4,-distance+5],target=ryan?[-5.5,1.4,-distance+1.3]:[-1.5,2.3,-distance-3];
+  const fit=Math.max(1,1.25/aspect);
+  return {position:position.map((v,i)=>target[i]+(v-target[i])*fit),target,fov:ryan?17:38};
+}
 export function drivingShot(index,distance,origin,progress,heading=0,reduced=false){
   const p=reduced?.5:Math.max(0,Math.min(1,progress)),forward=heading?1:-1,z=-distance;
   const positions=[[9,2.8,z+forward*1.5],[-5,1.7,z+forward*13],[9.5,3.5,-origin+forward*24],[0,15,z-forward*8],[7,5+p*3,z-forward*(14+p*12)]];

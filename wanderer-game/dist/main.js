@@ -27,11 +27,11 @@ function hud(title,subtitle){ui.innerHTML=`<div class="scene-hud"><div class="ey
 function album(){return `<div class="album">${playerPhotos.slice(0,collected).map((p,i)=>`<div class="album-card"><img src="${p}" alt="你拍下的${PLACES[i].name}"><span>${String(i+1).padStart(2,'0')} / YOUR MEMORY</span></div>`).join('')}</div>`;}
 function paintDialogue(){if(!cursor?.current)return;const [who,en,zh]=cursor.current;$('#speaker').textContent=who;$('#speaker-role').textContent=roles[who];$('#dialogue-en').textContent=en.slice(0,cursor.visible);$('#dialogue-zh').textContent=zh;$('#line-count').textContent=`${String(cursor.index+1).padStart(2,'0')} / ${String(cursor.items.length).padStart(2,'0')}`;$('#dialogue-hint').innerHTML=cursor.complete?'点击或空格继续 <b>◆</b>':'点击显示全部';}
 function say(items,{onFirstClick=null,focus=null,cutCamera=false,shot=null,preserveCamera=false}={}){
-  dialogueClick=onFirstClick;dialogue.hidden=false;cursor=new DialogueCursor(items);if(!preserveCamera)world.directDialogue(focus||items[0][0],{force:cutCamera,index:shot});if(reduced)cursor.tick(1000);paintDialogue();clearInterval(typingTimer);
+  dialogueClick=onFirstClick;dialogue.hidden=false;cursor=new DialogueCursor(items);cursor.preserveCamera=preserveCamera;if(!preserveCamera)world.directDialogue(focus||items[0][0],{force:cutCamera,index:shot});if(reduced)cursor.tick(1000);paintDialogue();clearInterval(typingTimer);
   typingTimer=setInterval(()=>{if(!paused&&cursor&&!cursor.complete){cursor.tick();paintDialogue();}},25);
   return new Promise(resolve=>{sayResolve=resolve;});
 }
-function advance(){if(paused||!cursor||dialogue.hidden)return;const click=dialogueClick;dialogueClick=null;click?.();sound.click();const result=cursor.advance();if(result==='done'){dialogue.hidden=true;cursor=null;clearInterval(typingTimer);const resolve=sayResolve;sayResolve=null;resolve?.();}else{if(result==='next')world.directDialogue(cursor.current[0]);paintDialogue();}}
+function advance(){if(paused||!cursor||dialogue.hidden)return;const click=dialogueClick;dialogueClick=null;click?.();sound.click();const result=cursor.advance();if(result==='done'){dialogue.hidden=true;cursor=null;clearInterval(typingTimer);const resolve=sayResolve;sayResolve=null;resolve?.();}else{if(result==='next'&&!cursor.preserveCamera)world.directDialogue(cursor.current[0]);paintDialogue();}}
 dialogue.onclick=advance;
 
 function showMenu(){
@@ -111,11 +111,14 @@ async function startStory(){
     $('#alert-mark').hidden=false;document.body.dataset.cue='alert';sound.playEffect('alert',{loop:true});
     await act(say(lines.reaction,{onFirstClick:hideAlert,cutCamera:true,shot:1}));hideAlert();await act(say(lines.arrival));
     stageSet('teaching');await act(cut(()=>{ui.innerHTML='';world.beginLesson(0);}));await act(openTeaching({world,ui,setActivity,sound}));
+    stageSet('retry');world.directDialogue('TACHYON',{force:true,index:0});await act(sleep(650));await act(say(lines.retry,{preserveCamera:true}));
     await act(retrieval('salad'));world.showTachyon();await act(say(lines.verify));await act(geometryLesson());
     world.showTachyon();stageSet('avgr');await act(say(lines.avgr));await act(budgetLesson());
     stageSet('home');await act(cut(()=>{world.tachyon.visible=false;world.arrive(130);hud('RETURN ROUTE / 归途','水塔 → 甜甜圈店 → 家 · 沿预设路线行驶');}));
-    await act(cut(()=>{world.arrive(76);hud('MOON DONUTS / 熟悉的街角','沿白天记录的路线回家。');}));await act(world.driveTo(64));toast('认出熟悉的甜甜圈店。');await act(sleep(900));await act(cut(()=>{world.arrive(18);hud('HOME / 终于到家','还是那扇熟悉的门。');}));await act(world.driveTo(4));world.showTachyon();await act(say(lines.home));
-    await act(cut(()=>{world.showTachyon(false);ui.innerHTML='';}));stageSet('vanish');await act(sleep(900));await act(say(lines.vanish));showEnding();
+    await act(cut(()=>{world.arrive(76);hud('MOON DONUTS / 熟悉的街角','沿白天记录的路线回家。');}));await act(world.driveTo(64));toast('认出熟悉的甜甜圈店。');await act(sleep(900));await act(cut(()=>{world.arrive(18);hud('HOME / 终于到家','还是那扇熟悉的门。');}));await act(world.driveTo(4));world.showTachyon();
+    world.frameFarewell('agnes');await act(say([lines.home[0]],{preserveCamera:true}));
+    world.frameFarewell('ryan');await act(say([lines.home[1]],{preserveCamera:true}));
+    world.frameFarewell('empty');ui.innerHTML='';stageSet('vanish');await act(sleep(1100));await act(say(lines.vanish,{preserveCamera:true}));showEnding();
   }catch(e){if(e.message!=='cancelled'){console.error(e);toast('场景加载出现问题，可按 ESC 返回主菜单重试。');}}
 }
 

@@ -29,6 +29,8 @@ body[data-stage="opening"] .topbar{opacity:0;pointer-events:none}
 @media(max-width:760px){.photo-panel{padding-bottom:100px}.photo-controls{gap:9px;max-width:90vw}.direction-pad button{padding:8px}.photo-panel p{font-size:10px}.camera-caption{bottom:100px;font-size:9px}.zoom-label input{width:85px}.alert-mark{width:70px;height:90px}}
 
 /* Keep both final choices together and reserve the scene above the lesson caption. */
+.question-enter{animation:question-enter .8s ease-out both}
+@keyframes question-enter{from{opacity:0}to{opacity:1}}
 .decision-footer{display:grid;grid-template-columns:1fr 1.5fr;gap:6px 16px}
 .decision-footer>p{grid-column:1 / -1}.decision-footer>.primary{justify-self:stretch;align-self:center}
 .decision-footer .decision-arena{margin:0;height:115px;border-top:0;border-left:1px dashed #85927c70}

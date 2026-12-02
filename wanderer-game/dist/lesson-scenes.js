@@ -1,10 +1,11 @@
 import * as T from 'three';
 import {retroMaterial,surfaceTexture} from './retro.js';
+import {SnowCover} from './snow.js';
 
 export const LESSONS=[
   {id:'occlusion',title:'店还在，只是公交车先到了。',en:'THE BUS IS NOT THE PLACE.',line:'遮挡会藏住局部线索。DINOv2-SALAD 的全局表征与聚合可能帮助保留其余场景信息，但仍需要几何证据。',phases:['留意屋顶、窗框与路口。','公交车经过店面：部分窗框和入口被挡住了。','车开走了，店面没有移动。'],evidence:'屋顶与周边结构仍在',button:'看昼夜变化'},
   {id:'lighting',title:'换的是光，不是地点。',en:'SAME CORNER. DIFFERENT LIGHT.',line:'亮度、阴影和颜色会改变外观。更稳健的表征有望减轻这些变化；这不是“夜间必胜”的保证。',phases:['白天：记录建筑与周围的关系。','入夜：亮度和颜色正在改变。','夜里：窗框、屋顶和街角的关系仍然保留。'],evidence:'固定结构 / 同一世界坐标',button:'看季节变化'},
-  {id:'season',title:'树叶换季，街角没搬家。',en:'SPRING BECOMES WINTER.',line:'植被与积雪会改变显著区域。看整体布局，而不是把某片绿色当作地点身份；极端变化仍可能让检索失败。',phases:['春天：绿叶围住了店面。','落叶、积雪改变了表面外观。','冬天：寻找屋顶轮廓与邻楼的位置关系。'],evidence:'建筑关系稳定，季节外观变化',button:'看重复广告牌'},
+  {id:'season',title:'树叶换季，街角没搬家。',en:'SPRING BECOMES WINTER.',line:'植被与积雪会改变显著区域。看整体布局，而不是把某片绿色当作地点身份；极端变化仍可能让检索失败。',phases:['春天：绿叶围住了店面。','雪慢慢落在屋顶、窗台和树冠上。','冬天：积雪覆盖外观，屋顶与邻楼的位置关系仍然保留。'],evidence:'建筑关系稳定，季节外观变化',button:'看重复广告牌'},
   {id:'aliasing',title:'同一个广告，两个街区。',en:'SAME SIGN. WRONG STREET.',line:'广告牌可以重复，水塔也可以相似。SALAD 只提供候选；再看周围建筑，检查局部匹配是否在空间上共同支持同一地点。',phases:['近看，两块广告牌一模一样。','拉远：广告牌下面是什么？','红砖修理铺与黄色售货亭不在同一个街区。'],evidence:'重复标牌不等于地点一致',button:'用这些线索重新选择'}
 ];
 
@@ -39,6 +40,11 @@ export class LessonScenes {
     put(this.bus,sign('NOT YOUR DESTINATION','#23383c','#e6d5a1',8,.65),0,4.55,1.7);
     this.leaves=[];
     for(const x of [-15,12]){put(this.group,cyl(.2,.4,7,0x64584a),x,3.5,0);const leaf=put(this.group,new T.Mesh(new T.IcosahedronGeometry(3.1,0),retroMaterial(0x6e8051,{transparent:true})),x,7.5,0);this.leaves.push(leaf);}
+    this.snowCover=new SnowCover(this.group,[
+      {x:0,y:7.41,z:-2,width:12.75,depth:8.15},
+      {x:-11,y:3.51,z:-2,width:6.15,depth:5.15},
+      ...[-3.8,0,3.8].map(x=>({x,y:3.04,z:1.65,width:2.55,depth:.4}))
+    ],[[-15,7.5,0],[12,7.5,0]]);
     this.snow=put(this.group,box(80,.07,40,retroMaterial(0xd3d7d1,{transparent:true,opacity:0})),0,.16,-13);
     const positions=[];for(let i=0;i<160;i++)positions.push((i*17%67)-30,3+i%17,(i*13%43)-20);
     const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));this.flakes=new T.Points(geo,new T.PointsMaterial({color:0xe6e6d8,size:.12,transparent:true,opacity:0}));this.group.add(this.flakes);
@@ -51,8 +57,9 @@ export class LessonScenes {
     this.phase=progress<.28?0:progress<.72?1:2;
     this.bus.visible=id==='occlusion';this.bus.position.set(-27+54*p,0,8);this.other.visible=this.kiosk.visible=id==='aliasing';this.adA.visible=this.adB.visible=this.districtLabels.visible=id==='aliasing';
     const winter=id==='season'?T.MathUtils.smoothstep(p,.15,.8):0;
+    this.snowCover.update(winter);
     this.snow.material.opacity=winter*.85;this.flakes.material.opacity=winter*.8;this.flakes.position.y=w.reducedMotion?0:-((w.elapsed-this.started)*1.4%3);
-    for(const leaf of this.leaves){leaf.material.opacity=1-winter*.86;leaf.material.color.set(0x6e8051).lerp(new T.Color(0x746b58),winter);}
+    for(const leaf of this.leaves){leaf.material.opacity=1-winter*.58;leaf.material.color.set(0x6e8051).lerp(new T.Color(0x746b58),winter);}
     const mix=id==='lighting'?T.MathUtils.smoothstep(p,.15,.8):0;w.night=mix>.5;
     const sky=new T.Color(0xa8aaa2).lerp(new T.Color(0x151e32),mix);w.scene.background.copy(sky);w.scene.fog.color.copy(sky);
     w.fill.intensity=2.5-mix*1.3;w.sun.intensity=2.5-mix*2;w.neon.intensity=0;w.moon.visible=w.stars.visible=false;

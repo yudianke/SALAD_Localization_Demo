@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {constrainPhoto,roadChunkZ,menuShot,frameFov,drivingShot} from './cinematics.js';
+import {constrainPhoto,roadChunkZ,menuShot,frameFov,drivingShot,farewellShot} from './cinematics.js';
 import {poseTachyon} from './rig.js';
 import {retroMaterial,surfaceTexture,tileBox} from './retro.js';
 import {LessonScenes} from './lesson-scenes.js';
@@ -192,6 +192,7 @@ export class RoadWorld {
   arrive(distance){this.distance=distance;this.targetDistance=distance;this.stop();this.focusShot=null;this.snapCamera=true;}
   stop(){this.targetDistance=this.distance;this.mode=this.night&&this.distance<10?'home':'stop';this.shotIndex=null;this.clearPhotoInput();}
   showTachyon(show=true){const home=this.night&&this.distance<10;this.tachyon.visible=show;this.tachyon.position.set(home?-1.5:5.8,0,-this.distance-3);this.tachyon.rotation.y=.3;this.mode=home?'home':show?'character':'stop';this.focusShot=null;}
+  frameFarewell(name){this.mode='home';this.focusShot={focus:'farewell',name,start:this.elapsed};if(name==='empty')this.tachyon.visible=false;this.snapCamera=true;}
   directDialogue(speaker,{force=false,index=null}={}){
     if(this.mode==='reveal')this.mode='character';
     this.dialogueBeat++;const focus=speaker==='TACHYON'&&this.tachyon.visible?'tachyon':speaker==='RYAN'?'ryan':'wide';
@@ -290,7 +291,9 @@ export class RoadWorld {
       this.shotName=shot.name;
     }else if(this.focusShot){
       const {focus,index,start}=this.focusShot,t=this.reducedMotion?0:Math.min((this.elapsed-start)/9,1);
-      if(focus==='tachyon'){
+      if(focus==='farewell'){
+        const shot=farewellShot(this.focusShot.name,this.distance,innerWidth/innerHeight);this.targetCamera.set(...shot.position);this.targetLook.set(...shot.target);fov=shot.fov;
+      }else if(focus==='tachyon'){
         const p=this.tachyon.position;const positions=[[3,3.1,8],[-4,3.4,8],[5.5,4.8,10]];this.targetCamera.set(...positions[index]).add(p);this.targetCamera.x+=t*.65;this.targetLook.copy(p).add(new T.Vector3(0,2.7,0));fov=38;
       }else if(focus==='ryan'){
         const positions=[[7,3.2,9],[-6,2.7,-10],[9,4.1,3]];this.targetCamera.set(...positions[index]).add(this.car.position);this.targetCamera.z+=t*1.2;this.targetLook.copy(this.car.position).add(new T.Vector3(0,1.3,0));fov=40;
@@ -302,11 +305,11 @@ export class RoadWorld {
     }else{
       this.targetCamera.set(9+drift,5.5,-this.distance+13);this.targetLook.set(-4,1.8,-this.distance-8);
     }
-    if(!['photo','lesson','reveal','drive-away'].includes(this.mode)){const fit=Math.max(1,1.25/(innerWidth/innerHeight));this.targetCamera.sub(this.targetLook).multiplyScalar(fit).add(this.targetLook);this.targetCamera.x=T.MathUtils.clamp(this.targetCamera.x,-9.7,9.7);}
+    if(!['photo','lesson','reveal','drive-away'].includes(this.mode)&&this.focusShot?.focus!=='farewell'){const fit=Math.max(1,1.25/(innerWidth/innerHeight));this.targetCamera.sub(this.targetLook).multiplyScalar(fit).add(this.targetLook);this.targetCamera.x=T.MathUtils.clamp(this.targetCamera.x,-9.7,9.7);}
     const speed=this.snapCamera?1:1-Math.exp(-dt*(this.mode==='photo'?8:1.8));this.camera.position.lerp(this.targetCamera,speed);this.look.lerp(this.targetLook,speed);this.camera.lookAt(this.look);this.camera.fov=T.MathUtils.lerp(this.camera.fov,fov,speed);this.camera.updateProjectionMatrix();this.snapCamera=false;
     if(this.tachyon.visible){if(this.rig)this.rig.update(this.elapsed);else this.tachyonBody.position.y=Math.sin(this.elapsed*1.65)*.015;}
     for(let i=0;i<this.lamps.length;i++){const lamp=this.lamps[i],factor=this.reducedMotion?1:1+.025*Math.sin(this.elapsed*2.3+i*1.71)+.012*Math.sin(this.elapsed*7.1+i);if(lamp.isLight)lamp.intensity=this.night?30*factor:0;else lamp.material.emissiveIntensity=(this.night?2.5:.2)*factor;}
-    this.canvas.dataset.camera=this.mode==='drive-away'?'locked-off':this.mode==='lesson'?'lesson':this.mode==='reveal'?'reverse-reveal':this.focusShot?'dialogue-'+this.focusShot.focus:['drive','menu'].includes(this.mode)?this.shotName:this.mode;this.canvas.dataset.actorVisible=String(this.tachyon.visible);this.canvas.dataset.night=String(this.night);
+    this.canvas.dataset.camera=this.mode==='drive-away'?'locked-off':this.mode==='lesson'?'lesson':this.mode==='reveal'?'reverse-reveal':this.focusShot?.focus==='farewell'?'farewell-'+this.focusShot.name:this.focusShot?'dialogue-'+this.focusShot.focus:['drive','menu'].includes(this.mode)?this.shotName:this.mode;this.canvas.dataset.actorVisible=String(this.tachyon.visible);this.canvas.dataset.night=String(this.night);
     this.renderer.render(this.scene,this.camera);this.onFrame?.();
   }
 }
