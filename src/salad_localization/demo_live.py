@@ -106,10 +106,17 @@ def uploaded_image(contents):
         return source.convert("RGB")
 
 
-def live_query(method, mode, top_k, frame, upload_bytes, upload_name):
-    frames = manifest()["database"]["frames"]
+def live_query(method, mode, top_k, frame, upload_bytes, upload_name, *, custom_map=None):
+    reference_root, map_name = PREPARED, "St Lucia"
+    if custom_map is None:
+        frames = manifest()["database"]["frames"]
+        index_path = DATA / "retrieval" / f"{method}_index.pt"
+    else:
+        reference_root, metadata = custom_map
+        map_name = metadata["name"]
+        frames = metadata["frames"]
+        index_path = reference_root / f"{method}_index.pt"
     entries = tuple((item["frame_index"], item["image"]) for item in frames)
-    index_path = DATA / "retrieval" / f"{method}_index.pt"
     config = frozen_config() if mode == "avgr" else None
     query_label = f"Prepared query {frame['frame_index']}" if frame else upload_name
     query_id = frame["frame_index"] if frame else "upload"
@@ -142,6 +149,8 @@ def live_query(method, mode, top_k, frame, upload_bytes, upload_name):
                 {
                     "rank": rank, "database_frame_index": entries[row][0],
                     "image": entries[row][1], "similarity": scores[row].item(),
+                    **({key: frames[row][key] for key in ("filename", "latitude", "longitude")
+                        if key in frames[row]} if custom_map is not None else {}),
                     "evidence_id": f"{query_id}:{entries[row][0]}",
                 }
                 for rank, row in enumerate(ranked, start=1)
@@ -154,7 +163,7 @@ def live_query(method, mode, top_k, frame, upload_bytes, upload_name):
             if mode != "retrieval":
                 matcher = _matcher()
                 shortlist = candidates[:VERIFY_K]
-                paths = {item["database_frame_index"]: PREPARED / item["image"] for item in shortlist}
+                paths = {item["database_frame_index"]: reference_root / item["image"] for item in shortlist}
                 with active_on_cuda(matcher.device, matcher.extractor, matcher.matcher):
                     start = perf_counter()
                     evidence = LiveGeometry(matcher, query_path, shortlist, paths, RansacConfig())
@@ -172,6 +181,7 @@ def live_query(method, mode, top_k, frame, upload_bytes, upload_name):
     return {
         "source": "Live inference", "method": method, "mode": mode, "query_image": query_image,
         "query_label": query_label, "candidates": candidates, "display_k": top_k, "winner": winner,
+        "reference_root": reference_root, "reference_frames": frames, "map_name": map_name,
         "observed": observed, "details": details, "stopped": stopped, "config": config,
         "runtime": {
             "Descriptor extraction": descriptor_ms, "Cosine ranking": ranking_ms,
