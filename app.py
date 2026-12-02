@@ -129,6 +129,79 @@ section[data-testid="stSidebar"] hr { border-color: #526b7f; }
     background: linear-gradient(90deg, #174653, #1a2c45);
 }
 .st-key-site_navigation label:has(input:checked) p { color: #e2fbff; }
+/* Rain, neon signage, and a lit skyline shared by both title panels. */
+:root {
+    --night-mint: #91f6fb;
+    --night-rose: #ff85cd;
+    --night-lines: #6388af;
+    --night-light:
+        radial-gradient(ellipse at 90% 99%, #197c91 0, transparent 59%),
+        radial-gradient(ellipse at 75% 2%, #7e286c 0, transparent 55%),
+        linear-gradient(112deg, #080f22 20%, #132846 70%, #19495f);
+    --night-rain:
+        repeating-linear-gradient(112deg, transparent 0 12px, #a0eafe34 13px, transparent 14px 28px),
+        repeating-linear-gradient(112deg, transparent 0 37px, #e6b9ff2e 38px, transparent 39px 53px);
+}
+.demo-hero, .demo-brand {
+    border-color: #83d9f269;
+    box-shadow: inset 0 1px 0 #b4edff47, inset 0 -1px 0 #d360bf7a;
+}
+.demo-hero::before, .demo-brand::before {
+    background: var(--night-rain),
+        linear-gradient(90deg, transparent 45%, #f369b34d 61%, transparent 78%) bottom / 100% 2px no-repeat,
+        linear-gradient(90deg, transparent 56%, #8afbff8c 83%, transparent 97%) bottom 6px center / 100% 1px no-repeat;
+    mask-image: linear-gradient(to right, transparent 18%, #000 76%);
+}
+.demo-hero::after, .demo-brand::after {
+    width: 61%;
+    height: 75%;
+    background:
+        linear-gradient(0deg, #09213d99 0, transparent 17%),
+        repeating-linear-gradient(90deg, #091328 0 3px, transparent 3px 5px, #091328 5px 9px),
+        repeating-linear-gradient(0deg, transparent 0 2px, #0b1830 2px 7px),
+        linear-gradient(100deg, #1e596c 0%, #61e8ef 29%, #29263d 37%, #ec77c6 61%,
+                        #45436a 72%, #71e9ff 87%, #d575c7 100%);
+    filter: drop-shadow(0 -3px 8px #8bdfff5c);
+}
+.demo-hero h1 {
+    font-size: clamp(1.9rem, 4.2vw, 2.95rem);
+    text-shadow: 0 0 23px #7de9ff38;
+}
+.demo-hero small, .demo-brand p {
+    letter-spacing: .15em;
+    text-shadow: 0 0 10px #5ce9f79c;
+}
+.demo-hero small::before, .demo-brand p::before {
+    box-shadow: 0 0 12px #ff69bfbf;
+}
+section[data-testid="stSidebar"] {
+    background:
+        radial-gradient(ellipse at 110% 1%, #492759, transparent 50%),
+        radial-gradient(ellipse at 116% 82%, #13546c, transparent 51%),
+        linear-gradient(180deg, #101a31, #080f20);
+    border-right-color: #52708b;
+}
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #bcd3e8;
+}
+.demo-brand h1 { text-shadow: 0 0 13px #93efff53; }
+.st-key-site_navigation label {
+    min-width: 10rem;
+    padding-inline: .55rem;
+}
+.st-key-site_navigation label:hover,
+.st-key-site_navigation label:focus-within { background: #272b49; }
+.st-key-site_navigation label:has(input:checked) {
+    border-color: #79e4f1aa;
+    background: linear-gradient(94deg, #1d526a, #393050);
+    box-shadow: inset 2px 0 #8cf1fa, 0 0 12px #59cde938;
+}
+.st-key-site_navigation label:has(input:checked) p {
+    text-shadow: 0 0 10px #9ef5fd75;
+}
+@media (max-width: 640px) {
+    .demo-hero::after { width: 54%; opacity: .58; }
+}
 [data-testid="stMetricValue"] { font-size: clamp(1.15rem, 3vw, 1.75rem); }
 </style>
 """)
