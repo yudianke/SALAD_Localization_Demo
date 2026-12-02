@@ -62,6 +62,10 @@ Use this folder as the working directory for uv commands.
 
 Custom maps are saved on the machine running Streamlit, under `%LOCALAPPDATA%/RobustVisualLocalization/maps`. Import uses the existing CUDA environment and model cache. Custom photos, coordinates and indexes stay outside the GitHub repository. The original St Lucia indexes and evaluation results remain separate.
 
+### Remove or restore an imported map
+
+In **Maps**, open **Remove or restore an imported map**. Select the map to remove, tick the confirmation checkbox, then click **Move to Trash**. The map leaves the Live Demo selector. Its photos, coordinates and indexes stay in local Trash. To bring it back, select it under **Map in Trash** and click **Restore map**. St Lucia is built in and cannot be removed.
+
 ## Step 2 · Dataset preparation
 
 Run from the project root in PowerShell with uv available.
