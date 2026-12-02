@@ -1,8 +1,20 @@
 # Robust Visual Localization
 
+This Python 3.12 project is structured for visual localization. DINOv2-SALAD retrieves candidate reference images, SuperPoint and LightGlue match local features, and RANSAC verifies matches geometrically. NetVLAD serves as the retrieval baseline. The Streamlit demo includes an About walkthrough, live localization, and saved evaluation results.
+
+Use this folder as the working directory for uv commands.
+
+| Path | Intended role |
+| --- | --- |
+| `src/salad_localization/retrieval/` | DINOv2-SALAD retrieval and NetVLAD baseline |
+| `src/salad_localization/matching/` | SuperPoint feature extraction and LightGlue matching |
+| `src/salad_localization/verification/` | RANSAC geometric verification |
+| `src/salad_localization/evaluation.py` | Evaluation and baseline comparison |
+| `app.py` | Streamlit entry point |
+
 ## Website walkthrough
 
-**About** is the starting page in the updated local demo. It explains how a street photo can be matched to reference images from the St Lucia route, introduces practical uses in robotics and mapping, and provides a step-by-step guide to each page.
+**About** is the starting page for Robust Visual Localization. It explains how a street photo can be matched to reference images from the St Lucia route, introduces practical uses in robotics and mapping, and provides a step-by-step guide to each page.
 
 | Page | How to use it |
 | --- | --- |
@@ -15,18 +27,14 @@
 
 **Saved examples** · [Ranked photos](data/retrieval/salad_results.png) · [Geometric evidence](data/verification/rank_01_verification.png) · [Test comparison](data/comparative_test/test_comparison.png)
 
+### Import a custom map
 
-This Python 3.12 project is structured for visual localization. DINOv2-SALAD retrieves candidate reference images, SuperPoint and LightGlue match local features, and RANSAC verifies matches geometrically. NetVLAD serves as the retrieval baseline. The evaluation and Streamlit entry points are placeholders.
+1. In **Maps**, enter a name and upload a ZIP of reference photos (JPEG, PNG or WebP, with unique filenames). The import accepts up to 400 photos, 20 MB per photo and 200 MB total.
+2. Optionally provide a UTF-8 CSV with `filename,latitude,longitude` in decimal degrees. The filename must match the corresponding photo in the ZIP.
+3. Click **Build map indexes**. Both SALAD and NetVLAD indexes must finish before the map becomes available.
+4. In **Live Demo**, select the map under **Map**, upload a separate query photo and click **Localize image**. If the matched reference has coordinates, the result shows its position. Select **St Lucia** to return to the original dataset and presets.
 
-Use this folder as the working directory for uv commands.
-
-| Path | Intended role |
-| --- | --- |
-| `src/salad_localization/retrieval/` | DINOv2-SALAD retrieval and NetVLAD baseline |
-| `src/salad_localization/matching/` | SuperPoint feature extraction and LightGlue matching |
-| `src/salad_localization/verification/` | RANSAC geometric verification |
-| `src/salad_localization/evaluation.py` | Evaluation and baseline comparison |
-| `app.py` | Streamlit entry point |
+Custom maps are saved on the machine running Streamlit, under `%LOCALAPPDATA%/RobustVisualLocalization/maps`. Import uses the existing CUDA environment and model cache. Custom photos, coordinates and indexes stay outside the GitHub repository. The original St Lucia indexes and evaluation results remain separate.
 
 ## Step 2 · Dataset preparation
 

@@ -1,6 +1,7 @@
 """Creative-2 interactive visual localization demo."""
 
 from math import exp
+from zipfile import BadZipFile
 
 import pandas as pd
 from PIL import Image, ImageDraw, ImageOps
@@ -11,11 +12,12 @@ from src.salad_localization.demo_live import (
     DATA, METHOD_LABELS, MODE_LABELS, PREPARED, PRESETS, cached_case, frozen_config,
     live_query, manifest, read_saved,
 )
+from src.salad_localization.demo_maps import ST_LUCIA, available_maps, import_map
 from src.salad_localization.evaluation import VERIFY_K
 from src.salad_localization.verification.ransac import RansacConfig
 
 
-st.set_page_config(page_title="Creative-2 | Visual Localization", layout="wide")
+st.set_page_config(page_title="Robust Visual Localization", layout="wide")
 st.markdown("""
 <style>
 :root { --demo-accent: #0e7490; }
@@ -35,7 +37,9 @@ st.markdown("""
 
 
 PAGES = {
-    "Live Demo": "Localize a query image against the prepared St Lucia reference route.",
+    "About": "What the demo does, where it can help, and how to use each page.",
+    "Maps": "Build a named reference map from your own route photos.",
+    "Live Demo": "Localize a query image against St Lucia or one of your imported maps.",
     "Geometric Verification": "Inspect correspondences, RANSAC decisions, and inlier coverage.",
     "AVGR": "See how visual retrieval and geometry work together to select a match.",
     "Results": "Compare previously saved development and test experiments.",
@@ -77,22 +81,219 @@ def display_rankings(result):
         batch = candidates[start:start + 3]
         for column, item in zip(st.columns(len(batch)), batch, strict=True):
             with column:
-                st.image(str(PREPARED / item["image"]), width="stretch")
+                st.image(str(result.get("reference_root", PREPARED) / item["image"]), width="stretch")
                 st.caption(
                     f"Rank {item['rank']} · Frame {item['database_frame_index']} · "
                     f"Cosine {item['similarity']:.4f}"
                 )
 
 
+def about_page():
+    st.html("""
+    <style>
+      .about-panel {
+        padding: clamp(1.1rem, 3vw, 2rem);
+        border: 1px solid #24485d;
+        border-radius: 16px;
+        background: linear-gradient(120deg, #0d2032, #142b3e);
+        color: #eaf3fa;
+        margin-bottom: 1.1rem;
+      }
+      .about-panel h2 { color: #f4f9fd; margin: 0 0 .5rem; padding: 0; }
+      .about-panel p { color: #c7dce9; max-width: 68ch; margin: 0; }
+      .about-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                    gap: .65rem; margin-top: 1rem; }
+      .about-flow div { border: 1px solid #356078; border-radius: 9px; padding: .65rem .8rem; }
+      .about-flow strong { display: block; color: #95e0e7; }
+      .about-flow span { color: #d4e5ef; font-size: .9rem; }
+    </style>
+    <section class="about-panel" aria-label="How visual localization works">
+      <h2>Find a place from a photo</h2>
+      <p>Take a street photo and ask which stretch of a known route it looks like.
+      The demo compares the photo with reference images from St Lucia and can
+      check whether details such as windows and signs line up between the two views.</p>
+      <div class="about-flow">
+        <div><strong>1 · Choose a photo</strong><span>Start with a prepared example or your own image.</span></div>
+        <div><strong>2 · Find similar views</strong><span>Rank reference photos by visual similarity.</span></div>
+        <div><strong>3 · Check the match</strong><span>Use shared details to accept a match or abstain.</span></div>
+      </div>
+    </section>
+    """)
+    st.button(
+        "Open Live Demo", type="primary",
+        on_click=lambda: st.session_state.update(site_navigation="Live Demo"),
+    )
+    st.subheader("Where this can help")
+    st.write(
+        "A delivery robot could recognize a street it has already mapped. A mapping team could find "
+        "where a new image overlaps an existing survey. A navigation system could use a recognized place "
+        "to recover its bearings when GPS is unreliable."
+    )
+    st.caption(
+        "This demo searches one prepared reference route. It returns a reference frame, "
+        "and uses GPS only to evaluate matches."
+    )
+
+    st.subheader("Step-by-step guide")
+    guide = st.selectbox(
+        "Choose a page to learn about",
+        ("Maps", "Live Demo", "Geometric Verification", "AVGR", "Results", "Theory"),
+        index=1,
+        key="about_guide",
+    )
+    if guide == "Maps":
+        st.markdown("""
+**What it does:** Creates a separate reference collection for a route you photograph.
+
+1. Take several reference photos along the new route and put them in a ZIP. Use different filenames for different photos.
+2. Open **Maps**, enter a **Map name**, and choose the **Reference photo ZIP**. Optionally upload a CSV with `filename,latitude,longitude` to display the coordinates of a selected reference.
+3. Click **Build map indexes**. Once both descriptors are ready, open **Live Demo** and choose your named map from **Map**.
+4. Upload a different photo from the same area and click **Localize image**. The system only searches the selected map. Select **St Lucia** to use the built-in examples again.
+""")
+        st.code("filename,latitude,longitude\nentrance.jpg,-27.49750,153.01320", language="text")
+    elif guide == "Live Demo":
+        st.markdown("""
+**What it does:** Finds reference photos that resemble your query.
+
+1. Open **Live Demo** and select **St Lucia** under **Map**. Under **Query source**, choose **Preset case study**, then select **Frame 0**. For another example, choose **Prepared dataset**. Use **Upload** for a JPEG, PNG, or WebP.
+2. Under **Descriptor**, start with **SALAD**. Try **NetVLAD** on the same frame to compare the rankings.
+3. Under **Pipeline**, choose **Retrieval only** for a first pass. Choose **Geometric verification** or **AVGR** to check local details. **Top-K displayed** controls how many ranked photos you see.
+4. Click **Localize image**. Compare the query with the selected reference, then read the rank, similarity score, and runtime. A high similarity score means the photos look alike. The geometry modes can return **No match**.
+""")
+        cards = (
+            (PREPARED / "query" / "frame_000000.jpg", "Step 1 · Prepared query, frame 0",
+             "Street-level photo used as the first preset query."),
+            (DATA / "retrieval" / "salad_results.png", "Step 4 · Saved SALAD example of ranked reference photos",
+             "Saved retrieval gallery showing a query and ranked reference views with cosine scores."),
+        )
+        for column, (path, caption, alt) in zip(st.columns(2), cards, strict=True):
+            with column:
+                about_image(path, caption, alt)
+
+    elif guide == "Geometric Verification":
+        st.markdown("""
+**What it does:** Shows the visual evidence for accepting or rejecting a candidate.
+
+1. Run **Geometric verification** or **AVGR** in Live Demo, then choose **Latest live run** here. To skip inference, choose **Cached preset**, then pick a preset frame and descriptor.
+2. Select an **Examined candidate**. The query appears on the left and the database photo on the right. Green lines connect points that agree with the estimated geometry. Turn on **Show outliers** to see the rejected correspondences in red.
+3. Read **Normal verification decision** and, for a live AVGR run, **AVGR decision**. Use the coverage grids to see whether the supporting points are spread across both views or clustered in one corner.
+""")
+        about_image(
+            DATA / "verification" / "rank_01_verification.png",
+            "Step 2 · Saved verification example with inliers and outliers",
+            "Two street views linked by green inlier lines and red outlier lines.",
+        )
+    elif guide == "AVGR":
+        st.markdown("""
+**What it does:** Explains how the system weighs visual similarity, geometric support, and the cost of checking more candidates.
+
+1. In **Live Demo**, set **Pipeline** to **AVGR** and click **Localize image**. Open **AVGR** from the sidebar.
+2. Open **Frozen scoring and thresholds**. The score table shows **V** for visual similarity, **N** for the number of supporting matches, **R** for their fraction, and **C** for how widely they are spread.
+3. Read **D — Adaptive Top-K Search**. The rows show the checkpoints actually reached. Compare the leader's score with the largest possible score among unexamined candidates. A **Stopped early** row means the search skipped the remaining work.
+""")
+        st.html("""
+        <section class="about-panel" aria-label="Illustrative AVGR search">
+          <h2>How the adaptive search progresses</h2>
+          <div class="about-flow">
+            <div><strong>Check 1</strong><span>Inspect the first candidate.</span></div>
+            <div><strong>Check up to 3</strong><span>Continue if an unseen candidate could still win.</span></div>
+            <div><strong>Check up to 5</strong><span>Finish the shortlist if the decision remains open.</span></div>
+          </div>
+        </section>
+        """)
+        st.caption("Illustration of the default search checkpoints. Your live trace can stop earlier.")
+
+    elif guide == "Results":
+        st.markdown("""
+**What it does:** Compares saved experiments for SALAD and NetVLAD, each with retrieval alone, geometric verification, or AVGR.
+
+1. Open **Results** and choose **Development** or **Test**. Development was used to choose the settings. Test is the held-out comparison.
+2. For Test, choose **Cached replay** for the saved-evidence analysis or **Recorded live benchmark** for previously measured live timings. Opening this page does not run a model.
+3. Compare **Accuracy**, **Precision**, **Rejections**, and **Mean / P95 runtime**. Accuracy counts all queries. Precision considers only accepted matches. P95 shows a latency that about 95% of queries met or beat.
+4. Expand **Saved comparison figure** or **Per-query records**. Use **Cumulative ablations** to see what changes as AVGR components are added.
+""")
+        about_image(
+            DATA / "comparative_test" / "test_comparison.png",
+            "Step 4 · Saved comparison figure from the held-out test",
+            "Comparison plots for accuracy, acceptance, runtime, and decision agreement across the six systems.",
+        )
+    else:
+        st.markdown("""
+**What it does:** Explains the methods and the limits of the demo.
+
+1. Open **Theory** and start with **Global image retrieval** to see how SALAD and NetVLAD compare entire photos.
+2. Read **Fundamental-matrix verification** to understand why matching local details is useful. Return to **Geometric Verification** to see those details on an example.
+3. Read **AVGR**, **Course connections**, and **Limitations** to see how the pieces fit together and why repeating buildings, moving objects, and viewpoints can lead to ambiguous results.
+""")
+
+
+def about_image(path, caption, alt):
+    if path.is_file():
+        st.image(str(path), caption=caption, alt=alt, width="stretch")
+    else:
+        st.caption(f"{caption} · Image unavailable in this checkout.")
+
+
+
+def maps_page():
+    source_label("Reference maps", "Import photos of places you already know, then search them from Live Demo.")
+    maps = available_maps()
+    st.dataframe(
+        [{"Map": "St Lucia", "Reference photos": len(manifest()["database"]["frames"]), "Source": "Built in"}]
+        + [{"Map": item["name"], "Reference photos": len(item["frames"]), "Source": "Imported"}
+           for _, item in maps.values()],
+        hide_index=True, width="stretch",
+    )
+    st.subheader("Create a map")
+    st.write("Collect reference photos along the route and put them in a ZIP. Use unique filenames across all folders.")
+    st.caption("JPEG, PNG or WebP · Up to 400 images · 20 MB per image · 200 MB total")
+    with st.expander("Optional coordinate CSV"):
+        st.write("Use the photo filename, including its extension. Coordinates are decimal degrees. You can include a subset of photos.")
+        st.code("filename,latitude,longitude\nentrance.jpg,-27.49750,153.01320", language="text")
+    with st.form("map_import"):
+        name = st.text_input("Map name", max_chars=60)
+        archive = st.file_uploader("Reference photo ZIP", type=["zip"])
+        coordinates = st.file_uploader("Coordinate CSV (optional)", type=["csv"])
+        submit = st.form_submit_button("Build map indexes", type="primary")
+    if submit:
+        if not name.strip() or archive is None:
+            st.warning("Enter a map name and choose a reference photo ZIP.")
+        else:
+            try:
+                with st.spinner("Importing photos and building SALAD and NetVLAD indexes…"):
+                    map_id = import_map(name, archive.getvalue(), coordinates.getvalue() if coordinates else None)
+                st.session_state["pending_map"] = map_id
+                st.session_state["map_notice"] = f"{name.strip()} is ready. Open Live Demo to search it."
+                st.rerun()
+            except (OSError, RuntimeError, ValueError, BadZipFile, NotImplementedError) as error:
+                st.error(f"Map could not be built. {error}")
+    if "map_notice" in st.session_state:
+        st.success(st.session_state.pop("map_notice"))
+    st.button("Go to Live Demo", on_click=lambda: st.session_state.update(site_navigation="Live Demo"))
+
+
+
 def live_page():
     source_label("Live inference", "Runs on CUDA when you select Localize image.")
-    try:
-        query_frames = {item["frame_index"]: item for item in manifest()["query"]["frames"]}
-    except (OSError, KeyError, ValueError) as error:
-        st.error(f"Prepared dataset is unavailable. {error}")
-        return
-
-    source = st.radio("Query source", ("Preset case study", "Prepared dataset", "Upload"), horizontal=True)
+    maps = available_maps()
+    if "pending_map" in st.session_state:
+        st.session_state["live_map"] = st.session_state.pop("pending_map")
+    map_id = st.selectbox(
+        "Map", (ST_LUCIA, *maps), key="live_map",
+        format_func=lambda key: "St Lucia" if key == ST_LUCIA else maps[key][1]["name"],
+    )
+    custom = maps.get(map_id)
+    query_frames = {}
+    if custom is None:
+        try:
+            query_frames = {item["frame_index"]: item for item in manifest()["query"]["frames"]}
+        except (OSError, KeyError, ValueError) as error:
+            st.error(f"Prepared dataset is unavailable. {error}")
+            return
+        source = st.radio("Query source", ("Preset case study", "Prepared dataset", "Upload"), horizontal=True)
+    else:
+        source = "Upload"
+        st.caption("Upload a query for this map. The prepared query examples belong to St Lucia.")
     frame, upload = None, None
     if source == "Upload":
         upload = st.file_uploader("Query image", type=["jpg", "jpeg", "png", "webp"])
@@ -124,6 +325,7 @@ def live_page():
                         method, mode, top_k, frame,
                         upload.getvalue() if upload is not None else None,
                         upload.name if upload is not None else None,
+                        custom_map=custom,
                     )
             except (OSError, RuntimeError, ValueError, ImportError, KeyError) as error:
                 st.error(f"Localization failed. {error}")
@@ -132,6 +334,7 @@ def live_page():
     if result is None:
         return
     st.subheader("Latest live run")
+    st.caption(f"Map: {result.get('map_name', 'St Lucia')}")
     st.caption(f"{result['query_label']} · {METHOD_LABELS[result['method']]} · {MODE_LABELS[result['mode']]}")
     winner = result["winner"]
     metric_row([
@@ -142,7 +345,17 @@ def live_page():
     query_column, match_column = st.columns(2)
     query_column.image(result["query_image"], caption="Query", width="stretch")
     if winner:
-        match_column.image(str(PREPARED / winner["image"]), caption=f"Selected · rank {winner['rank']}", width="stretch")
+        match_column.image(str(result.get("reference_root", PREPARED) / winner["image"]), caption=f"Selected · rank {winner['rank']}", width="stretch")
+        if "latitude" in winner:
+            match_column.caption(f"Reference coordinates · {winner['latitude']:.6f}, {winner['longitude']:.6f}")
+            with st.expander("Reference locations"):
+                locations = [
+                    {"Longitude": item["longitude"], "Latitude": item["latitude"],
+                     "Type": "Selected reference" if item["frame_index"] == winner["database_frame_index"] else "Reference"}
+                    for item in result["reference_frames"] if "latitude" in item
+                ]
+                st.scatter_chart(pd.DataFrame(locations), x="Longitude", y="Latitude", color="Type")
+                st.caption("Coordinates belong to the reference photos. The query position is approximate.")
     else:
         match_column.info("The pipeline rejected all examined candidates.")
     with st.expander("Measured runtime by stage"):
@@ -225,7 +438,7 @@ def geometry_page():
     rank = st.selectbox("Examined candidate", list(candidates), format_func=lambda rank: f"Rank {rank} · Frame {candidates[rank]['database_frame_index']}")
     item = candidates[rank]
     pair = result["observed"][item["evidence_id"]]
-    with Image.open(PREPARED / item["image"]) as source_image:
+    with Image.open(result.get("reference_root", PREPARED) / item["image"]) as source_image:
         reference = source_image.convert("RGB")
     query = result["query_image"]
     st.subheader("Feature correspondences")
@@ -511,9 +724,9 @@ Repeated façades, large viewpoint changes, moving objects, and poor texture can
 
 
 with st.sidebar:
-    st.title("Creative-2")
+    st.title("Robust Visual Localization")
     st.caption("UQ St Lucia · Visual localization")
-    page = st.radio("Navigation", tuple(PAGES), label_visibility="collapsed")
+    page = st.radio("Navigation", tuple(PAGES), key="site_navigation", label_visibility="collapsed")
     st.divider()
     st.caption("Live inference uses prepared indexes and cached model weights. GPS labels describe evaluation outcomes.")
 
@@ -523,6 +736,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 {
+    "About": about_page,
+    "Maps": maps_page,
     "Live Demo": live_page,
     "Geometric Verification": geometry_page,
     "AVGR": avgr_page,
