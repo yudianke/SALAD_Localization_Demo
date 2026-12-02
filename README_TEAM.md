@@ -124,6 +124,10 @@ Share source and the lockfile through the team repository. Share the data and mo
 | **Results** | Select Development or Test. For Test, choose cached replay or recorded live benchmark. Compare the six systems, cumulative ablations, saved figures, per-query records, and cached/live agreement. Viewing results does not run models. |
 | **Theory** | Read the conceptual explanations, course connections, and limitations. This page is illustrative. |
 
+### Manage custom maps
+
+On **Maps**, import a named ZIP of reference photos and optionally add a coordinate CSV. Choose the map in **Live Demo** before uploading a query. To remove a map, open **Remove or restore an imported map**, choose it, confirm, and click **Move to Trash**. Its photos and indexes stay in local Trash. Select it under **Map in Trash** and click **Restore map** to make it available again. St Lucia is built in.
+
 ## Where to work
 
 | File or folder | Responsibility |

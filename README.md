@@ -1,6 +1,32 @@
 # Robust Visual Localization
 
-This Python 3.12 project is structured for visual localization. DINOv2-SALAD retrieves candidate reference images, SuperPoint and LightGlue match local features, and RANSAC verifies matches geometrically. NetVLAD serves as the retrieval baseline. The evaluation and Streamlit entry points are placeholders.
+## Run the website locally on Windows
+
+This Streamlit demo runs on the computer that starts it. `127.0.0.1:8501` is a loopback address, so a teammate opening that address reaches their own computer. GitHub hosts the source and saved results.
+
+1. Sign in with a GitHub account that has access to this private repository. Clone it in PowerShell with Git installed:
+
+   ```powershell
+   git clone https://github.com/yudianke/SALAD_Localization_Demo.git
+   cd SALAD_Localization_Demo
+   ```
+
+2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed. From the repository folder, set up Python 3.12 and start the server:
+
+   ```powershell
+   uv python install 3.12
+   uv sync --locked --python 3.12 --extra netvlad --extra demo
+   uv run --no-sync python -m streamlit run app.py --server.address=127.0.0.1 --server.port=8501
+   ```
+
+3. Leave PowerShell running and open [http://127.0.0.1:8501](http://127.0.0.1:8501/) on the same computer. If the browser reports `ERR_CONNECTION_REFUSED`, check that the server is still running and read the PowerShell output.
+
+**Live Demo and map indexing** require an NVIDIA GPU with a CUDA 12.8-compatible driver, the prepared data, and the cached pretrained models. Follow [the team setup guide](README_TEAM.md#set-up-a-new-windows-computer) to populate them before submitting a query. About and saved Results can be browsed without running live inference.
+
+**Access from another device:** teammates can run their own copy or use a host on a trusted private LAN, following [the LAN instructions](README_TEAM.md#launch-and-share). In the LAN setup, teammates use the host computer's LAN IP address.
+
+
+This Python 3.12 project is structured for visual localization. DINOv2-SALAD retrieves candidate reference images, SuperPoint and LightGlue match local features, and RANSAC verifies matches geometrically. NetVLAD serves as the retrieval baseline. The Streamlit demo includes an About walkthrough, live localization, and saved evaluation results.
 
 Use this folder as the working directory for uv commands.
 
@@ -11,6 +37,34 @@ Use this folder as the working directory for uv commands.
 | `src/salad_localization/verification/` | RANSAC geometric verification |
 | `src/salad_localization/evaluation.py` | Evaluation and baseline comparison |
 | `app.py` | Streamlit entry point |
+
+## Website walkthrough
+
+**About** is the starting page for Robust Visual Localization. It explains how a street photo can be matched to reference images from the St Lucia route, introduces practical uses in robotics and mapping, and provides a step-by-step guide to each page.
+
+| Page | How to use it |
+| --- | --- |
+| **About** | Choose a walkthrough from **Choose a page to learn about**. Follow the numbered instructions and examples, then use **Open Live Demo** when ready. |
+| **Live Demo** | Choose **Preset case study → Frame 0**, another prepared frame, or an upload. Select SALAD or NetVLAD and a pipeline, then click **Localize image**. Inspect ranked photos, the selected reference, and runtime. |
+| **Geometric Verification** | Choose **Latest live run** after a GV or AVGR run, or choose **Cached preset**. Select an examined rank, toggle outliers, and inspect the match lines, coverage grids, and decision. |
+| **AVGR** | After a live AVGR run, open **Frozen scoring and thresholds**, then inspect V/N/R/C scores and the actual **D — Adaptive Top-K Search** checkpoints. |
+| **Results** | Choose Development or Test. On Test, choose cached replay or recorded live benchmark. Compare six systems, cumulative ablations, saved figures, and per-query records. |
+| **Theory** | Read how retrieval, feature matching, and geometric verification work, then review their limitations. |
+
+**Saved examples** · [Ranked photos](data/retrieval/salad_results.png) · [Geometric evidence](data/verification/rank_01_verification.png) · [Test comparison](data/comparative_test/test_comparison.png)
+
+### Import a custom map
+
+1. In **Maps**, enter a name and upload a ZIP of reference photos (JPEG, PNG or WebP, with unique filenames). The import accepts up to 400 photos, 20 MB per photo and 200 MB total.
+2. Optionally provide a UTF-8 CSV with `filename,latitude,longitude` in decimal degrees. The filename must match the corresponding photo in the ZIP.
+3. Click **Build map indexes**. Both SALAD and NetVLAD indexes must finish before the map becomes available.
+4. In **Live Demo**, select the map under **Map**, upload a separate query photo and click **Localize image**. If the matched reference has coordinates, the result shows its position. Select **St Lucia** to return to the original dataset and presets.
+
+Custom maps are saved on the machine running Streamlit, under `%LOCALAPPDATA%/RobustVisualLocalization/maps`. Import uses the existing CUDA environment and model cache. Custom photos, coordinates and indexes stay outside the GitHub repository. The original St Lucia indexes and evaluation results remain separate.
+
+### Remove or restore an imported map
+
+In **Maps**, open **Remove or restore an imported map**. Select the map to remove, tick the confirmation checkbox, then click **Move to Trash**. The map leaves the Live Demo selector. Its photos, coordinates and indexes stay in local Trash. To bring it back, select it under **Map in Trash** and click **Restore map**. St Lucia is built in and cannot be removed.
 
 ## Step 2 · Dataset preparation
 
