@@ -1,5 +1,21 @@
 # Robust Visual Localization
 
+## Website walkthrough
+
+**About** is the starting page in the updated local demo. It explains how a street photo can be matched to reference images from the St Lucia route, introduces practical uses in robotics and mapping, and provides a step-by-step guide to each page.
+
+| Page | How to use it |
+| --- | --- |
+| **About** | Choose a walkthrough from **Choose a page to learn about**. Follow the numbered instructions and examples, then use **Open Live Demo** when ready. |
+| **Live Demo** | Choose **Preset case study → Frame 0**, another prepared frame, or an upload. Select SALAD or NetVLAD and a pipeline, then click **Localize image**. Inspect ranked photos, the selected reference, and runtime. |
+| **Geometric Verification** | Choose **Latest live run** after a GV or AVGR run, or choose **Cached preset**. Select an examined rank, toggle outliers, and inspect the match lines, coverage grids, and decision. |
+| **AVGR** | After a live AVGR run, open **Frozen scoring and thresholds**, then inspect V/N/R/C scores and the actual **D — Adaptive Top-K Search** checkpoints. |
+| **Results** | Choose Development or Test. On Test, choose cached replay or recorded live benchmark. Compare six systems, cumulative ablations, saved figures, and per-query records. |
+| **Theory** | Read how retrieval, feature matching, and geometric verification work, then review their limitations. |
+
+**Saved examples** · [Ranked photos](data/retrieval/salad_results.png) · [Geometric evidence](data/verification/rank_01_verification.png) · [Test comparison](data/comparative_test/test_comparison.png)
+
+
 This Python 3.12 project is structured for visual localization. DINOv2-SALAD retrieves candidate reference images, SuperPoint and LightGlue match local features, and RANSAC verifies matches geometrically. NetVLAD serves as the retrieval baseline. The evaluation and Streamlit entry points are placeholders.
 
 Use this folder as the working directory for uv commands.
