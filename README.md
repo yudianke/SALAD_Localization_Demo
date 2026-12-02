@@ -32,6 +32,16 @@ This Streamlit demo runs on the computer that starts it. `127.0.0.1:8501` is a l
 **Access from another device:** teammates can run their own copy or use a host on a trusted private LAN, following [the LAN instructions](README_TEAM.md#launch-and-share). In the LAN setup, teammates use the host computer's LAN IP address.
 
 
+### Run the version with the Localization Challenge
+
+After completing the setup above, run this command from the repository root in PowerShell:
+
+```powershell
+uv run --no-sync python -m streamlit run app_with_challenge.py --server.address=127.0.0.1 --server.port=8503
+```
+
+Leave PowerShell running and open [http://127.0.0.1:8503](http://127.0.0.1:8503/). Select **Localization Challenge** in the sidebar or click **Try the Localization Challenge** on the **About** page. The challenge uses the prepared St Lucia photos and saved evaluation evidence. It requires no GPU inference.
+
 This Python 3.12 project is structured for visual localization. DINOv2-SALAD retrieves candidate reference images, SuperPoint and LightGlue match local features, and RANSAC verifies matches geometrically. NetVLAD serves as the retrieval baseline. The Streamlit demo includes an About walkthrough, live localization, and saved evaluation results.
 
 Use this folder as the working directory for uv commands.
@@ -43,6 +53,7 @@ Use this folder as the working directory for uv commands.
 | `src/salad_localization/verification/` | RANSAC geometric verification |
 | `src/salad_localization/evaluation.py` | Evaluation and baseline comparison |
 | `app.py` | Streamlit entry point |
+| `app_with_challenge.py` | Streamlit entry point with the Localization Challenge |
 
 ## Website walkthrough
 
@@ -51,6 +62,7 @@ Use this folder as the working directory for uv commands.
 | Page | How to use it |
 | --- | --- |
 | **About** | Choose a walkthrough from **Choose a page to learn about**. Follow the numbered instructions and examples, then use **Open Live Demo** when ready. |
+| **Localization Challenge** | Compare a query photo with three reference photos. Choose a candidate, click **Reveal the evidence** to see the SALAD rankings and RANSAC inliers, then click **Next challenge**. Available in `app_with_challenge.py`. |
 | **Live Demo** | Choose **Preset case study → Frame 0**, another prepared frame, or an upload. Select SALAD or NetVLAD and a pipeline, then click **Localize image**. Inspect ranked photos, the selected reference, and runtime. |
 | **Geometric Verification** | Choose **Latest live run** after a GV or AVGR run, or choose **Cached preset**. Select an examined rank, toggle outliers, and inspect the match lines, coverage grids, and decision. |
 | **AVGR** | After a live AVGR run, open **Frozen scoring and thresholds**, then inspect V/N/R/C scores and the actual **D — Adaptive Top-K Search** checkpoints. |
