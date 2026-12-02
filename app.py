@@ -20,22 +20,118 @@ from src.salad_localization.verification.ransac import RansacConfig
 
 
 st.set_page_config(page_title="Robust Visual Localization", layout="wide")
-st.markdown("""
+st.html("""
 <style>
-:root { --demo-accent: #0e7490; }
+:root {
+    --night-ink: #081521;
+    --night-mint: #a4e8ef;
+    --night-rose: #eb9cca;
+    --night-lines: #49677e;
+    --night-light: radial-gradient(ellipse at 92% 100%, #1c5d68 0, transparent 58%),
+                   radial-gradient(ellipse at 71% -15%, #433051 0, transparent 57%),
+                   linear-gradient(115deg, #0a1727 15%, #12283c 70%, #183748);
+    --night-rain: repeating-linear-gradient(112deg, transparent 0 13px,
+                    #8ec2d715 14px, transparent 15px 31px);
+}
 [data-testid="stMainBlockContainer"] { max-width: 1320px; padding-top: 2rem; }
+.demo-hero, .demo-brand {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #f4f8ff;
+    border: 1px solid #67c8db45;
+    background: var(--night-light);
+}
+.demo-hero::before, .demo-brand::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--night-rain);
+    mask-image: linear-gradient(to right, transparent 24%, #000 88%);
+    pointer-events: none;
+}
+.demo-hero::after, .demo-brand::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    bottom: 0;
+    width: 58%;
+    height: 70%;
+    pointer-events: none;
+    background: repeating-linear-gradient(90deg, transparent 0 15px, #9ee9ec19 16px 18px, transparent 19px 22px),
+                linear-gradient(0deg, #071221e8, #10283c6b);
+    clip-path: polygon(0 100%, 0 87%, 9% 87%, 9% 77%, 17% 77%, 17% 89%,
+                25% 89%, 25% 67%, 33% 67%, 33% 80%, 39% 80%, 39% 54%,
+                48% 54%, 48% 74%, 56% 74%, 56% 42%, 65% 42%, 65% 62%,
+                72% 62%, 72% 28%, 80% 28%, 80% 50%, 87% 50%, 87% 12%,
+                92% 12%, 92% 39%, 100% 39%, 100% 100%);
+}
 .demo-hero {
-    color: #f8fafc; border-radius: 16px; padding: clamp(1.1rem, 4vw, 2.2rem);
-    background: linear-gradient(115deg, #0b2036, #123c51 68%, #125c69);
+    border-radius: 16px;
+    padding: clamp(1.1rem, 4vw, 2.2rem);
     margin-bottom: 1.4rem;
 }
-.demo-hero h1 { margin: .15rem 0 .4rem; padding: 0; font-size: clamp(1.65rem, 4vw, 2.65rem); }
-.demo-hero p { margin: 0; max-width: 53rem; color: #d6ebf3; }
-.demo-hero small { color: #a8e1ee; letter-spacing: .06em; }
-[data-testid="stSidebar"] h1 { font-size: 1.4rem; }
+.demo-hero h1 {
+    margin: .15rem 0 .4rem; padding: 0;
+    color: #f4f8ff; font-size: clamp(1.65rem, 4vw, 2.65rem);
+    letter-spacing: -.035em;
+}
+.demo-hero p { margin: 0; max-width: 53rem; color: #d6e7f3; }
+.demo-hero small, .demo-brand p {
+    font-family: "Cascadia Code", "Consolas", monospace;
+    color: var(--night-mint);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.demo-hero small::before, .demo-brand p::before {
+    content: "";
+    display: inline-block;
+    width: .95em; height: 2px;
+    margin-right: .7em;
+    vertical-align: middle;
+    background: var(--night-rose);
+    box-shadow: 0 0 8px #e282be65;
+}
+section[data-testid="stSidebar"] {
+    background: radial-gradient(ellipse at top right, #243449, transparent 56%),
+                linear-gradient(180deg, #101f31, var(--night-ink));
+    border-right: 1px solid #314e62;
+    color: #dceafa;
+}
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: #b6cadd; }
+section[data-testid="stSidebar"] button { color: #dceafa; }
+section[data-testid="stSidebar"] hr { border-color: #526b7f; }
+.demo-brand { border-radius: 12px; padding: 1rem .9rem; }
+.demo-brand h1 {
+    margin: 0 0 .7rem; padding: 0;
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-size: clamp(1rem, 1.5vw, 1.4rem);
+    font-weight: 650; line-height: 1.25;
+    color: #f4f8ff;
+}
+.demo-brand p { margin: 0; font-size: .69rem; }
+.st-key-site_navigation label {
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: .16rem .4rem;
+}
+.st-key-site_navigation label p {
+    font-family: "Bahnschrift", "Segoe UI", sans-serif;
+    font-weight: 550; letter-spacing: .025em;
+    color: #dceafa;
+}
+.st-key-site_navigation label:hover,
+.st-key-site_navigation label:focus-within { border-color: var(--night-lines); background: #1c354b; }
+.st-key-site_navigation label:has(input:checked) {
+    border-color: #68c9d970;
+    background: linear-gradient(90deg, #174653, #1a2c45);
+}
+.st-key-site_navigation label:has(input:checked) p { color: #e2fbff; }
 [data-testid="stMetricValue"] { font-size: clamp(1.15rem, 3vw, 1.75rem); }
 </style>
-""", unsafe_allow_html=True)
+""")
 
 
 PAGES = {
@@ -773,8 +869,12 @@ Repeated façades, large viewpoint changes, moving objects, and poor texture can
 
 
 with st.sidebar:
-    st.title("Robust Visual Localization")
-    st.caption("Visual place recognition")
+    st.html("""
+    <section class="demo-brand" aria-label="Site identity">
+      <h1>Robust Visual Localization</h1>
+      <p>Visual place recognition</p>
+    </section>
+    """)
     page = st.radio("Navigation", tuple(PAGES), key="site_navigation", label_visibility="collapsed")
     st.divider()
     st.caption("Live inference uses prepared indexes and cached model weights. GPS labels describe evaluation outcomes.")
