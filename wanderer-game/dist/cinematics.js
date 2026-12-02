@@ -18,6 +18,12 @@ export function menuShot(time){time=Math.max(0,Number.isFinite(time)?time:0);con
 export function frameFov(fov,frameHeight,viewportHeight){return 2*Math.atan(Math.tan(fov*Math.PI/360)*viewportHeight/frameHeight)*180/Math.PI;}
 
 export const DRIVE_SHOTS=['SIDE TRACK','LOW FRONT','STREET CORNER','HIGH PURSUIT','SLOW PULLBACK'];
+// A short recognition insert keeps the storefront and rooftop donut together.
+export function dinerShot(z,progress,aspect=16/9,reduced=false){
+  const p=reduced?0:clamp(progress,0,1),push=p*p*(3-2*p)*.025;
+  const target=[-19,5.2,z+1],position=[-10,5.8,z+17],fit=Math.max(1,1/aspect)*(1-push);
+  return {position:position.map((v,i)=>target[i]+(v-target[i])*fit),target,fov:44};
+}
 // Repeat the Agnes composition exactly after the reverse shot, now with an empty frame.
 export function farewellShot(name,distance,aspect=16/9){
   const ryan=name==='ryan',position=ryan?[-4.8,2.1,-distance+8]:[2,3.4,-distance+5],target=ryan?[-5.5,1.4,-distance+1.3]:[-1.5,2.3,-distance-3];

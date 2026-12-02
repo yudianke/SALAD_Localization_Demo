@@ -29,6 +29,7 @@ npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新�
 - Final Decision：正确选择后出现相信导航 / 相信自己；自己的按钮躲避鼠标 3.5 秒后可点击，随即被剧情强制改成错误答案。
 - Agnes 四段动态教学：公交遮挡、昼夜、春冬、重复广告；实时场景、变化前参考图、结构线索、同步字幕、重播和回看。春冬变化中屋顶、窗台与树冠会逐渐积雪。
 - 教学结束先切回 Agnes：“Now, let’s try again.”，再淡入 SALAD 选图。结尾致谢切到 Ryan 近景，再切回相同的空画面揭示 Agnes 消失，全程不使用黑场。
+- 返程仅在进入归途时淡出一次，随后实际驶过甜甜圈店并回到家门前，途中不再插入黑屏。认出甜甜圈店时给店铺与屋顶招牌 3.6 秒特写，轻微推近后自动继续行驶，无需点击。
 - 原创 64px 砖墙、灰泥与沥青纹理、粗糙材质、低分辨率招牌；从甜甜圈店和教学街角样板扩展到城市，文字 UI 保持清晰。
 - 低层街区、店面招牌、雨棚、消防梯、屋顶设施、路口、行道树与轻微闪烁的路灯。
 - 白天离家、三次拍照、分段淡出 / 抵达转场、夜间迷路、NetVLAD 失败示例、Agnes 出场、SALAD 候选与几何教学、AVGR 示例、返家、消失结尾。
@@ -47,7 +48,7 @@ npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新�
 | 动态教学 | 每幕约 9 秒，快结束时解锁下一幕；可重播、上一幕及隐藏线索 |
 | 全局 | ESC 暂停；M 静音；暂停菜单打开真实实验和素材说明 |
 
-声音需要一次点击后启用，这是浏览器自动播放限制。点击右上角声音按钮可先听菜单音乐；开始游戏也会启用声音。
+声音默认关闭。首页提示点击右上角声音按钮开启菜单音乐与游戏音效；开启后提示隐藏，关闭后重新出现。点击开始游戏会保留当前声音设置，也可使用 M 切换。
 
 ## 音效时序
 
@@ -72,7 +73,7 @@ npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新�
 | audio/nightcall.mp3 | Kavinsky_-_Nightcall_crop_out_intro(mp3.pm).m4a |
 | audio/lost.mp3 | lost Theme.mp3 |
 | audio/laugh.mp3 | agnes_laugh (31).m4a |
-| audio/alert.mp3 | Metal_Gear_Solid_-_Alert_Encounter_(mp3.pm).aac |
+| audio/alert.mp3 | MGS_Alert_Encounter.mp3 |
 | audio/engine.mp3 | freesound_community-driving-in-a-car-6227.mp3 |
 | audio/ignition.mp3 | soumages-car-engine-start-335601.mp3 |
 

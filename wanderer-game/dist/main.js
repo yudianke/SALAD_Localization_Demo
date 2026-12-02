@@ -17,7 +17,7 @@ sound.onError=toast;
 function hideAlert(){sound.stopEffect();$('#alert-mark').hidden=true;document.body.dataset.cue='quiet';}
 world.onFrame=()=>{activity?.update();const mark=$('#alert-mark');if(!mark.hidden){const p=world.ryanScreenPoint();mark.style.left=p.x+'px';mark.style.top=p.y+'px';mark.style.visibility=p.visible?'visible':'hidden';}$('#camera-caption').textContent=['menu','carefree'].includes(stage)?`CINEMATIC / ${world.shotName||'NIGHT DRIVE'}`:'';const view=$('#photo-view');world.photoFrame=view?.getBoundingClientRect();const zoom=$('#photo-zoom');if(zoom&&document.activeElement!==zoom)zoom.value=world.photoAim.fov;};
 function chapter(kicker,title){clearTimeout(chapterTimer);$('#chapter').innerHTML=`${kicker}<strong>${title}</strong>`;$('#chapter').classList.add('show');chapterTimer=setTimeout(()=>$('#chapter').classList.remove('show'),2800);}
-function setSoundUI(){$('#sound').textContent=sound.enabled?'声音 ON':'声音 OFF';$('#sound').setAttribute('aria-label',sound.enabled?'关闭声音':'打开声音');}
+function setSoundUI(){$('#sound').textContent=sound.enabled?'声音 ON':'声音 OFF';$('#sound').setAttribute('aria-label',sound.enabled?'关闭声音':'打开声音');$('#sound').classList.toggle('sound-recommended',!sound.enabled);const hint=$('#menu-sound-hint');if(hint)hint.hidden=sound.enabled;}
 async function toggleSound(){if(sound.enabled)sound.mute();else try{await sound.enable();}catch{toast('浏览器未能开启声音；可以静音继续游戏。');}setSoundUI();}
 $('#sound').onclick=toggleSound;
 setInterval(()=>sound.update(!paused&&world.driving),180);
@@ -36,9 +36,9 @@ dialogue.onclick=advance;
 
 function showMenu(){
   setActivity(null);$('#intro-title').classList.remove('visible');$('#transition').classList.remove('slow');document.body.dataset.intro='';runId++;sayResolve?.();sayResolve=null;cursor=null;dialogueClick=null;hideAlert();clearInterval(typingTimer);dialogue.hidden=true;choice=null;paused=false;world.paused=false;world.menu();sound.reset();stageSet('menu');$('#pause').hidden=true;$('#chapter').classList.remove('show');$('#transition').classList.remove('dark');
-  ui.innerHTML=`<section class="menu"><div class="eyebrow">A WRONG TURN. A BETTER QUESTION.</div><h1>Wanderer<span>Lost Street</span></h1><p class="powered">Powered by DINOv2 SALAD</p><div class="menu-actions"><button class="primary" id="start-game">开始游戏 <small>START ENGINE</small></button><button class="secondary" id="exit-game">退出 <small>LEAVE THE ROAD</small></button></div><div class="film-label">ONE CAR. TOO MANY MEMORIES.<br>A LONG WAY HOME.</div><div class="menu-foot"><span>TEAM 12 <em> / </em> CREATIVE–2 <em> / </em> DIRECTOR’S CUT 03</span><span>点击开启声音 · 约 7–9 分钟<br>LOW-POLY ROAD STORY</span></div></section>`;
-  $('#start-game').disabled=!assetsLoaded;if(!assetsLoaded)$('#start-game').textContent='正在载入角色…';
-  $('#start-game').onclick=()=>{$('#start-game').disabled=true;if(!sound.enabled)sound.enable().then(setSoundUI).catch(()=>{});startStory();};
+  ui.innerHTML=`<section class="menu"><aside id="menu-sound-hint" class="menu-sound-hint"><span aria-hidden="true">↗</span><strong>建议开启声音</strong><p>点击右上角「声音 OFF」，<br>让音乐与音效陪你上路。</p></aside><div class="eyebrow">A WRONG TURN. A BETTER QUESTION.</div><h1>Wanderer<span>Lost Street</span></h1><p class="powered">Powered by DINOv2 SALAD</p><div class="menu-actions"><button class="primary" id="start-game">开始游戏 <small>START ENGINE</small></button><button class="secondary" id="exit-game">退出 <small>LEAVE THE ROAD</small></button></div><div class="film-label">ONE CAR. TOO MANY MEMORIES.<br>A LONG WAY HOME.</div><div class="menu-foot"><span>TEAM 12 <em> / </em> CREATIVE–2 <em> / </em> DIRECTOR’S CUT 03</span><span>约 7–9 分钟<br>LOW-POLY ROAD STORY</span></div></section>`;
+  setSoundUI();$('#start-game').disabled=!assetsLoaded;if(!assetsLoaded)$('#start-game').textContent='正在载入角色…';
+  $('#start-game').onclick=()=>{$('#start-game').disabled=true;if(sound.enabled)sound.enable().then(setSoundUI).catch(()=>{});startStory();};
   $('#exit-game').onclick=()=>{world.paused=true;sound.setScene('ending');stageSet('exit');ui.innerHTML='<section class="exit-screen"><h2>DRIVE SAFE.</h2><p>旅程已暂停。可以关闭此标签页，或再上一次路。</p><button class="secondary" id="return-menu">返回主菜单</button></section>';$('#return-menu').onclick=showMenu;};
 }
 
@@ -114,8 +114,11 @@ async function startStory(){
     stageSet('retry');world.directDialogue('TACHYON',{force:true,index:0});await act(sleep(650));await act(say(lines.retry,{preserveCamera:true}));
     await act(retrieval('salad'));world.showTachyon();await act(say(lines.verify));await act(geometryLesson());
     world.showTachyon();stageSet('avgr');await act(say(lines.avgr));await act(budgetLesson());
-    stageSet('home');await act(cut(()=>{world.tachyon.visible=false;world.arrive(130);hud('RETURN ROUTE / 归途','水塔 → 甜甜圈店 → 家 · 沿预设路线行驶');}));
-    await act(cut(()=>{world.arrive(76);hud('MOON DONUTS / 熟悉的街角','沿白天记录的路线回家。');}));await act(world.driveTo(64));toast('认出熟悉的甜甜圈店。');await act(sleep(900));await act(cut(()=>{world.arrive(18);hud('HOME / 终于到家','还是那扇熟悉的门。');}));await act(world.driveTo(4));world.showTachyon();
+    // Only fade for the return-route location change; drive through the remaining landmarks.
+    stageSet('home');let returnDrive;
+    await act(cut(()=>{world.tachyon.visible=false;world.arrive(130);hud('RETURN ROUTE / 归途','水塔 → 甜甜圈店 → 家 · 沿预设路线行驶');returnDrive=world.driveTo(64);}));
+    await act(returnDrive);world.frameDiner();hud('MOON DONUTS / 熟悉的街角','认出熟悉的甜甜圈店。');await act(sleep(3600));
+    await act(world.driveTo(4));hud('HOME / 终于到家','还是那扇熟悉的门。');world.showTachyon();
     world.frameFarewell('agnes');await act(say([lines.home[0]],{preserveCamera:true}));
     world.frameFarewell('ryan');await act(say([lines.home[1]],{preserveCamera:true}));
     world.frameFarewell('empty');ui.innerHTML='';stageSet('vanish');await act(sleep(1100));await act(say(lines.vanish,{preserveCamera:true}));showEnding();
@@ -160,8 +163,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keyup',e=>world.photoKeys.delete(e.code));
 window.addEventListener('blur',()=>world.clearPhotoInput());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&stage!=='menu'&&stage!=='exit'&&!modal.open)showPause();});
-showMenu();
+setSoundUI();showMenu();
 world.loadAssets().then(errors=>{assetsLoaded=true;document.body.dataset.assets=errors.length?'partial':'loaded';if(stage==='menu'){const button=$('#start-game');button.disabled=false;button.innerHTML='开始游戏 <small>START ENGINE</small>';}if(errors.length)toast('部分角色加载失败，暂用替身：'+errors.join('；'));});
 $('#transition').classList.add('dark');
 requestAnimationFrame(()=>requestAnimationFrame(()=>$('#transition').classList.remove('dark')));
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sound')&&!sound.enabled)sound.enable().then(setSoundUI).catch(()=>{});},{once:true});
