@@ -58,7 +58,7 @@ async function takePhoto(index){
 
 function retrieval(method){
   stageSet(method);dialogue.hidden=true;
-  return openRetrieval({method,ui,photos,query:nightPhoto,sound,toast,clock:()=>world.elapsed,reduced,sleep,setActivity});
+  return openRetrieval({method,ui,photos,query:nightPhoto,sound,toast,clock:()=>world.elapsed,reduced,sleep,setActivity,isPaused:()=>paused});
 }
 
 function storyGeometry(){
