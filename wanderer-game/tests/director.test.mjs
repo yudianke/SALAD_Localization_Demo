@@ -76,3 +76,23 @@ test('stalled, rejected and failed audio resolve without trapping dialogue; paus
     sound.stopEffect();await current;
   }finally{sound.stopEffect();globalThis.Audio=originalAudio;globalThis.document=originalDocument;}
 });
+
+test('camera uses the provided MP3 and obeys mute, pause and repeat playback',async()=>{
+  const originalAudio=globalThis.Audio,originalDocument=globalThis.document;
+  class Media {
+    constructor(src){this.src=src;this.dataset={};this.paused=true;this.currentTime=0;}
+    play(){this.paused=false;return Promise.resolve();}
+    pause(){this.paused=true;}
+  }
+  globalThis.Audio=Media;globalThis.document={body:{append(){}}};
+  const sound=new Soundscape(),camera=sound.tracks['flash-camera'];
+  try{
+    assert.equal(camera.src,'./assets/audio/flash-camera.mp3');assert.equal(camera.preload,'auto');
+    const muted=sound.shutter();assert.equal(camera.muted,true);assert.equal(camera.loop,false);camera.onended();await muted;
+    sound.enabled=true;const first=sound.shutter();assert.equal(camera.muted,false);camera.currentTime=.4;
+    sound.setPaused(true);assert.equal(camera.paused,true);assert.equal(camera.currentTime,.4);
+    sound.setPaused(false);assert.equal(camera.paused,false);
+    const second=sound.shutter();await first;assert.equal(camera.currentTime,0);assert.equal(camera.paused,false);
+    camera.onended();await second;assert.equal(sound.effect,null);
+  }finally{sound.stopEffect();globalThis.Audio=originalAudio;globalThis.document=originalDocument;}
+});

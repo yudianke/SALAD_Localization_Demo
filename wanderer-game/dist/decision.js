@@ -25,11 +25,11 @@ export function evadePosition(pointer,bounds,button,previous,dt=1/60,phase=0){
 }
 
 export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>false}){
-  let began=null,lastTime=clock(),ready=false,available=false,disposed=false,stationary=reduced;
+  let began=null,lastTime=clock(),ready=false,disposed=false,stationary=reduced;
   let position={x:0,y:0,vx:-.8,vy:-.6},pointer={x:-1000,y:-1000},size={width:210,height:48},layer=null;
-  const hint=arena.querySelector('[data-decision-hint]'),note=arena.querySelector('[data-decision-note]'),recall=arena.querySelector('[data-decision-recall]');
+  const home=button.parentElement,hint=arena.querySelector('[data-decision-hint]'),note=arena.querySelector('[data-decision-note]');
   const bounds=()=>({width:window.innerWidth,height:window.innerHeight});
-  const place=()=>{button.style.left='12px';button.style.top='38px';};
+  const place=()=>{button.style.left='';button.style.top='';};
   const paint=()=>{button.style.left=position.x+'px';button.style.top=position.y+'px';};
   const detach=()=>{
     const rect=button.getBoundingClientRect();size={width:rect.width,height:rect.height};position={...position,x:rect.left,y:rect.top};
@@ -37,7 +37,7 @@ export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>fa
     button.classList.add('decision-runner');button.style.width=size.width+'px';paint();
   };
   const dock=()=>{
-    if(layer){arena.append(button);layer.remove();layer=null;}
+    if(layer){home.append(button);layer.remove();layer=null;}
     button.classList.remove('decision-runner');button.style.width='';place();
   };
   const begin=(accessible=false)=>{
@@ -58,19 +58,14 @@ export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>fa
     const rect=button.getBoundingClientRect();size={width:rect.width,height:rect.height};
     position=evadePosition(pointer,bounds(),size,position,0);paint();
   };
-  place();recall.hidden=true;button.setAttribute('aria-disabled','true');arena.dataset.state='waiting';
+  place();button.setAttribute('aria-disabled','true');arena.dataset.state='waiting';
   note.textContent=reduced?'点击自己的判断，等待导航交还选择权。':'靠近自己的判断试试看；也可使用键盘或触屏。';
   button.onpointerdown=e=>{if(e.pointerType!=='mouse')begin(true);};
   button.onkeydown=e=>{if(['Enter',' '].includes(e.key)){if(!ready)e.preventDefault();begin(true);}};
   button.onclick=e=>{if(disposed||isPaused())return;if(!ready){begin(e.detail===0);return;}dispose();commit();};
-  recall.onclick=()=>{
-    if(!available||disposed||isPaused())return;
-    dock();ready=true;recall.hidden=true;button.setAttribute('aria-disabled','false');button.classList.add('catchable');
-    arena.dataset.state='ready';hint.textContent='好吧。这次让你自己决定。';note.textContent='现在可以点击「相信自己的判断」。';button.focus({preventScroll:true});
-  };
   window.addEventListener('pointermove',move);window.addEventListener('resize',resize);
   function dispose(){
-    if(disposed)return;disposed=true;dock();recall.hidden=true;recall.onclick=null;
+    if(disposed)return;disposed=true;dock();
     window.removeEventListener('pointermove',move);window.removeEventListener('resize',resize);
     button.onpointerdown=button.onkeydown=button.onclick=null;
   }
@@ -78,6 +73,10 @@ export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>fa
     if(disposed)return;const now=clock(),dt=Math.max(0,now-lastTime);lastTime=now;
     if(isPaused()||ready||began===null)return;
     if(layer&&dt>0){position=evadePosition(pointer,bounds(),size,position,dt,now-began);paint();}
-    if(!available&&now-began>=CHASE_SECONDS){available=true;recall.hidden=false;arena.dataset.state='return-available';hint.textContent='追够了。要把它叫回来吗？';note.textContent='让按钮回到原位后，再做你的选择。';}
+    if(now-began>=CHASE_SECONDS){
+      dock();ready=true;button.setAttribute('aria-disabled','false');button.classList.add('catchable');
+      arena.dataset.state='ready';hint.textContent='好吧。这次让你自己决定。';note.textContent='按钮回来了。现在可以点击「相信自己的判断」。';
+      if(stationary)button.focus({preventScroll:true});
+    }
   },dispose};
 }

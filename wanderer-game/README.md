@@ -26,9 +26,9 @@ GitHub Pages 的首次开通、自动发布与更新步骤见 [DEPLOYMENT.md](DE
 
 - 连续前进的夜间菜单公路：仅远处路块回收，车与相机不会周期性跳回起点。
 - 菜单五种电影机位；主线新增侧跟、前方低机位、街角固定、俯视追踪、慢拉远；对白正反打与缓慢移动。
-- 点击开始 → 缓慢黑场 → 标题亮起 → 白天显现。第三张照片后固定机位目送车远去，旁白交代还拍了更多照片，再进入夜间迷路。
+- 点击开始 → 缓慢黑场 → 标题与简短地点识别介绍亮起（约 6.7 秒含淡入白天）→ 白天显现。Ryan 首次提到 NetVLAD 时解释“视觉指纹 + 相册检索”。第三张照片后固定机位目送车远去，旁白交代还拍了更多照片，再进入夜间迷路。
 - 六张候选包含两个相似水塔：正确照片角度不同，红砖修理铺和黄色售货亭提供环境线索。
-- Final Decision：正确选择后出现相信导航 / 相信自己；自己的按钮在全屏连续躲避鼠标，越近跑得越快；追逐开始 6 秒后才出现「让按钮回到原位」，召回后点击仍被剧情强制改成错误答案。
+- Final Decision：以醒目的左右按钮选择相信导航 / 相信自己，并分别标出两者的照片。选对水塔后，自己的按钮在全屏连续躲避鼠标，越近跑得越快；追逐开始 6 秒后原按钮自动归位，不另设召回按钮。点击相信自己时两个原按钮瞬间左右换位，显示导航接管提示；所有分支均按剧情执行 NetVLAD 的错误候选，结果保留 2.3 秒。
 - Agnes 四段动态教学：公交遮挡、昼夜、春冬、重复广告；实时场景、变化前参考图、结构线索、同步字幕、重播和回看。春冬变化中屋顶、窗台与树冠会逐渐积雪。
 - 教学结束先切回 Agnes：“Now, let’s try again.”，再淡入 SALAD 选图。结尾致谢切到 Ryan 近景，再切回相同的空画面揭示 Agnes 消失，全程不使用黑场。
 - 返程仅在进入归途时淡出一次，随后实际驶过甜甜圈店并回到家门前，途中不再插入黑屏。认出甜甜圈店时给店铺与屋顶招牌 3.6 秒特写，轻微推近后自动继续行驶，无需点击。
@@ -46,7 +46,7 @@ GitHub Pages 的首次开通、自动发布与更新步骤见 [DEPLOYMENT.md](DE
 | --- | --- |
 | 对白 | 点击 / Space / Enter：先补全，再推进 |
 | 拍照 | 拖动取景框或方向键；滚轮 / ± 缩放；R 重置；快门 / Space 拍照 |
-| Final Decision | 靠近按钮开始全屏追逐，6 秒后召回并点击；键盘 / 触屏 / 减少动态效果使用静止等待，同样 6 秒后召回 |
+| Final Decision | 靠近按钮开始全屏追逐，6 秒后自动归位并可点击；键盘 / 触屏 / 减少动态效果使用静止等待，同样 6 秒后解锁 |
 | 动态教学 | 每幕约 9 秒，快结束时解锁下一幕；可重播、上一幕及隐藏线索 |
 | 全局 | ESC 暂停；M 静音；暂停菜单打开真实实验和素材说明 |
 
@@ -55,7 +55,7 @@ GitHub Pages 的首次开通、自动发布与更新步骤见 [DEPLOYMENT.md](DE
 ## 音效时序
 
 1. 菜单：Nightcall 去前奏版本与引擎。
-2. 白天：点火、引擎、操作音效，无背景音乐。
+2. 白天：点火、引擎、操作音效，无背景音乐。拍照使用 flash-camera.mp3，替代合成快门声。
 3. “I’m lost” 至 Agnes 到来前：Lost Theme。
 4. 笑声出现：Lost Theme 戛然而止，镜头仍看 Ryan，Agnes 模型隐藏；等笑声结束且玩家推进后，相机从当前位置突然转向 Agnes，人物才出现。第一句“你相信了最近邻”无配乐，仅低音量引擎环境声。
 5. 切回 Ryan：警报与头顶感叹号同时出现。
@@ -78,6 +78,7 @@ GitHub Pages 的首次开通、自动发布与更新步骤见 [DEPLOYMENT.md](DE
 | audio/alert.mp3 | MGS_Alert_Encounter.mp3 |
 | audio/engine.mp3 | freesound_community-driving-in-a-car-6227.mp3 |
 | audio/ignition.mp3 | soumages-car-engine-start-335601.mp3 |
+| audio/flash-camera.mp3 | flash-camera.mp3 |
 
 用户指定模型：[Ryan Car / valvetin](https://sketchfab.com/3d-models/ryan-car-ea14e32e28664b5896817136b83de2ca)、[Agnes Tachyon Chibi](https://sketchfab.com/3d-models/agnes-tachyon-chibi-091bbe252eed4a97bb00fe7871ce6451)。音乐：Kavinsky — Nightcall；其他音频使用用户提供的文件标识。素材信息也显示在游戏内制作说明中。
 
@@ -86,6 +87,8 @@ GitHub Pages 的首次开通、自动发布与更新步骤见 [DEPLOYMENT.md](DE
 ## 教学模拟与真实记录
 
 游戏明确标记 **STORY SIMULATION**。剧情分数为手工教学设置，浏览器不运行 SALAD 或 NetVLAD。几何连线由场景点投影构造并加入示意外点，不是 SuperPoint / LightGlue / RANSAC 的实时输出，也不估计可导航的度量位姿。AVGR 上界案例使用独立的假定候选。
+
+开场术语参考 [SALAD 官方项目](https://github.com/serizba/salad) 与 [NetVLAD 原始项目](https://www.di.ens.fr/willow/research/netvlad/)。DINOv2 是特征骨干，SALAD 是聚合器，组合用于地点检索；NetVLAD 是经典可学习聚合方法。
 
 四段动态教学解释挑战与 DINOv2-SALAD 的潜在优势，不表示在这些生成场景中实测胜过 NetVLAD。Final Decision 的改选是剧情笑点。夜间参考照片提高曝光保留周边建筑线索，几何与夜间颜色保持一致。
 
@@ -111,6 +114,6 @@ GitHub Pages 的首次开通、自动发布与更新步骤见 [DEPLOYMENT.md](DE
 | dist/evidence.js | 保存实验与几何证据绘图 |
 | scripts/serve.mjs | 仅监听本机的静态和媒体服务器 |
 
-运行 npm test。20 项测试含六张候选与视角、按钮追逐及输入清理、对白推进、分数上界、覆盖率、真实数据、连续公路、相机初始时刻、照片视角、音效生命周期、真实角色骨骼和 HTTP 媒体读取。HTTP 测试会短暂使用随机本机端口。
+运行 npm test。24 项测试含六张候选与视角、按钮追逐及输入清理、对白推进、分数上界、覆盖率、真实数据、连续公路、相机初始时刻、照片视角、音效生命周期、真实角色骨骼和 HTTP 媒体读取。HTTP 测试会短暂使用随机本机端口。
 
 Three.js 固定 0.180.0，MIT 许可见 dist/vendor/LICENSE.three。更新依赖时运行 npm install 再执行 npm run vendor。完整试玩记录见 [VALIDATION.md](VALIDATION.md)；已完成项与后续规划见 [ROADMAP.md](ROADMAP.md)。可视化镜头编辑器仍未实施。

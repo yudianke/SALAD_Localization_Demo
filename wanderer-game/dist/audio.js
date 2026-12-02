@@ -2,8 +2,8 @@
 export class Soundscape {
   constructor(){
     this.enabled=false;this.paused=false;this.context=null;this.scene='menu';this.effect=null;this.effectDone=null;this.tracks={};
-    for(const name of ['nightcall','lost','engine','laugh','alert','ignition']){const a=new Audio(`./assets/audio/${name}.mp3`);a.preload=['laugh','alert','ignition'].includes(name)?'auto':'metadata';a.loop=['nightcall','lost','engine'].includes(name);a.muted=true;a.hidden=true;a.dataset.track=name;document.body.append(a);this.tracks[name]=a;}
-    this.tracks.nightcall.volume=.32;this.tracks.lost.volume=.32;this.tracks.engine.volume=.14;this.tracks.laugh.volume=.8;this.tracks.alert.volume=.46;this.tracks.ignition.volume=.3;
+    for(const name of ['nightcall','lost','engine','laugh','alert','ignition','flash-camera']){const a=new Audio(`./assets/audio/${name}.mp3`);a.preload=['laugh','alert','ignition','flash-camera'].includes(name)?'auto':'metadata';a.loop=['nightcall','lost','engine'].includes(name);a.muted=true;a.hidden=true;a.dataset.track=name;document.body.append(a);this.tracks[name]=a;}
+    this.tracks.nightcall.volume=.32;this.tracks.lost.volume=.32;this.tracks.engine.volume=.14;this.tracks.laugh.volume=.8;this.tracks.alert.volume=.46;this.tracks.ignition.volume=.3;this.tracks['flash-camera'].volume=.7;
   }
   async enable(){
     if(!this.context){const Context=window.AudioContext||window.webkitAudioContext;if(Context){this.context=new Context();this.master=this.context.createGain();this.master.gain.value=.18;this.master.connect(this.context.destination);}}
@@ -54,7 +54,7 @@ export class Soundscape {
   update(driving){this.tracks.engine.volume=this.scene==='encounter'?.035:driving?.2:.075;this.tracks.engine.playbackRate=driving?1:.8;}
   tone(f,d=.1,type='sine',volume=.15){if(!this.enabled||!this.context||this.paused)return;const c=this.context,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(volume,c.currentTime+.015);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(this.master);o.start();o.stop(c.currentTime+d+.02);}
   click(){this.tone(520,.05,'triangle',.1);}
-  shutter(){this.tone(120,.08,'sawtooth',.6);setTimeout(()=>this.tone(220,.05,'triangle',.3),70);}
+  shutter(){return this.playEffect('flash-camera');}
   success(){[440,554.37,659.25].forEach((n,i)=>setTimeout(()=>this.tone(n,.35,'sine',.2),i*95));}
   importMusic(file){if(this.customMusic){this.customMusic.pause();URL.revokeObjectURL(this.customMusic.src);}this.customMusic=new Audio(URL.createObjectURL(file));this.customMusic.loop=true;this.customMusic.volume=.32;this.customMusic.muted=!this.enabled;this.sync();}
 }

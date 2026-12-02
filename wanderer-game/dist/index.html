@@ -19,7 +19,7 @@
   <img id="alert-mark" class="alert-mark" src="./assets/cast/alert.jpg" alt="Ryan 吓了一跳：感叹号" hidden>
   <div id="camera-caption" class="camera-caption" aria-hidden="true"></div>
   <div id="transition" class="transition" aria-hidden="true"></div><div id="flash" class="flash" aria-hidden="true"></div>
-  <div id="intro-title" class="intro-title" aria-hidden="true"><span>CHAPTER 01 / DAYLIGHT</span><strong>A VERY GOOD DAY</strong><small>WANDERER LOST STREET</small></div>
+  <div id="intro-title" class="intro-title" aria-hidden="true"><span>CHAPTER 01 / DAYLIGHT</span><strong>A VERY GOOD DAY</strong><div class="intro-topic"><h2>用照片，找回家的路。</h2><p><b>DINOv2</b> 提取画面特征，<b>SALAD</b> 聚合成用于地点检索的“视觉指纹”。<br>对比经典方法 <b>NetVLAD</b>：天黑了，还能认出同一条街吗？</p><small>视觉地点识别 · 教学剧情模拟</small></div></div>
   <dialog id="modal"><div id="modal-body"></div></dialog>
   <div id="fatal" hidden><h1>夜路暂时关闭</h1><p>3D 场景未能加载，请使用支持 WebGL 的浏览器并通过本地服务器打开。</p><pre id="fatal-detail"></pre><button onclick="location.reload()">重新加载</button></div>
   <script>window.addEventListener('error',e=>{if(!window.gameReady){document.getElementById('fatal').hidden=false;document.getElementById('fatal-detail').textContent=e.message;}});</script>

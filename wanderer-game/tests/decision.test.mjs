@@ -36,33 +36,33 @@ function fixture(reduced=false){
     setAttribute(k,v){this.attributes[k]=v;},focus(){this.focused=true;}
   });
   const make=()=>{const el=element();el.classList.owner=el;return el;};
-  const body=make(),arena=make(),button=make(),recall=make(),hint=make(),note=make();
-  arena.append(button);arena.append(recall);
-  arena.querySelector=selector=>({'[data-decision-hint]':hint,'[data-decision-note]':note,'[data-decision-recall]':recall})[selector];
-  button.getBoundingClientRect=()=>({left:button.parentElement===arena?600:Number.parseFloat(button.style.left),top:button.parentElement===arena?500:Number.parseFloat(button.style.top),width:210,height:48});
+  const body=make(),arena=make(),slot=make(),button=make(),hint=make(),note=make();
+  arena.append(slot);slot.append(button);
+  arena.querySelector=selector=>({'[data-decision-hint]':hint,'[data-decision-note]':note})[selector];
+  button.getBoundingClientRect=()=>({left:button.parentElement===slot?600:Number.parseFloat(button.style.left),top:button.parentElement===slot?500:Number.parseFloat(button.style.top),width:210,height:48});
   globalThis.document={body,createElement:make};
   globalThis.window={innerWidth:1280,innerHeight:720,addEventListener(type,fn){if(!listeners.has(type))listeners.set(type,new Set());listeners.get(type).add(fn);},removeEventListener(type,fn){listeners.get(type)?.delete(fn);}};
   const control=mountDecision(arena,button,{clock:()=>now,reduced,isPaused:()=>paused,commit:()=>commits++});
-  return {arena,button,recall,body,control,listeners,commits:()=>commits,time:t=>now=t,pause:v=>paused=v,
+  return {arena,slot,button,body,control,listeners,commits:()=>commits,time:t=>now=t,pause:v=>paused=v,
     move(x,y){for(const fn of listeners.get('pointermove')||[])fn({pointerType:'mouse',clientX:x,clientY:y});},
     restore(){control.dispose();globalThis.window=originalWindow;globalThis.document=originalDocument;}
   };
 }
 
-test('recall is unavailable before pursuit and until six seconds after it starts',()=>{
+test('the original button returns automatically only after six seconds of pursuit',()=>{
   const f=fixture();try{
-    f.time(90);f.control.update();f.recall.onclick();
-    assert.equal(f.recall.hidden,true);assert.equal(f.arena.dataset.state,'waiting');
+    f.time(90);f.control.update();
+    assert.equal(f.button.attributes['aria-disabled'],'true');assert.equal(f.arena.dataset.state,'waiting');
     f.move(0,0);assert.equal(f.arena.dataset.state,'waiting');
     f.move(650,510);assert.equal(f.arena.dataset.state,'chasing');assert.equal(f.body.children.length,1);
-    assert.notEqual(f.button.parentElement,f.arena,'runner is outside the clipped console');
-    f.time(95.99);f.control.update();assert.equal(f.recall.hidden,true);
-    f.recall.onclick();f.button.onclick({detail:1});assert.equal(f.commits(),0);
-    f.time(96);f.control.update();assert.equal(f.recall.hidden,false);assert.equal(f.arena.dataset.state,'return-available');
-    f.button.onclick({detail:1});assert.equal(f.commits(),0,'must recall before selecting');
-    f.recall.onclick();assert.equal(f.button.parentElement,f.arena);assert.equal(f.body.children.length,0);
-    assert.equal(f.button.attributes['aria-disabled'],'false');assert.equal(f.recall.hidden,true);
-    assert.equal(f.button.style.left,'12px');assert.equal(f.button.style.top,'38px');
+    assert.notEqual(f.button.parentElement,f.slot,'runner is outside the clipped console');
+    f.time(95.99);f.control.update();assert.equal(f.arena.dataset.state,'chasing');
+    f.button.onclick({detail:1});assert.equal(f.commits(),0);
+    f.time(96);f.control.update();assert.equal(f.arena.dataset.state,'ready');
+    assert.equal(f.button.parentElement,f.slot);assert.equal(f.body.children.length,0);
+    assert.equal(f.slot.children.length,1,'returns the same button, without creating a recall button');
+    assert.equal(f.button.attributes['aria-disabled'],'false');
+    assert.equal(f.button.style.left,'');assert.equal(f.button.style.top,'');
     f.button.onclick({detail:1});assert.equal(f.commits(),1);assert.equal(f.button.onclick,null);
     assert.ok([...f.listeners.values()].every(set=>set.size===0));
   }finally{f.restore();}
@@ -74,29 +74,29 @@ test('paused game freezes pursuit, resize preserves its timer, and cancellation 
     f.pause(false);f.move(650,510);f.time(2);f.control.update();
     const position={...f.button.style};f.pause(true);
     for(let i=0;i<100;i++)f.control.update();
-    assert.deepEqual(f.button.style,position);assert.equal(f.recall.hidden,true);
+    assert.deepEqual(f.button.style,position);assert.equal(f.arena.dataset.state,'chasing');
     window.innerWidth=390;window.innerHeight=400;
     for(const fn of f.listeners.get('resize'))fn();
     assert.ok(Number.parseFloat(f.button.style.left)+210<=374);
-    f.pause(false);f.time(5.99);f.control.update();assert.equal(f.recall.hidden,true);
-    f.time(6);f.control.update();assert.equal(f.recall.hidden,false);
-    f.control.dispose();assert.equal(f.body.children.length,0);assert.equal(f.recall.hidden,true);
+    f.pause(false);f.time(5.99);f.control.update();assert.equal(f.arena.dataset.state,'chasing');
+    f.time(6);f.control.update();assert.equal(f.arena.dataset.state,'ready');
+    f.control.dispose();assert.equal(f.body.children.length,0);
     f.time(100);f.control.update();assert.equal(f.commits(),0);
     assert.ok([...f.listeners.values()].every(set=>set.size===0));
   }finally{f.restore();}
 });
 
-test('keyboard, touch and reduced motion follow the same six-second recall gate',()=>{
+test('keyboard, touch and reduced motion unlock the original button after six seconds',()=>{
   for(const mode of ['keyboard','touch','reduced']){
     const f=fixture(mode==='reduced');try{
       if(mode==='keyboard')f.button.onkeydown({key:'Enter',preventDefault(){}});
       if(mode==='touch')f.button.onpointerdown({pointerType:'touch'});
       if(mode==='reduced')f.button.onclick({detail:1});
       assert.equal(f.arena.dataset.state,'chasing');assert.equal(f.body.children.length,0);
-      f.time(5.99);f.control.update();assert.equal(f.recall.hidden,true);
+      f.time(5.99);f.control.update();assert.equal(f.arena.dataset.state,'chasing');
       f.button.onclick({detail:0});assert.equal(f.commits(),0);
-      f.time(6);f.control.update();assert.equal(f.recall.hidden,false);
-      f.recall.onclick();f.button.onclick({detail:0});assert.equal(f.commits(),1);
+      f.time(6);f.control.update();assert.equal(f.arena.dataset.state,'ready');
+      f.button.onclick({detail:0});assert.equal(f.commits(),1);
     }finally{f.restore();}
   }
 });

@@ -91,7 +91,7 @@ async function startStory(){
     document.body.dataset.intro='fading-out';$('#transition').classList.add('slow','dark');await act(sleep(1400));
     ui.innerHTML='';world.start();world.arrive(0);
     photos=MEMORIES.map((_,i)=>world.snapshot(i,false));nightPhoto=world.snapshot(1,true);
-    document.body.dataset.intro='title';$('#intro-title').classList.add('visible');await act(sleep(1900));
+    document.body.dataset.intro='title';$('#intro-title').classList.add('visible');await act(sleep(5200));
     document.body.dataset.intro='revealing';sound.playEffect('ignition');$('#transition').classList.remove('dark');await act(sleep(1500));
     $('#intro-title').classList.remove('visible');await act(sleep(650));$('#transition').classList.remove('slow');document.body.dataset.intro='done';
     stageSet('departure');$('#pause').hidden=false;hud('离家出走？只是兜个风。','收集沿途的三个地标。');await act(say(lines.departure));
