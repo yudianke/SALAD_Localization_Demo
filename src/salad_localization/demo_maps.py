@@ -5,6 +5,7 @@ from io import BytesIO, StringIO
 import json
 from math import isfinite
 import os
+import re
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 from uuid import uuid4
@@ -23,10 +24,12 @@ MAX_IMAGES = 400
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 
 
-def available_maps():
+def _scan_maps(root):
     maps = {}
-    if MAPS_ROOT.is_dir():
-        for path in sorted(MAPS_ROOT.glob("*/metadata.json")):
+    if root.is_dir() and not root.is_symlink():
+        for path in sorted(root.glob("*/metadata.json")):
+            if not re.fullmatch(r"[0-9a-f]{32}", path.parent.name) or path.parent.is_symlink():
+                continue
             try:
                 value = json.loads(path.read_text(encoding="utf-8"))
                 if isinstance(value["name"], str) and value["frames"]:
@@ -34,6 +37,39 @@ def available_maps():
             except (OSError, ValueError, KeyError, TypeError):
                 continue
     return maps
+
+
+def available_maps():
+    return _scan_maps(MAPS_ROOT)
+
+
+def trashed_maps():
+    return _scan_maps(MAPS_ROOT / ".trash")
+
+
+def change_map_status(map_id, *, restore=False):
+    """Move an imported map between the active list and recoverable storage."""
+    if not re.fullmatch(r"[0-9a-f]{32}", map_id):
+        raise ValueError("Only imported maps can be removed or restored.")
+    trash = MAPS_ROOT / ".trash"
+    with gpu_lock():
+        if trash.is_symlink() or (trash.exists() and trash.resolve().parent != MAPS_ROOT.resolve()):
+            raise ValueError("The map trash folder must be inside the local map directory.")
+        current = (trashed_maps() if restore else available_maps()).get(map_id)
+        if current is None:
+            raise ValueError("This map has already been moved or is unavailable.")
+        source, metadata = current
+        if restore and any(
+            item["name"].casefold() == metadata["name"].casefold()
+            for _, item in available_maps().values()
+        ):
+            raise ValueError("An active map already uses this name. Remove that map before restoring this one.")
+        target = (MAPS_ROOT if restore else trash) / map_id
+        if target.exists() or target.is_symlink():
+            raise ValueError("This map already exists at the destination.")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source.rename(target)
+    return metadata["name"]
 
 
 def coordinates_from_csv(data, names):
