@@ -1,5 +1,31 @@
 # Robust Visual Localization
 
+## Run the website locally on Windows
+
+This Streamlit demo runs on the computer that starts it. `127.0.0.1:8501` is a loopback address, so a teammate opening that address reaches their own computer. GitHub hosts the source and saved results.
+
+1. Sign in with a GitHub account that has access to this private repository. Clone it in PowerShell with Git installed:
+
+   ```powershell
+   git clone https://github.com/yudianke/SALAD_Localization_Demo.git
+   cd SALAD_Localization_Demo
+   ```
+
+2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed. From the repository folder, set up Python 3.12 and start the server:
+
+   ```powershell
+   uv python install 3.12
+   uv sync --locked --python 3.12 --extra netvlad --extra demo
+   uv run --no-sync python -m streamlit run app.py --server.address=127.0.0.1 --server.port=8501
+   ```
+
+3. Leave PowerShell running and open [http://127.0.0.1:8501](http://127.0.0.1:8501/) on the same computer. If the browser reports `ERR_CONNECTION_REFUSED`, check that the server is still running and read the PowerShell output.
+
+**Live Demo and map indexing** require an NVIDIA GPU with a CUDA 12.8-compatible driver, the prepared data, and the cached pretrained models. Follow [the team setup guide](README_TEAM.md#set-up-a-new-windows-computer) to populate them before submitting a query. About and saved Results can be browsed without running live inference.
+
+**Access from another device:** teammates can run their own copy or use a host on a trusted private LAN, following [the LAN instructions](README_TEAM.md#launch-and-share). In the LAN setup, teammates use the host computer's LAN IP address.
+
+
 This Python 3.12 project is structured for visual localization. DINOv2-SALAD retrieves candidate reference images, SuperPoint and LightGlue match local features, and RANSAC verifies matches geometrically. NetVLAD serves as the retrieval baseline. The Streamlit demo includes an About walkthrough, live localization, and saved evaluation results.
 
 Use this folder as the working directory for uv commands.
