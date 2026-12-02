@@ -1,5 +1,11 @@
 # Robust Visual Localization
 
+## Wanderer Lost Street · Interactive game
+
+The standalone Three.js road story lives in [`wanderer-game/`](wanderer-game/README.md). It includes the low-poly driving scenes, bilingual story, DINOv2-SALAD / NetVLAD teaching simulation, and saved experiment viewer. It runs independently of the Streamlit application below.
+
+See the [GitHub Pages deployment guide](wanderer-game/DEPLOYMENT.md) to publish the game and update it automatically after pushing to `main`.
+
 ## Run the website locally on Windows
 
 This Streamlit demo runs on the computer that starts it. `127.0.0.1:8501` is a loopback address, so a teammate opening that address reaches their own computer. GitHub hosts the source and saved results.

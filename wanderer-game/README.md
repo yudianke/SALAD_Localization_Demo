@@ -20,6 +20,8 @@ node scripts/serve.mjs
 
 npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新服务器脚本后应重启服务，再刷新页面。
 
+GitHub Pages 的首次开通、自动发布与更新步骤见 [DEPLOYMENT.md](DEPLOYMENT.md)。部署工作流仅发布 `dist`，游戏在访客浏览器中运行。
+
 ## 当前功能
 
 - 连续前进的夜间菜单公路：仅远处路块回收，车与相机不会周期性跳回起点。
