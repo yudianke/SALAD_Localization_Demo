@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131e">
+  <meta name="description" content="Wanderer Lost Street — a low-poly road story about finding your way home.">
+  <title>Wanderer Lost Street</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%2310131e%22/><path d=%22M18 6L8 58M46 6L56 58M32 6V20M32 30V42M32 52V60%22 stroke=%22%23edebaa%22 stroke-width=%224%22/></svg>">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+  <canvas id="world" aria-label="低多边形街道与 Ryan 的车"></canvas>
+  <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+  <header class="topbar"><span class="wordmark">W / LS <span>INTERACTIVE ROAD STORY</span></span><div class="tools"><span id="mode-tag">STORY SIMULATION · 剧情演示</span><button id="sound" aria-label="打开声音">声音 OFF</button><button id="pause" hidden>暂停 / ESC</button></div></header>
+  <main id="ui"></main>
+  <button id="dialogue" class="dialogue" hidden aria-label="推进对话"><div class="dialogue-head"><span id="speaker"></span><span id="speaker-role"></span></div><div id="dialogue-en"></div><div id="dialogue-zh"></div><div class="dialogue-foot"><span id="line-count"></span><span id="dialogue-hint">点击或空格继续 <b>◆</b></span></div></button>
+  <div id="chapter" class="chapter" aria-live="polite"></div><div id="toast" class="toast" role="status"></div>
+  <img id="alert-mark" class="alert-mark" src="./assets/cast/alert.jpg" alt="Ryan 吓了一跳：感叹号" hidden>
+  <div id="camera-caption" class="camera-caption" aria-hidden="true"></div>
+  <div id="transition" class="transition" aria-hidden="true"></div><div id="flash" class="flash" aria-hidden="true"></div>
+  <dialog id="modal"><div id="modal-body"></div></dialog>
+  <div id="fatal" hidden><h1>夜路暂时关闭</h1><p>3D 场景未能加载，请使用支持 WebGL 的浏览器并通过本地服务器打开。</p><pre id="fatal-detail"></pre><button onclick="location.reload()">重新加载</button></div>
+  <script>window.addEventListener('error',e=>{if(!window.gameReady){document.getElementById('fatal').hidden=false;document.getElementById('fatal-detail').textContent=e.message;}});</script>
+  <script type="module" src="./main.js"></script>
+</body></html>

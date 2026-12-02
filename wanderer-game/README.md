@@ -1,0 +1,99 @@
+# Wanderer Lost Street · Director’s Cut 02
+
+独立于 Streamlit 的全屏 Three.js 互动公路短剧。启动不需要 Python、CUDA、在线 CDN 或 npm 安装；本地包含 Three.js、角色、音频与小型实验快照。
+
+## 启动
+
+安装 Node.js 后，在 PowerShell 执行：
+
+```powershell
+Set-Location -LiteralPath 'E:\Project_git\SALAD_Localization_Demo\SALAD_Localization_Demo\wanderer-game'
+.\Start-Game.ps1
+```
+
+打开 http://127.0.0.1:4174 。终端保持运行，Ctrl+C 停止。若 PowerShell 阻止脚本，可直接运行：
+
+```powershell
+$env:PORT='4174'
+node scripts/serve.mjs
+```
+
+npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新服务器脚本后应重启服务，再刷新页面。
+
+## 当前功能
+
+- 连续前进的夜间菜单公路：仅远处路块回收，车与相机不会周期性跳回起点。
+- 菜单五种电影机位：后方斜跟、前方跟拍、侧面、俯视、低机位；对白每几句切换正反打并缓慢移动。
+- 低层街区、店面招牌、雨棚、消防梯、屋顶设施、路口、行道树与轻微闪烁的路灯。
+- 白天离家、三次拍照、分段淡出 / 抵达转场、夜间迷路、NetVLAD 失败示例、Agnes 出场、SALAD 候选与几何教学、AVGR 示例、返家、消失结尾。
+- Ryan Car 与 Agnes 原 GLB 自动加载；Agnes 使用骨骼托腮姿势、胸部呼吸、头部与耳朵轻微动作。
+- 自由拍照允许有限的水平、垂直和缩放调整；相册保存实际取景，教学另用固定视图，保证参考照片与示意匹配点一致。
+- 真实实验终端：四个保存案例、两种检索器、Top-3 候选、完整几何证据、覆盖网格与六系统测试表。
+- 逐字中英对白、暂停、后台自动暂停、静音、重玩与会话内模型 / 菜单音乐替换。
+
+## 操作
+
+| 场景 | 操作 |
+| --- | --- |
+| 对白 | 点击 / Space / Enter：先补全，再推进 |
+| 拍照 | 拖动取景框或方向键；滚轮 / ± 缩放；R 重置；快门 / Space 拍照 |
+| 全局 | ESC 暂停；M 静音；暂停菜单打开真实实验和素材说明 |
+
+声音需要一次点击后启用，这是浏览器自动播放限制。点击右上角声音按钮可先听菜单音乐；开始游戏也会启用声音。
+
+## 音效时序
+
+1. 菜单：Nightcall 去前奏版本与引擎。
+2. 白天：点火、引擎、操作音效，无背景音乐。
+3. “I’m lost” 至 Agnes 到来前：Lost Theme。
+4. Agnes 出现：Lost Theme 戛然而止，先笑声与字幕；等笑声结束且玩家推进后进入她的第一句话，第一句无配乐，仅低音量引擎环境声。
+5. 切回 Ryan：警报与头顶感叹号同时出现。
+6. 下一次对白点击立即停止警报并隐藏感叹号，包括仅补全当前文字的那次点击。
+
+暂停冻结音效与剧情，继续从原位置播放。音效读取 / 播放失败会提示并解除等待，防止卡死。服务器支持 Content-Length、HEAD 与 HTTP Range，保证预加载音频的跳转及重播。
+
+## 素材
+
+本地素材由用户的 sucai 提供，原文件未修改；游戏副本位于 dist/assets/cast 和 dist/assets/audio。AAC/M4A 转为 MP3 以统一播放，未下载新素材或发布外网。
+
+| 游戏文件 | 用户提供的源文件 |
+| --- | --- |
+| cast/ryan.glb | ryan_car.glb |
+| cast/tachyon.glb | agnes_tachyon_chibi.glb |
+| cast/alert.jpg | metal_gear_exclamation mark.jpg |
+| audio/nightcall.mp3 | Kavinsky_-_Nightcall_crop_out_intro(mp3.pm).m4a |
+| audio/lost.mp3 | lost Theme.mp3 |
+| audio/laugh.mp3 | agnes_laugh (31).m4a |
+| audio/alert.mp3 | Metal_Gear_Solid_-_Alert_Encounter_(mp3.pm).aac |
+| audio/engine.mp3 | freesound_community-driving-in-a-car-6227.mp3 |
+| audio/ignition.mp3 | soumages-car-engine-start-335601.mp3 |
+
+用户指定模型：[Ryan Car / valvetin](https://sketchfab.com/3d-models/ryan-car-ea14e32e28664b5896817136b83de2ca)、[Agnes Tachyon Chibi](https://sketchfab.com/3d-models/agnes-tachyon-chibi-091bbe252eed4a97bb00fe7871ce6451)。音乐：Kavinsky — Nightcall；其他音频使用用户提供的文件标识。素材信息也显示在游戏内制作说明中。
+
+暂停 → 模型 / 音乐可临时导入自包含 GLB 或音频，刷新后恢复默认素材。默认 Ryan 模型原本面向 +Z，挂载时翻转到游戏行驶方向；Agnes 姿势适配当前模型的骨骼，不保证其他 GLB 也具有同样骨骼。Draco/KTX 压缩扩展未配置。
+
+## 教学模拟与真实记录
+
+游戏明确标记 **STORY SIMULATION**。剧情分数为手工教学设置，浏览器不运行 SALAD 或 NetVLAD。几何连线由场景点投影构造并加入示意外点，不是 SuperPoint / LightGlue / RANSAC 的实时输出，也不估计可导航的度量位姿。AVGR 上界案例使用独立的假定候选。
+
+**RECORDED EXPERIMENT** 使用原仓库 UQ St Lucia 的真实实验快照，保留原始余弦分数、全部匹配点、内点掩码和指标。图形最多抽样约 160 对，指标使用完整证据。该数据是两次行驶，不能把游戏夜景当作真实日夜评测；耗时来自原实验机器。
+
+更新快照：python -B scripts/export_evidence.py。脚本只读原实验，不覆盖报告，快照不含本地路径、模型权重或 GPS 坐标。
+
+## 修改入口与验证
+
+| 文件 | 用途 |
+| --- | --- |
+| dist/story.js | 中英对白、教学上界逻辑 |
+| dist/world.js | 城市、光照、角色挂载、相机、照片 |
+| dist/cinematics.js | 既有电影机位、连续路块、拍照范围 |
+| dist/rig.js | Agnes 手臂姿势及呼吸 |
+| dist/main.js | 剧情、交互、音效触发点和暂停 |
+| dist/audio.js | 本地音乐、音效通道、播放生命周期 |
+| dist/style.css | 界面与宽窄屏布局 |
+| dist/evidence.js | 保存实验与几何证据绘图 |
+| scripts/serve.mjs | 仅监听本机的静态和媒体服务器 |
+
+运行 npm test。12 项测试含对白推进、分数上界、覆盖率、真实数据、连续公路、相机初始时刻、照片视角、音效生命周期、真实角色骨骼和 HTTP 媒体读取。HTTP 测试会短暂使用随机本机端口。
+
+Three.js 固定 0.180.0，MIT 许可见 dist/vendor/LICENSE.three。更新依赖时运行 npm install 再执行 npm run vendor。完整试玩记录见 [VALIDATION.md](VALIDATION.md)；后续想法仅记录在 [ROADMAP.md](ROADMAP.md)，当前版本未实施。

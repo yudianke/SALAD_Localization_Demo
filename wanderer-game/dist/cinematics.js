@@ -1,0 +1,18 @@
+export const PHOTO_LIMITS={yaw:0.22,pitch:0.12,minFov:38,maxFov:58};
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+export function constrainPhoto({yaw=0,pitch=0,fov=48}){
+  return {yaw:clamp(yaw,-PHOTO_LIMITS.yaw,PHOTO_LIMITS.yaw),pitch:clamp(pitch,-PHOTO_LIMITS.pitch,PHOTO_LIMITS.pitch),fov:clamp(fov,PHOTO_LIMITS.minFov,PHOTO_LIMITS.maxFov)};
+}
+// Only distant road chunks wrap. Travel, car and camera never teleport.
+export function roadChunkZ(index,travel,length=96,count=12){const span=length*count;return ((index*length+travel+span/2)%span+span)%span-span/2;}
+export const MENU_SHOTS=[
+  {name:'REAR QUARTER',position:[9,3.4,12],target:[0,1.1,0],drift:[-1.5,.35,-2]},
+  {name:'FRONT TRACKING',position:[-7,2.2,-12],target:[0,1.2,-.5],drift:[2,.4,1]},
+  {name:'SIDE PROFILE',position:[12,2.6,2],target:[0,1.2,0],drift:[-1,.2,-4]},
+  {name:'HIGH PURSUIT',position:[-8,11,13],target:[0,1,0],drift:[3,-2,-2]},
+  {name:'LOW PASS',position:[6,1.5,-7],target:[0,1.2,-.5],drift:[1.5,.25,3]}
+];
+export function menuShot(time){time=Math.max(0,Number.isFinite(time)?time:0);const duration=8,index=Math.floor(time/duration)%MENU_SHOTS.length;return {...MENU_SHOTS[index],index,progress:(time%duration)/duration};}
+
+// Expand the full canvas frustum so the inset photograph has its requested FOV.
+export function frameFov(fov,frameHeight,viewportHeight){return 2*Math.atan(Math.tan(fov*Math.PI/360)*viewportHeight/frameHeight)*180/Math.PI;}
