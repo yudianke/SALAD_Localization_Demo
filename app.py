@@ -39,7 +39,7 @@ st.markdown("""
 PAGES = {
     "About": "What the demo does, where it can help, and how to use each page.",
     "Maps": "Build a named reference map from your own route photos.",
-    "Live Demo": "Localize a query image against St Lucia or one of your imported maps.",
+    "Live Demo": "Localize a query image against the selected map.",
     "Geometric Verification": "Inspect correspondences, RANSAC decisions, and inlier coverage.",
     "AVGR": "See how visual retrieval and geometry work together to select a match.",
     "Results": "Compare previously saved development and test experiments.",
@@ -725,13 +725,13 @@ Repeated façades, large viewpoint changes, moving objects, and poor texture can
 
 with st.sidebar:
     st.title("Robust Visual Localization")
-    st.caption("UQ St Lucia · Visual localization")
+    st.caption("Visual place recognition")
     page = st.radio("Navigation", tuple(PAGES), key="site_navigation", label_visibility="collapsed")
     st.divider()
     st.caption("Live inference uses prepared indexes and cached model weights. GPS labels describe evaluation outcomes.")
 
 st.markdown(
-    f'<section class="demo-hero"><small>ST LUCIA VISUAL LOCALIZATION</small>'
+    f'<section class="demo-hero"><small>VISUAL LOCALIZATION</small>'
     f'<h1>{page}</h1><p>{PAGES[page]}</p></section>',
     unsafe_allow_html=True,
 )
