@@ -1,28 +1,35 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {constrainPhoto,roadChunkZ,menuShot,frameFov} from './cinematics.js';
+import {constrainPhoto,roadChunkZ,menuShot,frameFov,drivingShot} from './cinematics.js';
 import {poseTachyon} from './rig.js';
+import {retroMaterial,surfaceTexture,tileBox} from './retro.js';
+import {LessonScenes} from './lesson-scenes.js';
 
 export const PLACES = [
   {id:'diner',name:'月亮甜甜圈',en:'MOON DONUTS',z:-65,color:0xe5a1a3},
   {id:'tower',name:'旧水塔',en:'BLUE WATER TOWER',z:-135,color:0x6b9ba3},
   {id:'gas',name:'最后一站加油站',en:'LAST STOP GAS',z:-205,color:0xd8ba6e}
 ];
-const mat=(color,extra={})=>new T.MeshStandardMaterial({color,roughness:.88,flatShading:true,...extra});
-const box=(w,h,d,color)=>new T.Mesh(new T.BoxGeometry(w,h,d),typeof color==='object'?color:mat(color));
+export const MEMORIES=[...PLACES,
+  {id:'twin',name:'水塔 · 底片17',en:'EASTSIDE WATER',z:-320},
+  {id:'arcade',name:'游戏厅 · 底片23',en:'NIGHT ARCADE',z:-390},
+  {id:'corner',name:'广告街角 · 底片31',en:'NIGHT OWL',z:-455}
+];
+const mat=retroMaterial;
+const box=(w,h,d,color)=>new T.Mesh(tileBox(new T.BoxGeometry(w,h,d)),typeof color==='object'?color:mat(color));
 function put(parent,obj,x,y,z,ry=0){obj.position.set(x,y,z);obj.rotation.y=ry;obj.castShadow=true;obj.receiveShadow=true;parent.add(obj);return obj;}
 function cyl(r1,r2,h,color,n=8){return new T.Mesh(new T.CylinderGeometry(r1,r2,h,n),mat(color));}
 function sign(text,bg='#1d3441',fg='#eee6b4',w=6,h=1.3){
   const c=document.createElement('canvas');c.width=768;c.height=192;
   const ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,768,192);ctx.strokeStyle=fg;ctx.lineWidth=7;ctx.strokeRect(12,12,744,168);ctx.fillStyle=fg;ctx.font='bold 70px Impact, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,384,100,700);
-  const texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;
+  const small=document.createElement('canvas');small.width=256;small.height=64;small.getContext('2d').drawImage(c,0,0,256,64);const texture=new T.CanvasTexture(small);texture.colorSpace=T.SRGBColorSpace;texture.magFilter=T.NearestFilter;
   return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:texture,emissiveMap:texture,emissive:0xffffff,emissiveIntensity:.4,roughness:.8}));
 }
 
 export class RoadWorld {
   constructor(canvas){
-    this.canvas=canvas;this.renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;
+    this.canvas=canvas;this.renderer=new T.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true});
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,1));this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;
     this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.15;
     this.scene=new T.Scene();this.scene.fog=new T.FogExp2(0x111d38,.009);
     this.camera=new T.PerspectiveCamera(43,1,.1,650);this.camera.position.set(12,6,17);
@@ -30,7 +37,7 @@ export class RoadWorld {
     this.sun=new T.DirectionalLight(0xffdec0,2.6);this.sun.position.set(-40,70,35);this.sun.castShadow=true;this.sun.shadow.mapSize.set(2048,2048);this.sun.shadow.camera.left=-65;this.sun.shadow.camera.right=65;this.sun.shadow.camera.top=65;this.sun.shadow.camera.bottom=-65;this.sun.shadow.camera.far=180;this.sun.shadow.bias=-.001;this.scene.add(this.sun);this.scene.add(this.sun.target);
     this.neon=new T.PointLight(0xff6fbb,60,28,2);this.neon.position.set(-8,4,3);this.scene.add(this.neon);
     this.ground=new T.Group();this.scene.add(this.ground);this.lamps=[];this.landmarks=[];this.wheels=[];
-    this.buildRoad();this.buildScenery();this.buildCar();this.buildTachyon();this.buildInfiniteStreet();
+    this.buildRoad();this.buildScenery();this.buildMemories();this.buildCar();this.buildTachyon();this.buildInfiniteStreet();this.lessons=new LessonScenes(this,{put,box,cyl,sign});this.driveCount=-1;
     this.distance=0;this.mode='menu';this.night=true;this.paused=false;this.elapsed=0;this.targetDistance=0;this.driveResolve=null;this.tachyon.visible=false;this.look=new T.Vector3();this.targetCamera=new T.Vector3();this.targetLook=new T.Vector3();this.shotIndex=null;
     this.menuTravel=0;this.menuClock=0;this.focusShot=null;this.dialogueBeat=0;this.photoAim=constrainPhoto({});this.photoKeys=new Set();this.reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.setNight(true);this.resize();window.addEventListener('resize',()=>this.resize());
@@ -39,8 +46,9 @@ export class RoadWorld {
   resize(){this.renderer.setSize(innerWidth,innerHeight);this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();}
   block(parent,x,z,seed=0){
     const g=new T.Group();g.position.set(x,0,z);parent.add(g);const side=Math.sign(x),face=-side;
-    const w=9.5,d=11,h=8+(seed%3)*2.7,colors=[0x97756a,0x938472,0x827b79,0xa58c78,0x7d8d87];
-    put(g,box(w,h,d,colors[seed%5]),0,h/2,0);put(g,box(w+.5,.3,d+.5,0xb5aea1),0,h,0);put(g,box(w+.3,.24,d+.3,0x6c6b67),0,3.05,0);
+    const w=9.5,d=11,h=8+(seed%3)*2.7,colors=[0x806453,0x8b8069,0x73726a,0x92775a,0x69776c];
+    put(g,box(w,h,d,mat(colors[seed%5],{map:surfaceTexture(seed%3===1?'plaster':'brick')})),0,h/2,0);put(g,box(w+.5,.3,d+.5,0x9a978a),0,h,0);put(g,box(w+.3,.24,d+.3,0x62635e),0,3.05,0);
+    if(seed%2===0){put(g,sign('LIVE / FRI','#555b52','#b1afa0',1,.9),face*(w/2+.1),1.2,-2,face*Math.PI/2);put(g,box(.7,.7,1,0x666c64),face*(w/2+.35),h-1.4,2.5);}
     for(let y=5;y<h;y+=2.65)put(g,box(w+.1,.13,d+.1,0xb0a698),0,y-1.1,0);
     const positions=[];for(let y=4.6;y<h-.8;y+=2.65)for(const zz of [-3.6,0,3.6])positions.push([face*(w/2+.03),y,zz]);
     const windowMaterial=mat(seed%2?0x8dabab:0x58717c,{emissive:0xcbb77b,emissiveIntensity:.15});
@@ -65,7 +73,7 @@ export class RoadWorld {
     this.highway=new T.Group();this.scene.add(this.highway);this.chunks=[];
     for(let i=0;i<12;i++){
       const g=new T.Group();this.highway.add(g);this.chunks.push(g);
-      put(g,box(170,.15,96,0x454f4f),0,-.18,0);put(g,box(15,.13,96,0x252c37),0,-.02,0);
+      put(g,box(170,.15,96,0x67685c),0,-.18,0);put(g,box(15,.13,96,mat(0x3d4141,{map:surfaceTexture('asphalt')})),0,-.02,0);
       for(const x of [-9,9])put(g,box(3,.22,96,0x92938b),x,.03,0);
       for(const x of [-7,7])put(g,box(.13,.01,96,0xc6c3a5),x,.07,0);
       for(let z=-45;z<48;z+=9)for(const x of [-.14,.14])put(g,box(.13,.02,4,0xddc481),x,.08,z);
@@ -90,8 +98,8 @@ export class RoadWorld {
     }
   }
   buildRoad(){
-    put(this.ground,box(750,.2,950,0x324c43),0,-.2,-250);
-    put(this.ground,box(15,.12,850,0x252c37),0,-.02,-250);
+    put(this.ground,box(750,.2,950,0x666b58),0,-.2,-250);
+    put(this.ground,box(15,.12,850,mat(0x3d4141,{map:surfaceTexture('asphalt')})),0,-.02,-250);
     for(const x of [-8.4,8.4])put(this.ground,box(2.1,.26,850,0x8f9592),x,.04,-250);
     for(const x of [-7,7])put(this.ground,box(.13,.015,850,0xc9c5a9),x,.06,-250);
     for(let z=80;z>-620;z-=9){put(this.ground,box(.15,.02,4,0xf3d985),-.14,.07,z);put(this.ground,box(.15,.02,4,0xf3d985),.14,.07,z);}
@@ -109,7 +117,7 @@ export class RoadWorld {
     put(this.home,box(9,4.5,7,0xc4b4a0),0,2.25,0);const roof=put(this.home,cyl(0,7,3,0x735760,4),0,5.8,0);roof.rotation.y=Math.PI/4;
     put(this.home,box(1.7,2.8,.08,0x415954),0,1.4,3.55);for(const x of [-2.7,2.7])put(this.home,box(1.6,1.8,.08,mat(0xffdf94,{emissive:0xf5bd60,emissiveIntensity:.7})),x,2.6,3.56);put(this.home,sign('HOME','#394e4c','#eee7be',2.4,.65),0,4,3.65);
     const diner=new T.Group();diner.position.set(-19,0,PLACES[0].z);this.ground.add(diner);this.landmarks.push(diner);
-    put(diner,box(12,4.8,8,0xc87d91),0,2.4,0);put(diner,box(13,.5,9,0xeac2af),0,5,0);put(diner,box(12.4,.7,1.8,0x745a83),0,3.4,4.5);
+    put(diner,box(12,4.8,8,mat(0xa27068,{map:surfaceTexture('brick')})),0,2.4,0);put(diner,box(13,.5,9,0xbaaa8c),0,5,0);put(diner,box(12.4,.7,1.8,0x6e606b),0,3.4,4.5);
     for(const x of [-4,-1.5,3.8])put(diner,box(2,2.1,.05,mat(0x789f9f,{emissive:0x6eacab,emissiveIntensity:.4})),x,1.9,4.05);
     put(diner,box(1.5,2.6,.07,0x465267),1.15,1.3,4.06);put(diner,sign('MOON DONUTS','#4b3c5c','#f5cfab',8,1.2),0,4.35,4.1);
     const donut=new T.Mesh(new T.TorusGeometry(2,.7,6,12),mat(0xf5b6c9));put(diner,donut,0,8.4,0);put(diner,box(.2,3.3,.2,0x7b6572),0,6.2,0);
@@ -125,6 +133,14 @@ export class RoadWorld {
     this.moon=put(this.scene,new T.Mesh(new T.IcosahedronGeometry(9,1),new T.MeshBasicMaterial({color:0xf2e5bb})),70,65,-230);
     const positions=[];let seed=17;for(let i=0;i<350;i++){seed=(seed*16807)%2147483647;const x=(seed%1000)/1000*600-300;seed=(seed*16807)%2147483647;positions.push(x,40+(seed%1000)/1000*140,-300+(i%17)*20);}
     const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));this.stars=new T.Points(geo,new T.PointsMaterial({color:0xe7e4ce,size:.6,sizeAttenuation:true}));this.scene.add(this.stars);
+  }
+  buildMemories(){
+    const garage=new T.Group();garage.position.set(-31,0,PLACES[1].z);this.ground.add(garage);
+    put(garage,box(6,4,7,mat(0x985543,{map:surfaceTexture('brick')})),0,2,0);put(garage,box(1,6,1,0x71594c),-2,5,-2);put(garage,sign('REPAIR','#4c3b32','#d6c7a0',4,1),0,3,3.55);
+    const twin=this.landmarks[1].clone();twin.position.z=MEMORIES[3].z;this.ground.add(twin);this.landmarks.push(twin);
+    const kiosk=new T.Group();kiosk.position.set(-31,0,MEMORIES[3].z);this.ground.add(kiosk);put(kiosk,box(6,3.5,7,0xc3a854),0,1.75,0);put(kiosk,box(7,.4,8,0x51757b),0,3.7,0);put(kiosk,sign('SNACKS','#3e5354','#eee0b0',4,1),0,2.7,3.55);
+    for(const index of [4,5]){const g=new T.Group();g.position.set(-20,0,MEMORIES[index].z);this.ground.add(g);this.landmarks.push(g);put(g,box(12,7,9,mat(index===4?0x6d736e:0x9a8061,{map:surfaceTexture('brick')})),0,3.5,0);put(g,sign(MEMORIES[index].en,'#35434b','#ddc883',10,2),0,5.2,4.6);for(const x of [-3,3])put(g,box(2.4,3,.1,0x303b44),x,2,4.55);this.block(this.ground,19,MEMORIES[index].z, index);}
+    this.block(this.ground,19,MEMORIES[3].z,3);
   }
   buildCar(){
     this.car=new T.Group();this.scene.add(this.car);this.carBody=new T.Group();this.car.add(this.carBody);const g=this.carBody;
@@ -159,21 +175,27 @@ export class RoadWorld {
     put(g,box(.12,.4,.12,0xc67779),0,1.9,.48);g.scale.setScalar(1.5);
   }
   setNight(night){
-    this.night=night;const c=night?0x15213b:0xabc5c8;this.scene.background=new T.Color(c);this.scene.fog.color.set(c);this.scene.fog.density=night?.009:.0045;
+    this.night=night;const c=night?0x192334:0xa8aaa2;this.scene.background=new T.Color(c);this.scene.fog.color.set(c);this.scene.fog.density=night?.009:.005;
     this.fill.color.set(night?0x839bce:0xe5eff0);this.fill.groundColor.set(night?0x192636:0x9b957a);this.fill.intensity=night?1.5:2.7;
-    this.sun.intensity=night?.65:3;this.sun.color.set(night?0xb2bfff:0xffe0ae);this.neon.intensity=night?70:0;this.moon.visible=night;this.stars.visible=night;
+    this.sun.intensity=night?.65:2.5;this.sun.color.set(night?0xb2bfff:0xffe0ae);this.neon.intensity=night?25:0;this.moon.visible=night;this.stars.visible=night;
     for(const lamp of this.lamps){if(lamp.isLight)lamp.intensity=night?35:0;else lamp.material.emissiveIntensity=night?3:.2;}
     this.renderer.toneMappingExposure=night?1.25:1.05;
   }
-  start(){this.highway.visible=false;this.ground.visible=true;this.focusShot=null;this.mode='drive';this.heading=0;this.distance=0;this.targetDistance=0;this.tachyon.visible=false;this.shotIndex=null;this.setNight(false);this.clearPhotoInput();}
-  menu(){this.highway.visible=true;this.ground.visible=false;this.focusShot=null;this.mode='menu';this.heading=0;this.distance=0;this.driveResolve?.();this.driveResolve=null;this.tachyon.visible=false;this.shotIndex=null;this.setNight(true);this.clearPhotoInput();}
-  driveTo(distance){this.focusShot=null;this.mode='drive';this.shotIndex=null;this.heading=distance<this.distance?Math.PI:0;this.targetDistance=distance;return new Promise(resolve=>{if(this.driveResolve)this.driveResolve();this.driveResolve=resolve;});}
+  start(){this.lessons.stop();this.car.visible=true;this.highway.visible=false;this.ground.visible=true;this.focusShot=null;this.mode='stop';this.heading=0;this.distance=0;this.targetDistance=0;this.driveCount=-1;this.tachyon.visible=false;this.shotIndex=null;this.setNight(false);this.clearPhotoInput();this.snapCamera=true;}
+  menu(){this.lessons.stop();this.car.visible=true;this.highway.visible=true;this.ground.visible=false;this.focusShot=null;this.mode='menu';this.heading=0;this.distance=0;this.driveResolve?.();this.driveResolve=null;this.tachyon.visible=false;this.shotIndex=null;this.setNight(true);this.clearPhotoInput();this.snapCamera=true;}
+  driveTo(distance){this.focusShot=null;this.mode='drive';this.driveCount++;this.driveOrigin=this.distance;this.driveStarted=this.elapsed;this.driveDuration=Math.abs(distance-this.distance)/11;this.snapCamera=true;this.shotIndex=null;this.heading=distance<this.distance?Math.PI:0;this.targetDistance=distance;return new Promise(resolve=>{if(this.driveResolve)this.driveResolve();this.driveResolve=resolve;});}
+  driveAway(){const p=this.distance;this.focusShot=null;this.mode='drive-away';this.heading=0;this.targetDistance=p+115;this.lockedCamera=new T.Vector3(-8,3.8,-p+16);this.lockedLook=new T.Vector3(2,1.2,-p-42);this.snapCamera=true;return new Promise(resolve=>this.driveResolve=resolve);}
+  revealTachyon(){this.showTachyon();this.tachyon.position.set(6.2,0,-this.distance-15);this.lockedCamera=this.camera.position.clone();this.tachyon.rotation.y=Math.atan2(this.lockedCamera.x-this.tachyon.position.x,this.lockedCamera.z-this.tachyon.position.z);this.mode='reveal';this.snapCamera=true;}
+  beginLesson(index){this.mode='lesson';this.focusShot=null;this.car.visible=false;this.ground.visible=false;this.tachyon.visible=false;this.setNight(false);this.lessons.start(index);this.snapCamera=true;}
+  endLessons(){this.lessons.stop();this.ground.visible=true;this.car.visible=true;this.setNight(true);this.stop();this.showTachyon();this.snapCamera=true;}
+  lessonSnapshot(){this.lessons.update(0);const result=this.renderSnapshot(this.lessons.camera(0));this.lessons.update();return result;}
   arrive(distance){this.distance=distance;this.targetDistance=distance;this.stop();this.focusShot=null;this.snapCamera=true;}
   stop(){this.targetDistance=this.distance;this.mode=this.night&&this.distance<10?'home':'stop';this.shotIndex=null;this.clearPhotoInput();}
   showTachyon(show=true){const home=this.night&&this.distance<10;this.tachyon.visible=show;this.tachyon.position.set(home?-1.5:5.8,0,-this.distance-3);this.tachyon.rotation.y=.3;this.mode=home?'home':show?'character':'stop';this.focusShot=null;}
   directDialogue(speaker,{force=false,index=null}={}){
+    if(this.mode==='reveal')this.mode='character';
     this.dialogueBeat++;const focus=speaker==='TACHYON'&&this.tachyon.visible?'tachyon':speaker==='RYAN'?'ryan':'wide';
-    if(force||!this.focusShot||this.focusShot.focus!==focus||this.dialogueBeat%2===0){this.focusShot={focus,index:index??this.dialogueBeat%3,start:this.elapsed};this.snapCamera=force;}
+    if(force||!this.focusShot||this.focusShot.focus!==focus||this.dialogueBeat%2===0){this.focusShot={focus,index:index??this.dialogueBeat%3,start:this.elapsed};this.snapCamera=true;}
   }
   photo(index){this.focusShot=null;this.shotIndex=index;this.mode='photo';this.photoAim=constrainPhoto({});this.clearPhotoInput();}
   clearPhotoInput(){this.photoKeys?.clear();}
@@ -184,9 +206,9 @@ export class RoadWorld {
     this.renderer.render(this.scene,this.camera);const c=document.createElement('canvas');c.width=960;c.height=600;const bounds=this.canvas.getBoundingClientRect();const scaleX=this.canvas.width/bounds.width,scaleY=this.canvas.height/bounds.height;
     c.getContext('2d').drawImage(this.canvas,(rect.left-bounds.left)*scaleX,(rect.top-bounds.top)*scaleY,rect.width*scaleX,rect.height*scaleY,0,0,960,600);return c.toDataURL('image/jpeg',.9);
   }
-  get driving(){return this.mode==='menu'||(this.mode==='drive'&&Math.abs(this.targetDistance-this.distance)>.2);}
+  get driving(){return this.mode==='menu'||(['drive','drive-away'].includes(this.mode)&&Math.abs(this.targetDistance-this.distance)>.2);}
   photoCamera(index,night=false,aim=null){
-    const camera=new T.PerspectiveCamera(aim?.fov??48,1.6,.1,300),p=PLACES[index];camera.position.set(night?1:0,night?3.3:3.0,p.z+14+(night?2:0));camera.lookAt(-19,index===1?6.4:3.5,p.z);if(aim){camera.rotateY(aim.yaw);camera.rotateX(aim.pitch);}camera.updateMatrixWorld();return camera;
+    const tower=index===1||index===3,camera=new T.PerspectiveCamera(aim?.fov??48,1.6,.1,300),p=MEMORIES[index];camera.position.set(tower?4:0,tower?4.1:3,p.z+(tower?(night||index===3?-22:23):17));camera.lookAt(tower?-22:-19,tower?6:3.5,p.z);if(aim){camera.rotateY(aim.yaw);camera.rotateX(aim.pitch);}camera.updateMatrixWorld();return camera;
   }
   illustrationGeometry(){
     // Correspondences are constructed from scene geometry for teaching, not detected by a model.
@@ -202,9 +224,11 @@ export class RoadWorld {
   snapshot(index,night=false){
     const oldNight=this.night;const carVisible=this.car.visible,actorVisible=this.tachyon.visible;this.setNight(night);this.car.visible=false;this.tachyon.visible=false;
     const camera=this.photoCamera(index,night);
-    const oldSize=this.renderer.getSize(new T.Vector2()),ratio=this.renderer.getPixelRatio();this.renderer.setPixelRatio(1);this.renderer.setSize(640,400,false);this.renderer.render(this.scene,camera);const url=this.renderer.domElement.toDataURL('image/jpeg',.86);
-    this.renderer.setPixelRatio(ratio);this.renderer.setSize(oldSize.x,oldSize.y,false);this.car.visible=carVisible;this.tachyon.visible=actorVisible;this.setNight(oldNight);return url;
+    // A readable night reference: retain night colours, expose the contextual buildings.
+    if(night){this.fill.intensity=2.5;this.renderer.toneMappingExposure=1.65;}
+    const url=this.renderSnapshot(camera);this.car.visible=carVisible;this.tachyon.visible=actorVisible;this.setNight(oldNight);return url;
   }
+  renderSnapshot(camera){const oldSize=this.renderer.getSize(new T.Vector2()),ratio=this.renderer.getPixelRatio();this.renderer.setPixelRatio(1);this.renderer.setSize(640,400,false);this.renderer.render(this.scene,camera);const url=this.renderer.domElement.toDataURL('image/jpeg',.9);this.renderer.setPixelRatio(ratio);this.renderer.setSize(oldSize.x,oldSize.y,false);return url;}
   async importModel(kind,file){
     const bytes=await file.arrayBuffer();const model=await new GLTFLoader().parseAsync(bytes,'');return this.mountModel(kind,model);
   }
@@ -230,9 +254,9 @@ export class RoadWorld {
     requestAnimationFrame(this.animate);const dt=Math.max(0,Math.min((now-this.previous)/1000,.05));this.previous=now;if(!this.paused)this.elapsed+=dt;
     if(!this.paused){
       if(this.mode==='menu'){this.menuTravel+=dt*22;this.menuClock+=dt;this.distance=0;}
-      else if(this.mode==='drive'){
-        const delta=this.targetDistance-this.distance;this.distance+=Math.sign(delta)*Math.min(Math.abs(delta),dt*15);
-        if(Math.abs(delta)<.1&&this.driveResolve){const fn=this.driveResolve;this.driveResolve=null;this.mode='stop';fn();}
+      else if(['drive','drive-away'].includes(this.mode)){
+        const delta=this.targetDistance-this.distance;this.distance+=Math.sign(delta)*Math.min(Math.abs(delta),dt*(this.mode==='drive-away'?23:11));
+        if(Math.abs(delta)<.1&&this.driveResolve){const fn=this.driveResolve;this.driveResolve=null;if(this.mode!=='drive-away')this.mode='stop';fn();}
       }
       if(this.mode==='photo'){
         const keys=this.photoKeys;this.adjustPhoto(((keys.has('ArrowLeft')?1:0)-(keys.has('ArrowRight')?1:0))*dt*.18,((keys.has('ArrowUp')?1:0)-(keys.has('ArrowDown')?1:0))*dt*.13,((keys.has('Minus')?1:0)-(keys.has('Equal')?1:0))*dt*12);
@@ -246,7 +270,15 @@ export class RoadWorld {
     this.moon.position.z=-this.distance-230;this.stars.position.z=-this.distance;
     const drift=this.reducedMotion?0:Math.sin(this.elapsed*.35);
     let fov=43;this.camera.clearViewOffset();
-    if(this.mode==='photo'){
+    if(this.mode==='lesson'){
+      this.lessons.update();const c=this.lessons.camera(this.lessons.progress,innerWidth/innerHeight);this.targetCamera.copy(c.position);this.targetLook.copy(c.userData.target);fov=c.fov;this.shotName='AGNES / '+this.lessons.index;
+    }else if(this.mode==='drive-away'){
+      this.targetCamera.copy(this.lockedCamera);this.targetLook.copy(this.lockedLook);fov=48;this.shotName='LOCKED-OFF / GOODBYE';
+    }else if(this.mode==='reveal'){
+      this.targetCamera.copy(this.lockedCamera);this.targetLook.copy(this.tachyon.position).add(new T.Vector3(0,2.7,0));fov=40;this.shotName='REVERSE / REVEAL';
+    }else if(this.mode==='drive'){
+      const shot=drivingShot(this.driveCount,this.distance,this.driveOrigin,(this.elapsed-this.driveStarted)/this.driveDuration,this.heading,this.reducedMotion);this.targetCamera.set(...shot.position);this.targetLook.set(...shot.target);fov=shot.fov;this.shotName=shot.name;
+    }else if(this.mode==='photo'){
       const c=this.photoCamera(this.shotIndex,false,this.photoAim);this.targetCamera.copy(c.position);this.targetLook.copy(c.position).addScaledVector(c.getWorldDirection(new T.Vector3()),30);fov=this.photoAim.fov;
       if(this.photoFrame){const r=this.photoFrame;fov=frameFov(fov,r.height,innerHeight);this.camera.setViewOffset(innerWidth,innerHeight,innerWidth/2-r.left-r.width/2,innerHeight/2-r.top-r.height/2,innerWidth,innerHeight);}
     }else if(this.mode==='menu'){
@@ -270,10 +302,11 @@ export class RoadWorld {
     }else{
       this.targetCamera.set(9+drift,5.5,-this.distance+13);this.targetLook.set(-4,1.8,-this.distance-8);
     }
-    if(this.mode!=='photo'){const fit=Math.max(1,1.25/(innerWidth/innerHeight));this.targetCamera.sub(this.targetLook).multiplyScalar(fit).add(this.targetLook);this.targetCamera.x=T.MathUtils.clamp(this.targetCamera.x,-10.3,10.3);}
+    if(!['photo','lesson','reveal','drive-away'].includes(this.mode)){const fit=Math.max(1,1.25/(innerWidth/innerHeight));this.targetCamera.sub(this.targetLook).multiplyScalar(fit).add(this.targetLook);this.targetCamera.x=T.MathUtils.clamp(this.targetCamera.x,-9.7,9.7);}
     const speed=this.snapCamera?1:1-Math.exp(-dt*(this.mode==='photo'?8:1.8));this.camera.position.lerp(this.targetCamera,speed);this.look.lerp(this.targetLook,speed);this.camera.lookAt(this.look);this.camera.fov=T.MathUtils.lerp(this.camera.fov,fov,speed);this.camera.updateProjectionMatrix();this.snapCamera=false;
     if(this.tachyon.visible){if(this.rig)this.rig.update(this.elapsed);else this.tachyonBody.position.y=Math.sin(this.elapsed*1.65)*.015;}
     for(let i=0;i<this.lamps.length;i++){const lamp=this.lamps[i],factor=this.reducedMotion?1:1+.025*Math.sin(this.elapsed*2.3+i*1.71)+.012*Math.sin(this.elapsed*7.1+i);if(lamp.isLight)lamp.intensity=this.night?30*factor:0;else lamp.material.emissiveIntensity=(this.night?2.5:.2)*factor;}
+    this.canvas.dataset.camera=this.mode==='drive-away'?'locked-off':this.mode==='lesson'?'lesson':this.mode==='reveal'?'reverse-reveal':this.focusShot?'dialogue-'+this.focusShot.focus:['drive','menu'].includes(this.mode)?this.shotName:this.mode;this.canvas.dataset.actorVisible=String(this.tachyon.visible);this.canvas.dataset.night=String(this.night);
     this.renderer.render(this.scene,this.camera);this.onFrame?.();
   }
 }

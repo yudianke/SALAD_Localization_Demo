@@ -1,4 +1,4 @@
-# Wanderer Lost Street · Director’s Cut 02
+# Wanderer Lost Street · Director’s Cut 03
 
 独立于 Streamlit 的全屏 Three.js 互动公路短剧。启动不需要 Python、CUDA、在线 CDN 或 npm 安装；本地包含 Three.js、角色、音频与小型实验快照。
 
@@ -23,7 +23,12 @@ npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新�
 ## 当前功能
 
 - 连续前进的夜间菜单公路：仅远处路块回收，车与相机不会周期性跳回起点。
-- 菜单五种电影机位：后方斜跟、前方跟拍、侧面、俯视、低机位；对白每几句切换正反打并缓慢移动。
+- 菜单五种电影机位；主线新增侧跟、前方低机位、街角固定、俯视追踪、慢拉远；对白正反打与缓慢移动。
+- 点击开始 → 缓慢黑场 → 标题亮起 → 白天显现。第三张照片后固定机位目送车远去，旁白交代还拍了更多照片，再进入夜间迷路。
+- 六张候选包含两个相似水塔：正确照片角度不同，红砖修理铺和黄色售货亭提供环境线索。
+- Final Decision：正确选择后出现相信导航 / 相信自己；自己的按钮躲避鼠标 3.5 秒后可点击，随即被剧情强制改成错误答案。
+- Agnes 四段动态教学：公交遮挡、昼夜、春冬、重复广告；实时场景、变化前参考图、结构线索、同步字幕、重播和回看。
+- 原创 64px 砖墙、灰泥与沥青纹理、粗糙材质、低分辨率招牌；从甜甜圈店和教学街角样板扩展到城市，文字 UI 保持清晰。
 - 低层街区、店面招牌、雨棚、消防梯、屋顶设施、路口、行道树与轻微闪烁的路灯。
 - 白天离家、三次拍照、分段淡出 / 抵达转场、夜间迷路、NetVLAD 失败示例、Agnes 出场、SALAD 候选与几何教学、AVGR 示例、返家、消失结尾。
 - Ryan Car 与 Agnes 原 GLB 自动加载；Agnes 使用骨骼托腮姿势、胸部呼吸、头部与耳朵轻微动作。
@@ -37,6 +42,8 @@ npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新�
 | --- | --- |
 | 对白 | 点击 / Space / Enter：先补全，再推进 |
 | 拍照 | 拖动取景框或方向键；滚轮 / ± 缩放；R 重置；快门 / Space 拍照 |
+| Final Decision | 鼠标追逐约 3.5 秒；Tab + Enter / Space、触屏和减少动态效果模式可直接完成 |
+| 动态教学 | 每幕约 9 秒，快结束时解锁下一幕；可重播、上一幕及隐藏线索 |
 | 全局 | ESC 暂停；M 静音；暂停菜单打开真实实验和素材说明 |
 
 声音需要一次点击后启用，这是浏览器自动播放限制。点击右上角声音按钮可先听菜单音乐；开始游戏也会启用声音。
@@ -46,7 +53,7 @@ npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新�
 1. 菜单：Nightcall 去前奏版本与引擎。
 2. 白天：点火、引擎、操作音效，无背景音乐。
 3. “I’m lost” 至 Agnes 到来前：Lost Theme。
-4. Agnes 出现：Lost Theme 戛然而止，先笑声与字幕；等笑声结束且玩家推进后进入她的第一句话，第一句无配乐，仅低音量引擎环境声。
+4. 笑声出现：Lost Theme 戛然而止，镜头仍看 Ryan，Agnes 模型隐藏；等笑声结束且玩家推进后，相机从当前位置突然转向 Agnes，人物才出现。第一句“你相信了最近邻”无配乐，仅低音量引擎环境声。
 5. 切回 Ryan：警报与头顶感叹号同时出现。
 6. 下一次对白点击立即停止警报并隐藏感叹号，包括仅补全当前文字的那次点击。
 
@@ -76,6 +83,8 @@ npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新�
 
 游戏明确标记 **STORY SIMULATION**。剧情分数为手工教学设置，浏览器不运行 SALAD 或 NetVLAD。几何连线由场景点投影构造并加入示意外点，不是 SuperPoint / LightGlue / RANSAC 的实时输出，也不估计可导航的度量位姿。AVGR 上界案例使用独立的假定候选。
 
+四段动态教学解释挑战与 DINOv2-SALAD 的潜在优势，不表示在这些生成场景中实测胜过 NetVLAD。Final Decision 的改选是剧情笑点。夜间参考照片提高曝光保留周边建筑线索，几何与夜间颜色保持一致。
+
 **RECORDED EXPERIMENT** 使用原仓库 UQ St Lucia 的真实实验快照，保留原始余弦分数、全部匹配点、内点掩码和指标。图形最多抽样约 160 对，指标使用完整证据。该数据是两次行驶，不能把游戏夜景当作真实日夜评测；耗时来自原实验机器。
 
 更新快照：python -B scripts/export_evidence.py。脚本只读原实验，不覆盖报告，快照不含本地路径、模型权重或 GPS 坐标。
@@ -87,6 +96,9 @@ npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新�
 | dist/story.js | 中英对白、教学上界逻辑 |
 | dist/world.js | 城市、光照、角色挂载、相机、照片 |
 | dist/cinematics.js | 既有电影机位、连续路块、拍照范围 |
+| dist/retro.js | 原创像素纹理、粗糙材质、UV 比例 |
+| dist/retrieval.js / dist/decision.js | 六张候选、错误导航与按钮追逐 |
+| dist/lesson-scenes.js / dist/teaching.js | 四段实时场景与讲解界面 |
 | dist/rig.js | Agnes 手臂姿势及呼吸 |
 | dist/main.js | 剧情、交互、音效触发点和暂停 |
 | dist/audio.js | 本地音乐、音效通道、播放生命周期 |
@@ -94,6 +106,6 @@ npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新�
 | dist/evidence.js | 保存实验与几何证据绘图 |
 | scripts/serve.mjs | 仅监听本机的静态和媒体服务器 |
 
-运行 npm test。12 项测试含对白推进、分数上界、覆盖率、真实数据、连续公路、相机初始时刻、照片视角、音效生命周期、真实角色骨骼和 HTTP 媒体读取。HTTP 测试会短暂使用随机本机端口。
+运行 npm test。18 项测试含六张候选与视角、按钮追逐及输入清理、对白推进、分数上界、覆盖率、真实数据、连续公路、相机初始时刻、照片视角、音效生命周期、真实角色骨骼和 HTTP 媒体读取。HTTP 测试会短暂使用随机本机端口。
 
-Three.js 固定 0.180.0，MIT 许可见 dist/vendor/LICENSE.three。更新依赖时运行 npm install 再执行 npm run vendor。完整试玩记录见 [VALIDATION.md](VALIDATION.md)；后续想法仅记录在 [ROADMAP.md](ROADMAP.md)，当前版本未实施。
+Three.js 固定 0.180.0，MIT 许可见 dist/vendor/LICENSE.three。更新依赖时运行 npm install 再执行 npm run vendor。完整试玩记录见 [VALIDATION.md](VALIDATION.md)；已完成项与后续规划见 [ROADMAP.md](ROADMAP.md)。可视化镜头编辑器仍未实施。

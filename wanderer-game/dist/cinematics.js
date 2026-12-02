@@ -16,3 +16,10 @@ export function menuShot(time){time=Math.max(0,Number.isFinite(time)?time:0);con
 
 // Expand the full canvas frustum so the inset photograph has its requested FOV.
 export function frameFov(fov,frameHeight,viewportHeight){return 2*Math.atan(Math.tan(fov*Math.PI/360)*viewportHeight/frameHeight)*180/Math.PI;}
+
+export const DRIVE_SHOTS=['SIDE TRACK','LOW FRONT','STREET CORNER','HIGH PURSUIT','SLOW PULLBACK'];
+export function drivingShot(index,distance,origin,progress,heading=0,reduced=false){
+  const p=reduced?.5:Math.max(0,Math.min(1,progress)),forward=heading?1:-1,z=-distance;
+  const positions=[[9,2.8,z+forward*1.5],[-5,1.7,z+forward*13],[9.5,3.5,-origin+forward*24],[0,15,z-forward*8],[7,5+p*3,z-forward*(14+p*12)]];
+  return {name:DRIVE_SHOTS[index%5],position:positions[index%5],target:[2,1.3,z+forward*2],fov:index%5===1?46:43};
+}

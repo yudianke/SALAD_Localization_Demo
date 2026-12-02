@@ -1,4 +1,6 @@
-import {RoadWorld,PLACES} from './world.js';
+import {RoadWorld,PLACES,MEMORIES} from './world.js';
+import {openRetrieval} from './retrieval.js';
+import {openTeaching} from './teaching.js';
 import {Soundscape} from './audio.js';
 import {lines,roles,DialogueCursor,adaptiveDecision} from './story.js';
 import {openLab,drawPairs,loadImage,escapeHTML} from './evidence.js';
@@ -6,13 +8,14 @@ import {openLab,drawPairs,loadImage,escapeHTML} from './evidence.js';
 const $=s=>document.querySelector(s),ui=$('#ui'),dialogue=$('#dialogue'),modal=$('#modal'),modalBody=$('#modal-body');
 const world=new RoadWorld($('#world')),sound=new Soundscape();
 window.gameReady=true;
-let stage='menu',cursor=null,sayResolve=null,typingTimer=null,runId=0,photos=[],playerPhotos=[],nightPhoto=null,collected=0,choice=null,paused=false,toastTimer,chapterTimer,dialogueClick=null,assetsLoaded=false;
+let stage='menu',cursor=null,sayResolve=null,typingTimer=null,runId=0,photos=[],playerPhotos=[],nightPhoto=null,collected=0,choice=null,paused=false,toastTimer,chapterTimer,dialogueClick=null,assetsLoaded=false,activity=null;
+function setActivity(next){activity?.dispose();activity=next;}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stageSet=s=>{stage=s;document.body.dataset.stage=s;};
 const toast=text=>{clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').classList.add('show');toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3000);};
 sound.onError=toast;
 function hideAlert(){sound.stopEffect();$('#alert-mark').hidden=true;document.body.dataset.cue='quiet';}
-world.onFrame=()=>{const mark=$('#alert-mark');if(!mark.hidden){const p=world.ryanScreenPoint();mark.style.left=p.x+'px';mark.style.top=p.y+'px';mark.style.visibility=p.visible?'visible':'hidden';}$('#camera-caption').textContent=stage==='menu'?`CINEMATIC / ${world.shotName||'NIGHT DRIVE'}`:'';const view=$('#photo-view');world.photoFrame=view?.getBoundingClientRect();const zoom=$('#photo-zoom');if(zoom&&document.activeElement!==zoom)zoom.value=world.photoAim.fov;};
+world.onFrame=()=>{activity?.update();const mark=$('#alert-mark');if(!mark.hidden){const p=world.ryanScreenPoint();mark.style.left=p.x+'px';mark.style.top=p.y+'px';mark.style.visibility=p.visible?'visible':'hidden';}$('#camera-caption').textContent=['menu','carefree'].includes(stage)?`CINEMATIC / ${world.shotName||'NIGHT DRIVE'}`:'';const view=$('#photo-view');world.photoFrame=view?.getBoundingClientRect();const zoom=$('#photo-zoom');if(zoom&&document.activeElement!==zoom)zoom.value=world.photoAim.fov;};
 function chapter(kicker,title){clearTimeout(chapterTimer);$('#chapter').innerHTML=`${kicker}<strong>${title}</strong>`;$('#chapter').classList.add('show');chapterTimer=setTimeout(()=>$('#chapter').classList.remove('show'),2800);}
 function setSoundUI(){$('#sound').textContent=sound.enabled?'声音 ON':'声音 OFF';$('#sound').setAttribute('aria-label',sound.enabled?'关闭声音':'打开声音');}
 async function toggleSound(){if(sound.enabled)sound.mute();else try{await sound.enable();}catch{toast('浏览器未能开启声音；可以静音继续游戏。');}setSoundUI();}
@@ -23,8 +26,8 @@ async function cut(fn){$('#transition').classList.add('dark');await sleep(650);f
 function hud(title,subtitle){ui.innerHTML=`<div class="scene-hud"><div class="eyebrow">${world.night?'AFTER HOURS / 23:47':'A VERY GOOD DAY / 10:24'}</div><h2>${title}</h2><p>${subtitle}</p></div>`;}
 function album(){return `<div class="album">${playerPhotos.slice(0,collected).map((p,i)=>`<div class="album-card"><img src="${p}" alt="你拍下的${PLACES[i].name}"><span>${String(i+1).padStart(2,'0')} / YOUR MEMORY</span></div>`).join('')}</div>`;}
 function paintDialogue(){if(!cursor?.current)return;const [who,en,zh]=cursor.current;$('#speaker').textContent=who;$('#speaker-role').textContent=roles[who];$('#dialogue-en').textContent=en.slice(0,cursor.visible);$('#dialogue-zh').textContent=zh;$('#line-count').textContent=`${String(cursor.index+1).padStart(2,'0')} / ${String(cursor.items.length).padStart(2,'0')}`;$('#dialogue-hint').innerHTML=cursor.complete?'点击或空格继续 <b>◆</b>':'点击显示全部';}
-function say(items,{onFirstClick=null,focus=null,cutCamera=false,shot=null}={}){
-  dialogueClick=onFirstClick;dialogue.hidden=false;cursor=new DialogueCursor(items);world.directDialogue(focus||items[0][0],{force:cutCamera,index:shot});if(reduced)cursor.tick(1000);paintDialogue();clearInterval(typingTimer);
+function say(items,{onFirstClick=null,focus=null,cutCamera=false,shot=null,preserveCamera=false}={}){
+  dialogueClick=onFirstClick;dialogue.hidden=false;cursor=new DialogueCursor(items);if(!preserveCamera)world.directDialogue(focus||items[0][0],{force:cutCamera,index:shot});if(reduced)cursor.tick(1000);paintDialogue();clearInterval(typingTimer);
   typingTimer=setInterval(()=>{if(!paused&&cursor&&!cursor.complete){cursor.tick();paintDialogue();}},25);
   return new Promise(resolve=>{sayResolve=resolve;});
 }
@@ -32,10 +35,10 @@ function advance(){if(paused||!cursor||dialogue.hidden)return;const click=dialog
 dialogue.onclick=advance;
 
 function showMenu(){
-  runId++;sayResolve?.();sayResolve=null;cursor=null;dialogueClick=null;hideAlert();clearInterval(typingTimer);dialogue.hidden=true;choice=null;paused=false;world.paused=false;world.menu();sound.reset();stageSet('menu');$('#pause').hidden=true;$('#chapter').classList.remove('show');$('#transition').classList.remove('dark');
-  ui.innerHTML=`<section class="menu"><div class="eyebrow">A WRONG TURN. A BETTER QUESTION.</div><h1>Wanderer<span>Lost Street</span></h1><p class="powered">Powered by DINOv2 SALAD</p><div class="menu-actions"><button class="primary" id="start-game">开始游戏 <small>START ENGINE</small></button><button class="secondary" id="exit-game">退出 <small>LEAVE THE ROAD</small></button></div><div class="film-label">ONE CAR. THREE MEMORIES.<br>A LONG WAY HOME.</div><div class="menu-foot"><span>TEAM 12 <em> / </em> CREATIVE–2 <em> / </em> DIRECTOR’S CUT 02</span><span>点击开启声音 · 约 5–7 分钟<br>LOW-POLY ROAD STORY</span></div></section>`;
+  setActivity(null);$('#intro-title').classList.remove('visible');$('#transition').classList.remove('slow');document.body.dataset.intro='';runId++;sayResolve?.();sayResolve=null;cursor=null;dialogueClick=null;hideAlert();clearInterval(typingTimer);dialogue.hidden=true;choice=null;paused=false;world.paused=false;world.menu();sound.reset();stageSet('menu');$('#pause').hidden=true;$('#chapter').classList.remove('show');$('#transition').classList.remove('dark');
+  ui.innerHTML=`<section class="menu"><div class="eyebrow">A WRONG TURN. A BETTER QUESTION.</div><h1>Wanderer<span>Lost Street</span></h1><p class="powered">Powered by DINOv2 SALAD</p><div class="menu-actions"><button class="primary" id="start-game">开始游戏 <small>START ENGINE</small></button><button class="secondary" id="exit-game">退出 <small>LEAVE THE ROAD</small></button></div><div class="film-label">ONE CAR. TOO MANY MEMORIES.<br>A LONG WAY HOME.</div><div class="menu-foot"><span>TEAM 12 <em> / </em> CREATIVE–2 <em> / </em> DIRECTOR’S CUT 03</span><span>点击开启声音 · 约 7–9 分钟<br>LOW-POLY ROAD STORY</span></div></section>`;
   $('#start-game').disabled=!assetsLoaded;if(!assetsLoaded)$('#start-game').textContent='正在载入角色…';
-  $('#start-game').onclick=()=>{if(!sound.enabled)sound.enable().then(setSoundUI).catch(()=>{});startStory();};
+  $('#start-game').onclick=()=>{$('#start-game').disabled=true;if(!sound.enabled)sound.enable().then(setSoundUI).catch(()=>{});startStory();};
   $('#exit-game').onclick=()=>{world.paused=true;sound.setScene('ending');stageSet('exit');ui.innerHTML='<section class="exit-screen"><h2>DRIVE SAFE.</h2><p>旅程已暂停。可以关闭此标签页，或再上一次路。</p><button class="secondary" id="return-menu">返回主菜单</button></section>';$('#return-menu').onclick=showMenu;};
 }
 
@@ -54,17 +57,8 @@ async function takePhoto(index){
 }
 
 function retrieval(method){
-  stageSet(method);dialogue.hidden=true;let selected=null,revealed=method==='salad';const order=method==='netvlad'?[2,1,0]:[1,0,2];
-  const render=()=>{
-    ui.innerHTML=`<section class="console"><div class="console-head"><div><div class="eyebrow">${method==='netvlad'?'NETVLAD / CLASSIC EDITION':'DINOv2-SALAD / A DIFFERENT MEMORY'}</div><h2>${method==='netvlad'?'你觉得，我们在哪？':'同一个地点，不同的外观。'}</h2><p>${method==='netvlad'?'先凭直觉选择一张白天照片，再查看导航的判断。':'SALAD 的剧情候选已重新排序。选择你认为正确的地点。'}</p></div><span class="chip">教学模拟 · 非模型实测</span></div><div class="retrieval-grid"><div class="retrieval-query"><div class="mini-title">WHAT WE SEE / 现在</div><img class="query-photo" src="${nightPhoto}" alt="水塔的夜间视图"><p class="photo-caption">QUERY · 夜间视角 / 标准教学视图</p></div><div class="candidates">${order.map((p,i)=>`<button class="candidate ${selected===p?'selected':''}" data-place="${p}"><img src="${photos[p]}" alt="${PLACES[p].name}"><span class="rank">${revealed?'RANK '+(i+1):'MEMORY '+(p+1)}</span><strong>${PLACES[p].name}</strong><div class="score">${revealed?'示意分数 '+(method==='netvlad'?[.72,.68,.42][i]:[.89,.56,.38][i]).toFixed(2):'白天留下的记忆'}</div></button>`).join('')}</div></div><div class="console-footer"><p id="selection-note">${revealed&&method==='netvlad'?'NetVLAD 在这个教学案例中把加油站排在首位。即使玩家认对，Ryan 也决定先相信导航。':selected!==null?'已选择：'+PLACES[selected].name:'点击一张照片。相似的轮廓，也可能来自不同的地方。'}</p><button class="primary" id="confirm-choice" ${selected===null?'disabled':''}>${method==='netvlad'?(revealed?'跟随 NetVLAD':'查看导航判断'):'检查这个地点'}</button></div></section>`;
-    ui.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.place);sound.click();render();});
-    $('#confirm-choice').onclick=()=>{
-      if(method==='netvlad'&&!revealed){revealed=true;sound.click();render();return;}
-      if(method==='salad'&&selected!==1){toast('再看看水塔的支架与顶部轮廓。相似度是线索，不是答案。');return;}
-      sound.click();ui.innerHTML='';done();
-    };
-  };
-  let done;const promise=new Promise(resolve=>done=resolve);render();return promise;
+  stageSet(method);dialogue.hidden=true;
+  return openRetrieval({method,ui,photos,query:nightPhoto,sound,toast,clock:()=>world.elapsed,reduced,sleep,setActivity});
 }
 
 function storyGeometry(){
@@ -92,26 +86,34 @@ function budgetLesson(){
 
 async function startStory(){
   const id=++runId;const act=async p=>{await p;if(id!==runId)throw new Error('cancelled');};
-  $('#pause').hidden=false;collected=0;playerPhotos=[];world.start();sound.setScene('story');sound.playEffect('ignition');stageSet('departure');ui.innerHTML='';
+  $('#pause').hidden=true;collected=0;playerPhotos=[];stageSet('opening');sound.setScene('story');
   try{
-    await act(cut(()=>{world.start();hud('离家出走？只是兜个风。','收集沿途的三个地标。');}));
-    photos=PLACES.map((_,i)=>world.snapshot(i,false));nightPhoto=world.snapshot(1,true);
-    chapter('CHAPTER 01 / DAYLIGHT','A VERY GOOD DAY');await act(sleep(1800));await act(say(lines.departure));
+    document.body.dataset.intro='fading-out';$('#transition').classList.add('slow','dark');await act(sleep(1400));
+    ui.innerHTML='';world.start();world.arrive(0);
+    photos=MEMORIES.map((_,i)=>world.snapshot(i,false));nightPhoto=world.snapshot(1,true);
+    document.body.dataset.intro='title';$('#intro-title').classList.add('visible');await act(sleep(1900));
+    document.body.dataset.intro='revealing';sound.playEffect('ignition');$('#transition').classList.remove('dark');await act(sleep(1500));
+    $('#intro-title').classList.remove('visible');await act(sleep(650));$('#transition').classList.remove('slow');document.body.dataset.intro='done';
+    stageSet('departure');$('#pause').hidden=false;hud('离家出走？只是兜个风。','收集沿途的三个地标。');await act(say(lines.departure));
     for(let i=0;i<3;i++){
       stageSet(PLACES[i].id);const destination=-PLACES[i].z-8;
-      await act(cut(()=>{world.arrive(destination-14);hud(PLACES[i].name,`${i+1} / 3 · 让今天留下点记忆。`);}));
+      await act(cut(()=>{world.arrive(destination-30);hud(PLACES[i].name,`${i+1} / 3 · 让今天留下点记忆。`);}));
       await act(world.driveTo(destination));await act(say(lines[PLACES[i].id]));await act(takePhoto(i));await act(sleep(750));
     }
-    stageSet('lost');await act(cut(()=>{sound.stopEffect();world.setNight(true);world.arrive(127);hud('同一座城，另一副面孔。','三张照片。一辆迷路的车。');}));sound.setScene('lost');chapter('CHAPTER 02 / AFTER HOURS','I\'M LOST.');await act(sleep(2000));await act(say(lines.lost));
-    await act(retrieval('netvlad'));await act(cut(()=>{world.distance=196;world.stop();hud('导航终点：最后一站加油站','这显然不是家。');}));await act(say(lines.wrong));
-    stageSet('arrival');await act(cut(()=>{sound.setScene('encounter');world.showTachyon();ui.innerHTML='<div class="portrait-tag">UNEXPECTED ENCOUNTER<strong>AGNES TACHYON</strong>RESEARCHER / PROBABLY</div>';}));
-    document.body.dataset.cue='laugh';await act(Promise.all([sound.playEffect('laugh'),say(lines.laugh,{focus:'TACHYON'})]));
-    document.body.dataset.cue='first-line-silence';await act(say(lines.encounterFirst));
+    stageSet('carefree');ui.innerHTML='<div class="film-caption"><span>NOT A WORRY IN THE WORLD.</span><p>在这之后，他又拍了很多照片。<br>更多街角，更多水塔。一个也没记住怎么回去。</p></div>';
+    await act(world.driveAway());await act(sleep(800));
+    stageSet('lost');await act(cut(()=>{sound.stopEffect();world.setNight(true);world.arrive(127);hud('同一座城，另一副面孔。','一整天的照片。一辆迷路的车。');}));sound.setScene('lost');chapter('CHAPTER 02 / AFTER HOURS','I\'M LOST.');await act(sleep(2000));await act(say(lines.lost));
+    await act(retrieval('netvlad'));await act(cut(()=>{world.arrive(312);hud('导航终点：底片 17 的水塔','水塔很像，旁边的小建筑却不一样。');}));await act(say(lines.wrong));
+    stageSet('arrival');sound.setScene('encounter');world.showTachyon(false);ui.innerHTML='';
+    document.body.dataset.cue='laugh';await act(Promise.all([sound.playEffect('laugh'),say(lines.laugh,{focus:'RYAN',cutCamera:true,shot:1})]));
+    world.revealTachyon();ui.innerHTML='<div class="portrait-tag">UNEXPECTED ENCOUNTER<strong>AGNES TACHYON</strong>RESEARCHER / PROBABLY</div>';
+    document.body.dataset.cue='first-line-silence';await act(say(lines.encounterFirst,{preserveCamera:true}));
     $('#alert-mark').hidden=false;document.body.dataset.cue='alert';sound.playEffect('alert',{loop:true});
     await act(say(lines.reaction,{onFirstClick:hideAlert,cutCamera:true,shot:1}));hideAlert();await act(say(lines.arrival));
+    stageSet('teaching');await act(cut(()=>{ui.innerHTML='';world.beginLesson(0);}));await act(openTeaching({world,ui,setActivity,sound}));
     await act(retrieval('salad'));world.showTachyon();await act(say(lines.verify));await act(geometryLesson());
     world.showTachyon();stageSet('avgr');await act(say(lines.avgr));await act(budgetLesson());
-    stageSet('home');await act(cut(()=>{world.tachyon.visible=false;world.distance=130;world.stop();hud('RETURN ROUTE / 归途','水塔 → 甜甜圈店 → 家 · 沿预设路线行驶');}));
+    stageSet('home');await act(cut(()=>{world.tachyon.visible=false;world.arrive(130);hud('RETURN ROUTE / 归途','水塔 → 甜甜圈店 → 家 · 沿预设路线行驶');}));
     await act(cut(()=>{world.arrive(76);hud('MOON DONUTS / 熟悉的街角','沿白天记录的路线回家。');}));await act(world.driveTo(64));toast('认出熟悉的甜甜圈店。');await act(sleep(900));await act(cut(()=>{world.arrive(18);hud('HOME / 终于到家','还是那扇熟悉的门。');}));await act(world.driveTo(4));world.showTachyon();await act(say(lines.home));
     await act(cut(()=>{world.showTachyon(false);ui.innerHTML='';}));stageSet('vanish');await act(sleep(900));await act(say(lines.vanish));showEnding();
   }catch(e){if(e.message!=='cancelled'){console.error(e);toast('场景加载出现问题，可按 ESC 返回主菜单重试。');}}
@@ -119,7 +121,7 @@ async function startStory(){
 
 function showEnding(){
   stageSet('ending');world.stop();sound.setScene('ending');dialogue.hidden=true;
-  ui.innerHTML=`<section class="ending"><div class="eyebrow">A SMALL EXPERIMENT IN FINDING YOUR WAY</div><h1>HOME, AT LAST.</h1><p>先找候选，再查证据，最后决定是否相信。<br>看起来像，不代表就是同一个地方。</p><div class="end-summary"><div><strong>03</strong><span>留下的记忆</span></div><div><strong>01</strong><span>错误的转弯</span></div><div><strong>??</strong><span>神秘女士的位置</span></div></div><div class="ending-actions"><button class="primary" id="open-lab">查看真实实验</button><button class="secondary" id="replay">再开一次</button><button class="secondary" id="credits">素材与制作说明</button></div><p class="footnote">本片为地点识别教学模拟。剧情候选与匹配线不是实时模型输出。<br>真实实验照片、结果和几何证据在「实验终端」中独立展示。</p></section>`;
+  ui.innerHTML=`<section class="ending"><div class="eyebrow">A SMALL EXPERIMENT IN FINDING YOUR WAY</div><h1>HOME, AT LAST.</h1><p>先找候选，再查证据，最后决定是否相信。<br>看起来像，不代表就是同一个地方。</p><div class="end-summary"><div><strong>03 +</strong><span>一整天的记忆</span></div><div><strong>01</strong><span>错误的转弯</span></div><div><strong>??</strong><span>神秘女士的位置</span></div></div><div class="ending-actions"><button class="primary" id="open-lab">查看真实实验</button><button class="secondary" id="replay">再开一次</button><button class="secondary" id="credits">素材与制作说明</button></div><p class="footnote">本片为地点识别教学模拟。剧情候选与匹配线不是实时模型输出。<br>真实实验照片、结果和几何证据在「实验终端」中独立展示。</p></section>`;
   $('#open-lab').onclick=showLab;$('#replay').onclick=showMenu;$('#credits').onclick=showAssets;
 }
 
@@ -127,7 +129,7 @@ function pauseWorld(){paused=true;world.paused=true;world.clearPhotoInput();soun
 function resumeWorld(){paused=false;world.paused=false;sound.setPaused(false);if(modal.open)modal.close();}
 function showLab(){pauseWorld();openLab(modal,modalBody,resumeWorld);}
 function showPause(){
-  if(stage==='menu'||stage==='exit')return;pauseWorld();modalBody.innerHTML=`<div class="modal-head"><div><div class="eyebrow">ENGINE IDLING</div><h2>休息一下，再上路。</h2></div><button class="modal-close">继续</button></div><p class="modal-copy">点击或空格：补全 / 推进对白。拍照时也可按空格。ESC：暂停。<br>已自动载入 Ryan Car、Agnes Tachyon 与你提供的音乐音效。拍照时拖动或使用方向键调整镜头，滚轮 / ± 缩放，R 重置。</p><div class="ending-actions" style="justify-content:flex-start"><button class="primary" id="resume">继续旅程</button><button class="secondary" id="pause-lab">真实实验</button><button class="secondary" id="pause-assets">模型 / 音乐</button><button class="secondary" id="restart">返回主菜单</button></div>`;
+  if(['menu','exit','opening'].includes(stage))return;pauseWorld();modalBody.innerHTML=`<div class="modal-head"><div><div class="eyebrow">ENGINE IDLING</div><h2>休息一下，再上路。</h2></div><button class="modal-close">继续</button></div><p class="modal-copy">点击或空格：补全 / 推进对白。拍照时也可按空格。ESC：暂停。<br>已自动载入 Ryan Car、Agnes Tachyon 与你提供的音乐音效。拍照时拖动或使用方向键调整镜头，滚轮 / ± 缩放，R 重置。</p><div class="ending-actions" style="justify-content:flex-start"><button class="primary" id="resume">继续旅程</button><button class="secondary" id="pause-lab">真实实验</button><button class="secondary" id="pause-assets">模型 / 音乐</button><button class="secondary" id="restart">返回主菜单</button></div>`;
   modal.showModal();modalBody.querySelector('.modal-close').onclick=resumeWorld;$('#resume').onclick=resumeWorld;$('#restart').onclick=()=>{resumeWorld();showMenu();};$('#pause-lab').onclick=()=>{modal.close();showLab();};$('#pause-assets').onclick=()=>{modal.close();showAssets();};
 }
 function showAssets(){

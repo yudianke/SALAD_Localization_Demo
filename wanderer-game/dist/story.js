@@ -10,7 +10,7 @@ export const lines={
   tower:[['RYAN','Water tower. Definitely unforgettable.','水塔。绝对不可能忘。']],
   gas:[['RYAN','Last Stop. A reassuring name.','“最后一站”。这名字让人很安心。'],['RYAN',"I'll be home before dark.",'天黑之前，我肯定能到家。']],
   lost:[['RYAN',"I'm lost.",'我迷路了。'],['RYAN','Same city. Completely different face.','还是这座城，但夜里完全变了样。'],['RYAN','Good thing I brought NetVLAD.','幸好我还有可靠的 NetVLAD。'],['RYAN','Old. Reliable.','老旧，但耐用。'],['RYAN','Probably.','……大概吧。']],
-  wrong:[['RYAN','That is not my house.','这不是我家。'],['RYAN','Why does my house sell gasoline?','我家什么时候开始卖汽油了？'],['SYSTEM','Similar appearance does not prove the same place.','剧情示例：外观相似，让错误地点排到了前面。']],
+  wrong:[['RYAN',"Oh, I shouldn't have trusted it so much.",'噢，我不该这么相信它。'],['RYAN','Same water tower. Wrong neighbourhood.','差不多的水塔。完全不对的街区。'],['SYSTEM','Similar appearance does not prove the same place.','剧情示例：相似水塔旁是黄色售货亭，而不是刚才的红砖修理铺。']],
   laugh:[['SYSTEM','A laugh in the dark…','黑暗中传来一阵笑声……']],
   encounterFirst:[['TACHYON','You trusted the nearest neighbour.','你相信了最近邻。']],
   reaction:[['RYAN','Were you standing there the whole time?!','你一直站在那里吗？！']],
@@ -21,7 +21,7 @@ export const lines={
   vanish:[['RYAN','Weird lady.','奇怪的女人。'],['SYSTEM','LOCALIZATION SUCCESSFUL.','地点识别成功。'],['SYSTEM','LADY LOCALIZATION FAILED.','神秘女士定位失败。']]
 };
 export const roles={RYAN:'DRIVER · LITERALLY LOST',TACHYON:'AGNES TACHYON · UNEXPECTED RESEARCHER',SYSTEM:'ONBOARD SYSTEM'};
-export const route=['departure','diner','tower','gas','lost','netvlad','wrong','arrival','salad','verify','geometry','avgr','budget','home','vanish','ending'];
+export const route=['opening','departure','diner','tower','gas','carefree','lost','netvlad','wrong','arrival','teaching','salad','verify','geometry','avgr','budget','home','vanish','ending'];
 export class DialogueCursor {
   constructor(items){this.items=items;this.index=0;this.visible=0;}
   get current(){return this.items[this.index];}
