@@ -20,7 +20,7 @@ node scripts/serve.mjs
 
 npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新服务器脚本后应重启服务，再刷新页面。
 
-GitHub Pages 的首次开通、自动发布与更新步骤见 [DEPLOYMENT.md](DEPLOYMENT.md)。部署工作流仅发布 `dist`，游戏在访客浏览器中运行。
+GitHub Pages 的首次开通、自动发布与更新步骤见 [DEPLOYMENT.md](DEPLOYMENT.md)。部署工作流将 `dist` 打包为带统一脚本版本的 `.release` 再发布，游戏在访客浏览器中运行。已打开的旧游戏需重新打开新入口才能运行新代码。
 
 ## 项目网站与游戏
 

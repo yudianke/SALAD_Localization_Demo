@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build-release.mjs",
+    "preview": "node scripts/serve.mjs .release",
     "vendor": "node scripts/vendor.mjs"
   },
   "dependencies": { "three": "0.180.0" }

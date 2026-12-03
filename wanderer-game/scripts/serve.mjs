@@ -2,9 +2,9 @@ import http from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-const root=fileURLToPath(new URL('../dist/',import.meta.url));
+const defaultRoot=fileURLToPath(new URL('../dist/',import.meta.url));
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.glb':'model/gltf-binary','.mp3':'audio/mpeg','.m4a':'audio/mp4','.aac':'audio/aac'};
-export function createGameServer(){return http.createServer(async(req,res)=>{
+export function createGameServer({root=defaultRoot}={}){return http.createServer(async(req,res)=>{
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{'Allow':'GET, HEAD'}).end();return;}
   try{const url=new URL(req.url,'http://localhost');const relative=decodeURIComponent(url.pathname).replace(/^\/+/, '');let path=resolve(root,relative||'index.html');if(path!==resolve(root)&&!path.startsWith(resolve(root)+sep)){res.writeHead(403).end();return;}
     if((await stat(path)).isDirectory())path=resolve(path,'index.html');const data=await readFile(path);
@@ -21,5 +21,5 @@ export function createGameServer(){return http.createServer(async(req,res)=>{
   }catch{res.writeHead(404,{'Content-Type':'text/plain'}).end('Not found');}
 });}
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const port=Number(process.env.PORT||4173);createGameServer().listen(port,'127.0.0.1',()=>console.log(`Wanderer Lost Street: http://127.0.0.1:${port}`));
+  const port=Number(process.env.PORT||4173);createGameServer({root:process.argv[2]?resolve(process.argv[2]):defaultRoot}).listen(port,'127.0.0.1',()=>console.log(`Wanderer Lost Street: http://127.0.0.1:${port}`));
 }

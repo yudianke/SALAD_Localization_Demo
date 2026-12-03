@@ -36,11 +36,13 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Run game tests
         run: npm test
+      - name: Version all game modules for release
+        run: npm run build
       - name: Upload the standalone game
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: wanderer-game/dist
+          path: wanderer-game/.release
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

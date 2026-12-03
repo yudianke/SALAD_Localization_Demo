@@ -1,3 +1,15 @@
+# 线上英文复核与发布缓存隔离
+
+日期：2026-12-02。
+
+- 用户报告线上第二章、追逐归位提示和教学总标题仍为旧版。逐项对比 GitHub Pages 的 index/main/i18n/decision/teaching/retrieval 文件，内容与已部署提交 5d9f16b 一致；响应头 Cache-Control 为 max-age=600。截图符合旧页面，但无法仅凭截图确定是浏览器缓存还是一直未重新打开的标签页。
+- 直接在公开 GitHub Pages 英文版从菜单推进到教学阶段：第二章显示 “Can we still recognise the same street after dark?”；追逐归位显示 “Just kidding, but are you really gonna trust yourself?”；教学总标题显示 “Scenes that challenge NetVLAD”。另确认选择标题、当前景象标签、绿色边框和 Ryan 文案。
+- 新发布步骤使用统一内容版本覆盖全部 19 个 JavaScript 模块（含相对依赖和 Three.js 别名）及 CSS，保持本地开发源文件和媒体不变。新入口可带 ?v=<版本号> 请求新 HTML；已打开的旧页面不会热替换。
+- npm test：34/34 通过。新增构建测试覆盖完整依赖映射、翻译叶节点变更使全图版本更新、构建可重复、二进制不变和输出目录保护。
+- 对生成的发布包做本地浏览器验证：meta / 入口 / import map 的版本一致，模型全部载入；默认英文、切换中文、开场和单语对白正常，控制台无 error 或 warn。
+
+---
+
 # 选择布局与剧情文案微调验证
 
 日期：2026-12-02。英文 / 中文模式同步更新。
