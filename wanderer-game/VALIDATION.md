@@ -1,3 +1,18 @@
+# 本地网站与在线游戏整合验证
+
+日期：2026-12-02。
+
+- `app.py` 整合原网站全部页面与 Localization Challenge；旧入口使用兼容包装，不再维护重复网站代码。
+- 网站 AppTest 覆盖首页游戏 URL、挑战答题/三项证据/下一题、Development/Test/Recorded live results、原有页面和兼容入口；2 项通过。
+- 浏览器验证网站首页链接实际打开 GitHub Pages 游戏；挑战显示 25 题，可选择并查看答案、对应点和下一题；Results 可切换 Test 和 Recorded live benchmark。
+- 游戏从开始完整推进至 HOME, AT LAST；结尾新增网站说明弹窗，启动命令反斜杠显示正确；打开本地网站实际抵达 8501 的完整网站首页。
+- 结尾原有「查看真实实验」仍显示保存照片、匹配证据和六系统指标；游戏控制台无 error。
+- `Start-Website.ps1 -Check` 通过；已占用 8501 时明确退出且不关闭旧服务；`-Port 8503 -NoBrowser` 启动并通过 HTTP 就绪检查。默认浏览器调用另由 launcher 单元测试覆盖。
+- 游戏 npm test：24 项通过。初次沙盒内 Python 测试/本机服务受运行环境限制，正常本机权限下验证成功。
+- 本次没有重新运行 GPU 推理或导入新地图；原功能入口由 AppTest 验证，原算法与数据未改动。
+
+---
+
 # Final Decision 与新手介绍更新验证
 
 日期：2026-12-02。范围为本轮修改的开场、拍照、NetVLAD 介绍和最终选择；此前完整主线记录保留在下方。

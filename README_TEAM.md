@@ -1,5 +1,13 @@
 # Creative-2 team handover
 
+## Website and game entry points
+
+- Public game: https://yudianke.github.io/SALAD_Localization_Demo/
+- Full local website: run `./Start-Website.ps1` from the repository root; opens http://127.0.0.1:8501/.
+- `app.py` now includes the Localization Challenge and all original pages. `app_with_challenge.py` forwards to it for compatibility; edit `app.py` only.
+- The website About page links to the game; the game ending explains local setup and links to the running website.
+- The game works without Python. Challenge / saved results require the local Python environment but no live GPU inference. Real-time localization / map indexing require the prepared CUDA environment and model/index caches below.
+
 ## What we built
 
 The demo localizes a street-level query by finding a reference image along a known route. It compares two global descriptors, tests whether local geometry improves the match, and measures how much verification work AVGR can skip. Course connections include nearest-neighbor search, feature matching, robust estimation, epipolar geometry, and evaluation on held-out data.

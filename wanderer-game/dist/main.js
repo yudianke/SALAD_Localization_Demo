@@ -1,3 +1,4 @@
+import {websiteGuide} from './website-guide.js';
 import {RoadWorld,PLACES,MEMORIES} from './world.js';
 import {openRetrieval} from './retrieval.js';
 import {openTeaching} from './teaching.js';
@@ -127,8 +128,12 @@ async function startStory(){
 
 function showEnding(){
   stageSet('ending');world.stop();sound.setScene('ending');dialogue.hidden=true;
-  ui.innerHTML=`<section class="ending"><div class="eyebrow">A SMALL EXPERIMENT IN FINDING YOUR WAY</div><h1>HOME, AT LAST.</h1><p>先找候选，再查证据，最后决定是否相信。<br>看起来像，不代表就是同一个地方。</p><div class="end-summary"><div><strong>03 +</strong><span>一整天的记忆</span></div><div><strong>01</strong><span>错误的转弯</span></div><div><strong>??</strong><span>神秘女士的位置</span></div></div><div class="ending-actions"><button class="primary" id="open-lab">查看真实实验</button><button class="secondary" id="replay">再开一次</button><button class="secondary" id="credits">素材与制作说明</button></div><p class="footnote">本片为地点识别教学模拟。剧情候选与匹配线不是实时模型输出。<br>真实实验照片、结果和几何证据在「实验终端」中独立展示。</p></section>`;
-  $('#open-lab').onclick=showLab;$('#replay').onclick=showMenu;$('#credits').onclick=showAssets;
+  ui.innerHTML=`<section class="ending"><div class="eyebrow">A SMALL EXPERIMENT IN FINDING YOUR WAY</div><h1>HOME, AT LAST.</h1><p>先找候选，再查证据，最后决定是否相信。<br>看起来像，不代表就是同一个地方。</p><div class="end-summary"><div><strong>03 +</strong><span>一整天的记忆</span></div><div><strong>01</strong><span>错误的转弯</span></div><div><strong>??</strong><span>神秘女士的位置</span></div></div><div class="ending-actions"><button class="primary" id="open-website">体验完整实验网站</button><button class="secondary" id="open-lab">查看真实实验</button><button class="secondary" id="replay">再开一次</button><button class="secondary" id="credits">素材与制作说明</button></div><p class="footnote">本片为地点识别教学模拟。剧情候选与匹配线不是实时模型输出。<br>真实实验照片、结果和几何证据在「实验终端」中独立展示。</p></section>`;
+  $('#open-website').onclick=showWebsiteGuide;$('#open-lab').onclick=showLab;$('#replay').onclick=showMenu;$('#credits').onclick=showAssets;
+}
+
+function showWebsiteGuide(){
+  pauseWorld();modalBody.innerHTML=websiteGuide();modal.showModal();modalBody.querySelector('.modal-close').onclick=resumeWorld;
 }
 
 function pauseWorld(){paused=true;world.paused=true;world.clearPhotoInput();sound.setPaused(true);}

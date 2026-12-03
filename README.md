@@ -1,46 +1,62 @@
 # Robust Visual Localization
 
-## Wanderer Lost Street · Interactive game
+## Quick start
 
-The standalone Three.js road story lives in [`wanderer-game/`](wanderer-game/README.md). It includes the low-poly driving scenes, bilingual story, DINOv2-SALAD / NetVLAD teaching simulation, and saved experiment viewer. It runs independently of the Streamlit application below.
+There are two complementary experiences:
 
-See the [GitHub Pages deployment guide](wanderer-game/DEPLOYMENT.md) to publish the game and update it automatically after pushing to `main`.
+- **[Play Wanderer Lost Street online](https://yudianke.github.io/SALAD_Localization_Demo/)** — the standalone 3D teaching story, with saved experiment snapshots. No installation or GPU is needed.
+- **Run the complete project website locally** — `app.py` includes all original pages and the Localization Challenge. The About page links to the online game. The game's ending includes local setup instructions and a button to open your running website.
 
-## Run the website locally on Windows
+GitHub Pages hosts the game, not the Python website. The complete website runs on your computer; `127.0.0.1` is not a shareable public website address.
 
-This Streamlit demo runs on the computer that starts it. `127.0.0.1:8501` is a loopback address, so a teammate opening that address reaches their own computer. GitHub hosts the source and saved results.
+### First-time setup (Windows)
 
-1. Sign in with a GitHub account that has access to this private repository. Clone it in PowerShell with Git installed:
-
-   ```powershell
-   git clone https://github.com/yudianke/SALAD_Localization_Demo.git
-   cd SALAD_Localization_Demo
-   ```
-
-2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed. From the repository folder, set up Python 3.12 and start the server:
-
-   ```powershell
-   uv python install 3.12
-   uv sync --locked --python 3.12 --extra netvlad --extra demo
-   uv run --no-sync python -m streamlit run app.py --server.address=127.0.0.1 --server.port=8501
-   ```
-
-3. Leave PowerShell running and open [http://127.0.0.1:8501](http://127.0.0.1:8501/) on the same computer. If the browser reports `ERR_CONNECTION_REFUSED`, check that the server is still running and read the PowerShell output.
-
-**Live Demo and map indexing** require an NVIDIA GPU with a CUDA 12.8-compatible driver, the prepared data, and the cached pretrained models. Follow [the team setup guide](README_TEAM.md#set-up-a-new-windows-computer) to populate them before submitting a query. About and saved Results can be browsed without running live inference.
-
-**Access from another device:** teammates can run their own copy or use a host on a trusted private LAN, following [the LAN instructions](README_TEAM.md#launch-and-share). In the LAN setup, teammates use the host computer's LAN IP address.
-
-
-### Run the version with the Localization Challenge
-
-After completing the setup above, run this command from the repository root in PowerShell:
+Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/), then open PowerShell:
 
 ```powershell
-uv run --no-sync python -m streamlit run app_with_challenge.py --server.address=127.0.0.1 --server.port=8503
+git clone https://github.com/yudianke/SALAD_Localization_Demo.git
+cd SALAD_Localization_Demo
+uv python install 3.12
+uv sync --locked --python 3.12 --extra netvlad --extra demo
 ```
 
-Leave PowerShell running and open [http://127.0.0.1:8503](http://127.0.0.1:8503/). Select **Localization Challenge** in the sidebar or click **Try the Localization Challenge** on the **About** page. The challenge uses the prepared St Lucia photos and saved evaluation evidence. It requires no GPU inference.
+The repository is public. Prepared photos and saved evaluation records are included in the repository. **Localization Challenge and saved Results do not run GPU inference**, although the current application still installs the project's Python dependencies. **Live Demo and map indexing additionally require a CUDA-compatible NVIDIA GPU, prepared descriptor indexes, and pretrained model caches.** Follow [Data, indexes, and model weights](README_TEAM.md#data-indexes-and-model-weights) for copying or preparing these assets; do not regenerate the saved evaluation reports just to browse the website.
+
+### Start the website
+
+From the repository root:
+
+```powershell
+.\Start-Website.ps1
+```
+
+The script checks Python, imports, prepared photos and saved reports; reports unavailable CUDA/model/index prerequisites; starts Streamlit on **[http://127.0.0.1:8501/](http://127.0.0.1:8501/)**; and opens your browser after the server is ready. Keep the terminal open. Press **Ctrl+C** to stop the website.
+
+Useful options:
+
+```powershell
+.\Start-Website.ps1 -Check                 # Check without starting a server
+.\Start-Website.ps1 -NoBrowser             # Start without opening a browser
+.\Start-Website.ps1 -Port 8503             # Use another port if 8501 is occupied
+```
+
+If PowerShell blocks scripts, use the existing virtual environment directly:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/start_website.py
+```
+
+A manual equivalent is `uv run --no-sync python -m streamlit run app.py --server.address=127.0.0.1 --server.port=8501`. `app_with_challenge.py` remains a small compatibility entry point for old commands; it runs the same `app.py`. Maintain website changes in `app.py` only.
+
+If the browser says **connection refused**, start the script and use the URL it prints. If the port is occupied, the script does not stop the other process: choose another port or stop your previous server. For access from another device, see the [LAN instructions](README_TEAM.md#launch-and-share); the default launcher deliberately listens only on this computer.
+
+### Run the game locally as a fallback
+
+Install Node.js, then run `wanderer-game/Start-Game.ps1` and open **[http://127.0.0.1:4174/](http://127.0.0.1:4174/)**. See the [game guide](wanderer-game/README.md). For classroom presentation, start and check the local website before class; keep the online game link and its built-in recorded experiment viewer available as a second entry point.
+
+### Integration checks
+
+Run `.\.venv\Scripts\python.exe -m unittest discover -s website-tests -v` for website and launcher tests, and `npm test` inside `wanderer-game` for the game tests. Website tests use the bundled saved data; they do not run GPU inference.
 
 This Python 3.12 project is structured for visual localization. DINOv2-SALAD retrieves candidate reference images, SuperPoint and LightGlue match local features, and RANSAC verifies matches geometrically. NetVLAD serves as the retrieval baseline. The Streamlit demo includes an About walkthrough, live localization, and saved evaluation results.
 
@@ -52,8 +68,8 @@ Use this folder as the working directory for uv commands.
 | `src/salad_localization/matching/` | SuperPoint feature extraction and LightGlue matching |
 | `src/salad_localization/verification/` | RANSAC geometric verification |
 | `src/salad_localization/evaluation.py` | Evaluation and baseline comparison |
-| `app.py` | Streamlit entry point |
-| `app_with_challenge.py` | Streamlit entry point with the Localization Challenge |
+| `app.py` | Canonical Streamlit entry point, including Localization Challenge |
+| `app_with_challenge.py` | Compatibility wrapper for old launch commands |
 
 ## Website walkthrough
 
@@ -62,7 +78,7 @@ Use this folder as the working directory for uv commands.
 | Page | How to use it |
 | --- | --- |
 | **About** | Choose a walkthrough from **Choose a page to learn about**. Follow the numbered instructions and examples, then use **Open Live Demo** when ready. |
-| **Localization Challenge** | Compare a query photo with three reference photos. Choose a candidate, click **Reveal the evidence** to see the SALAD rankings and RANSAC inliers, then click **Next challenge**. Available in `app_with_challenge.py`. |
+| **Localization Challenge** | Compare a query photo with three reference photos. Choose a candidate, click **Reveal the evidence** to see the SALAD rankings and RANSAC inliers, then click **Next challenge**. Included in `app.py` (and the compatibility entry point). |
 | **Live Demo** | Choose **Preset case study → Frame 0**, another prepared frame, or an upload. Select SALAD or NetVLAD and a pipeline, then click **Localize image**. Inspect ranked photos, the selected reference, and runtime. |
 | **Geometric Verification** | Choose **Latest live run** after a GV or AVGR run, or choose **Cached preset**. Select an examined rank, toggle outliers, and inspect the match lines, coverage grids, and decision. |
 | **AVGR** | After a live AVGR run, open **Frozen scoring and thresholds**, then inspect V/N/R/C scores and the actual **D — Adaptive Top-K Search** checkpoints. |

@@ -1,6 +1,11 @@
 """Creative-2 interactive visual localization demo."""
 
+import csv
+import gzip
+import json
+from collections import defaultdict
 from math import exp
+from random import shuffle
 from zipfile import BadZipFile
 
 import pandas as pd
@@ -209,6 +214,7 @@ section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
 
 PAGES = {
     "About": "What the demo does, where it can help, and how to use each page.",
+    "Localization Challenge": "Find the matching street photo and reveal the saved evidence.",
     "Maps": "Build a named reference map from your own route photos.",
     "Live Demo": "Localize a query image against the selected map.",
     "Geometric Verification": "Inspect correspondences, RANSAC decisions, and inlier coverage.",
@@ -260,6 +266,8 @@ def display_rankings(result):
 
 
 def about_page():
+    st.link_button("体验 Wanderer Lost Street · Play the 3D story", "https://yudianke.github.io/SALAD_Localization_Demo/", type="primary")
+    st.caption("A bilingual interactive road story. Opens the online game; no Python or GPU needed to play.")
     st.html("""
     <style>
       .about-panel {
@@ -293,6 +301,10 @@ def about_page():
     st.button(
         "Open Live Demo", type="primary",
         on_click=lambda: st.session_state.update(site_navigation="Live Demo"),
+    )
+    st.button(
+        "Try the Localization Challenge",
+        on_click=lambda: st.session_state.update(site_navigation="Localization Challenge"),
     )
     st.subheader("Where this can help")
     st.write(
@@ -404,6 +416,209 @@ def about_image(path, caption, alt):
         st.image(str(path), caption=caption, alt=alt, width="stretch")
     else:
         st.caption(f"{caption} · Image unavailable in this checkout.")
+
+
+
+LABELS = ("A", "B", "C")
+
+
+@st.cache_data(show_spinner=False)
+def load_challenges(data_dir, candidate_revision, evidence_revision):
+    prepared = data_dir / "prepared"
+    evaluation = data_dir / "evaluation"
+    shortlists = defaultdict(list)
+    with (evaluation / "per_candidate.csv").open(encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            if row["method"] == "salad" and int(row["rank"]) <= 3:
+                shortlists[int(row["query_frame_index"])].append(row)
+
+    rounds = {}
+    for query_id, rows in shortlists.items():
+        if sorted(int(row["rank"]) for row in rows) != [1, 2, 3]:
+            continue
+        gps_matches = [row for row in rows if row["gps_match"] == "True"]
+        verified = [row for row in rows if row["geometry_accepted"] == "True"]
+        if len(gps_matches) != 1 or gps_matches != verified:
+            continue
+        query = prepared / rows[0]["query_image"]
+        references = [prepared / row["database_image"] for row in rows]
+        if not query.is_file() or len(set(references)) != 3:
+            continue
+        if not all(path.is_file() for path in references):
+            continue
+        rounds[query_id] = {"query": query, "candidates": rows}
+
+    wanted = {row["evidence_id"] for round_ in rounds.values() for row in round_["candidates"]}
+    evidence = {}
+    with gzip.open(evaluation / "geometry_evidence.jsonl.gz", "rt", encoding="utf-8") as file:
+        for line in file:
+            pair = json.loads(line)
+            if pair["evidence_id"] in wanted:
+                evidence[pair["evidence_id"]] = pair
+    rounds = {
+        query_id: round_
+        for query_id, round_ in rounds.items()
+        if all(row["evidence_id"] in evidence for row in round_["candidates"])
+    }
+    return rounds, evidence
+
+
+def start_round(query_ids):
+    state = st.session_state
+    deck = list(query_ids)
+    shuffle(deck)
+    if len(deck) > 1 and deck[-1] == state.get("challenge_query"):
+        deck[-1], deck[0] = deck[0], deck[-1]
+    state.challenge_deck = deck
+    state.challenge_round = state.get("challenge_round", 0) + 1
+    next_challenge()
+
+
+def next_challenge():
+    state = st.session_state
+    state.challenge_query = state.challenge_deck.pop()
+    order = list(range(len(LABELS)))
+    shuffle(order)
+    state.challenge_order = order
+    state.challenge_guess = None
+
+
+def match_view(query_path, reference_path, evidence):
+    with Image.open(query_path) as photo:
+        query = ImageOps.contain(photo.convert("RGB"), (560, 360))
+    with Image.open(reference_path) as photo:
+        reference = ImageOps.contain(photo.convert("RGB"), (560, 360))
+    gap = 10
+    offset = query.width + gap
+    canvas = Image.new("RGB", (offset + reference.width, max(query.height, reference.height)), "#101b27")
+    canvas.paste(query, (0, 0))
+    canvas.paste(reference, (offset, 0))
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    query_width, query_height = evidence["query_size_wh"]
+    reference_width, reference_height = evidence["database_size_wh"]
+    points = zip(evidence["query_xy"], evidence["database_xy"], evidence["inlier_mask"], strict=True)
+    for (query_x, query_y), (reference_x, reference_y), inlier in points:
+        if inlier:
+            draw.line(
+                (
+                    query_x * query.width / query_width,
+                    query_y * query.height / query_height,
+                    offset + reference_x * reference.width / reference_width,
+                    reference_y * reference.height / reference_height,
+                ),
+                fill=(95, 251, 166, 200),
+                width=1,
+            )
+    return canvas
+
+
+def show_evidence(data_dir, round_, candidates, evidence, guess, widget_suffix):
+    answer = next(label for label, row in candidates.items() if row["gps_match"] == "True")
+    top = next(label for label, row in candidates.items() if int(row["rank"]) == 1)
+    if guess == answer:
+        st.success(f"Correct. Candidate {answer} is the same place.")
+    else:
+        st.info(f"You chose {guess}. Candidate {answer} is the same place.")
+
+    if top == answer:
+        st.write(f"SALAD ranked {answer} first, and the local feature matches passed geometric verification.")
+    else:
+        st.write(
+            f"SALAD ranked {top} first. Candidate {answer} had enough consistent local feature "
+            "matches to pass geometric verification."
+        )
+    st.dataframe(
+        [
+            {
+                "Candidate": label,
+                "SALAD rank": int(row["rank"]),
+                "Cosine similarity": round(float(row["similarity"]), 4),
+                "RANSAC inliers": evidence[row["evidence_id"]]["inlier_count"],
+                "Passed verification": row["geometry_accepted"] == "True",
+                "GPS match (within 25 m)": row["gps_match"] == "True",
+            }
+            for label, row in candidates.items()
+        ],
+        hide_index=True,
+        width="stretch",
+    )
+    inspected = st.radio(
+        "Inspect matched points",
+        LABELS,
+        index=LABELS.index(answer),
+        horizontal=True,
+        key=f"inspect_{widget_suffix}",
+    )
+    row = candidates[inspected]
+    pair = evidence[row["evidence_id"]]
+    st.image(
+        match_view(round_["query"], data_dir / "prepared" / row["database_image"], pair),
+        caption=f"Query (left) and candidate {inspected} (right). Green lines connect RANSAC inliers.",
+        width="stretch",
+    )
+    st.caption("Recorded St Lucia experiment. GPS proximity supplies the answer label.")
+
+
+def localization_challenge_page():
+    st.subheader("Which reference photo shows the same place?")
+    st.write("Compare road markings, intersections, and building layouts.")
+    data_dir = DATA
+    evaluation = data_dir / "evaluation"
+    try:
+        rounds, evidence = load_challenges(
+            data_dir,
+            (evaluation / "per_candidate.csv").stat().st_mtime_ns,
+            (evaluation / "geometry_evidence.jsonl.gz").stat().st_mtime_ns,
+        )
+    except (OSError, EOFError, KeyError, ValueError, csv.Error):
+        st.error("The saved experiment files could not be read. Run this app from the St Lucia project folder.")
+        return
+    if not rounds:
+        st.info("No playable rounds were found. Check for prepared photos and saved geometric evidence.")
+        return
+
+    state = st.session_state
+    if "challenge_query" not in state:
+        start_round(tuple(rounds))
+    query_id = state.challenge_query
+    round_ = rounds[query_id]
+    suffix = f"{state.challenge_round}_{query_id}"
+    number = len(rounds) - len(state.challenge_deck)
+    st.caption(f"Challenge {number} of {len(rounds)}")
+    st.image(str(round_["query"]), caption="Query photo", width=440)
+    candidates = {
+        label: round_["candidates"][index]
+        for label, index in zip(LABELS, state.challenge_order, strict=True)
+    }
+    for column, (label, row) in zip(st.columns(3), candidates.items(), strict=True):
+        column.image(
+            str(data_dir / "prepared" / row["database_image"]),
+            caption=f"Candidate {label}",
+            width="stretch",
+        )
+
+    guess = state.challenge_guess
+    if guess is None:
+        with st.form(f"challenge_{suffix}"):
+            choice = st.radio("Your choice", LABELS, index=None, horizontal=True, key=f"choice_{suffix}")
+            if st.form_submit_button("Reveal the evidence", type="primary"):
+                if choice is None:
+                    st.info("Choose a candidate to see the evidence.")
+                else:
+                    state.challenge_guess = choice
+                    st.rerun()
+        return
+    show_evidence(data_dir, round_, candidates, evidence, guess, suffix)
+    st.button(
+        "Open Live Demo",
+        on_click=lambda: st.session_state.update(site_navigation="Live Demo"),
+        key="challenge_open_live_demo",
+    )
+    if state.challenge_deck:
+        st.button("Next challenge", on_click=next_challenge, type="primary")
+    else:
+        st.success(f"You completed all {len(rounds)} challenges.")
+        st.button("Start a new round", on_click=start_round, args=(tuple(rounds),), type="primary")
 
 
 
@@ -959,6 +1174,7 @@ st.markdown(
 )
 {
     "About": about_page,
+    "Localization Challenge": localization_challenge_page,
     "Maps": maps_page,
     "Live Demo": live_page,
     "Geometric Verification": geometry_page,

@@ -22,6 +22,12 @@ npm start 默认使用 4173。不要双击 HTML 使用 file:// 打开。更新�
 
 GitHub Pages 的首次开通、自动发布与更新步骤见 [DEPLOYMENT.md](DEPLOYMENT.md)。部署工作流仅发布 `dist`，游戏在访客浏览器中运行。
 
+## 项目网站与游戏
+
+在线游戏：https://yudianke.github.io/SALAD_Localization_Demo/ 。完整实验网站在仓库根目录运行 `./Start-Website.ps1`，默认打开 http://127.0.0.1:8501/ 。首次安装见 [根目录 README](../README.md#quick-start)。
+
+网站首页可打开游戏；游戏结尾的「体验完整实验网站」说明首次安装、启动命令和 GPU 条件，并提供「打开本地网站」按钮。「查看真实实验」仍可在不启动 Python 网站时浏览保存快照。
+
 ## 当前功能
 
 - 连续前进的夜间菜单公路：仅远处路块回收，车与相机不会周期性跳回起点。
