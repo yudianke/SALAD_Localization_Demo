@@ -33,10 +33,10 @@ test('all 27 English assets match the reversed source numbers, exact subtitles a
   assert.equal(dialogueVoice(lines.encounterFirst[0],'en').sourceNumber,27);
   assert.equal(dialogueVoice(lines.avgr[3],'en').sourceNumber,1);
   for(const items of Object.values(lines))for(const line of items){
-    assert.equal(dialogueVoice(line,'zh'),null);
+    assert.equal(dialogueVoice(line,'zh'),dialogueVoice(line,'en'));
     if(line[0]==='TACHYON')assert.ok(dialogueVoice(line,'en'));else assert.equal(dialogueVoice(line,'en'),null);
   }
-  assert.equal(lessonVoices('season','zh'),null);
+  for(const lesson of LESSONS)assert.deepEqual(lessonVoices(lesson.id,'zh'),lessonVoices(lesson.id,'en'));
 });
 
 test('speech pauses at its playhead, resumes without rewinding, and obeys mute mid-sentence',()=>{

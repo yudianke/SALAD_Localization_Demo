@@ -1,11 +1,11 @@
 import {AGNES_VOICE} from './voice-manifest.js';
 
 export function dialogueVoice(line,language){
-  if(language!=='en'||line?.[0]!=='TACHYON')return null;
+  if(!['en','zh'].includes(language)||line?.[0]!=='TACHYON')return null;
   return Object.values(AGNES_VOICE).find(clip=>clip.text===line[1])??null;
 }
 export function lessonVoices(id,language){
-  return language==='en'?Array.from({length:4},(_,index)=>AGNES_VOICE[`${id}.${index}`]):null;
+  return ['en','zh'].includes(language)?Array.from({length:4},(_,index)=>AGNES_VOICE[`${id}.${index}`]):null;
 }
 
 // A separate speech channel: skipping a sentence must not stop music or effects.
