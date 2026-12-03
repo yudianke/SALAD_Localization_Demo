@@ -9,6 +9,8 @@ There are two complementary experiences:
 
 GitHub Pages hosts the game, not the Python website. The complete website runs on your computer; `127.0.0.1` is not a shareable public website address.
 
+The game starts in **English**. Use **中文 / English** on its main menu to switch the entire game, including dialogue, lessons and experiment panels. The choice lasts for the current session; reloading starts in English again. Sound starts muted; enable it at the top right for music and effects.
+
 ### First-time setup (Windows)
 
 Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/), then open PowerShell:

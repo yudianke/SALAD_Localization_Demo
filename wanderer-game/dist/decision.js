@@ -1,3 +1,4 @@
+import {t} from './i18n.js';
 export const CHASE_SECONDS=6;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const gap=(pointer,position,size)=>Math.hypot(Math.max(0,Math.abs(pointer.x-position.x-size.width/2)-size.width/2),Math.max(0,Math.abs(pointer.y-position.y-size.height/2)-size.height/2));
@@ -43,8 +44,8 @@ export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>fa
   const begin=(accessible=false)=>{
     if(disposed||ready||began!==null||isPaused())return;
     began=lastTime=clock();stationary=reduced||accessible;arena.dataset.state='chasing';
-    hint.textContent='导航似乎不太想让你自己决定……';
-    note.textContent=stationary?'稍等 6 秒，导航才肯交还选择权。':'追上它？鼠标越近，它就跑得越快。';
+    hint.textContent=t("导航似乎不太想让你自己决定……");
+    note.textContent=stationary?t("稍等 6 秒，导航才肯交还选择权。"):t("追上它？鼠标越近，它就跑得越快。");
     if(!stationary)detach();
   };
   const move=e=>{
@@ -59,7 +60,7 @@ export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>fa
     position=evadePosition(pointer,bounds(),size,position,0);paint();
   };
   place();button.setAttribute('aria-disabled','true');arena.dataset.state='waiting';
-  note.textContent=reduced?'点击自己的判断，等待导航交还选择权。':'靠近自己的判断试试看；也可使用键盘或触屏。';
+  note.textContent=reduced?t("点击自己的判断，等待导航交还选择权。"):t("靠近自己的判断试试看；也可使用键盘或触屏。");
   button.onpointerdown=e=>{if(e.pointerType!=='mouse')begin(true);};
   button.onkeydown=e=>{if(['Enter',' '].includes(e.key)){if(!ready)e.preventDefault();begin(true);}};
   button.onclick=e=>{if(disposed||isPaused())return;if(!ready){begin(e.detail===0);return;}dispose();commit();};
@@ -75,7 +76,7 @@ export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>fa
     if(layer&&dt>0){position=evadePosition(pointer,bounds(),size,position,dt,now-began);paint();}
     if(now-began>=CHASE_SECONDS){
       dock();ready=true;button.setAttribute('aria-disabled','false');button.classList.add('catchable');
-      arena.dataset.state='ready';hint.textContent='好吧。这次让你自己决定。';note.textContent='按钮回来了。现在可以点击「相信自己的判断」。';
+      arena.dataset.state='ready';hint.textContent=t("好吧。这次让你自己决定。");note.textContent=t("按钮回来了。现在可以点击「相信自己的判断」。");
       if(stationary)button.focus({preventScroll:true});
     }
   },dispose};

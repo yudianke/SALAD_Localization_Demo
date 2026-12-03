@@ -1,3 +1,4 @@
+import {t} from './i18n.js';
 // User-provided local media. Music, engine and dialogue cues use separate channels.
 export class Soundscape {
   constructor(){
@@ -13,7 +14,7 @@ export class Soundscape {
   mute(){this.enabled=false;for(const a of Object.values(this.tracks))a.muted=true;if(this.customMusic)this.customMusic.muted=true;if(this.context)this.master.gain.setTargetAtTime(0,this.context.currentTime,.04);}
   play(a){
     if(this.paused)return;const effectId=this.effectId;
-    const failed=error=>{if(a===this.tracks[this.effect]&&effectId===this.effectId){a.dataset.lastError=error.message;this.stopEffect('failed');this.onError?.('音效未能播放，剧情将继续。');}else if(error.name!=='AbortError')this.onError?.('音频未能播放，请检查浏览器声音权限。');};
+    const failed=error=>{if(a===this.tracks[this.effect]&&effectId===this.effectId){a.dataset.lastError=error.message;this.stopEffect('failed');this.onError?.(t("音效未能播放，剧情将继续。"));}else if(error.name!=='AbortError')this.onError?.(t("音频未能播放，请检查浏览器声音权限。"));};
     try{a.play()?.catch(failed);}catch(error){failed(error);}
   }
   stop(a,reset=true){a.pause();if(reset&&a.currentTime>0)a.currentTime=0;}
@@ -30,7 +31,7 @@ export class Soundscape {
     return new Promise(resolve=>{
       this.effectDone=resolve;this.effectElapsed=0;
       a.onended=()=>{if(this.effectId===id)this.stopEffect('ended');};
-      a.onerror=()=>{if(this.effectId===id){a.dataset.lastError=a.error?.message||'media error';this.stopEffect('failed');this.onError?.('音效加载失败，剧情将继续。');}};
+      a.onerror=()=>{if(this.effectId===id){a.dataset.lastError=a.error?.message||'media error';this.stopEffect('failed');this.onError?.(t("音效加载失败，剧情将继续。"));}};
       a.onplaying=()=>{a.dataset.cueState='playing';};
       // Some media backends can abort/stall without delivering ended. A short
       // effect must never permanently lock the story; pause freezes this clock.
@@ -42,7 +43,7 @@ export class Soundscape {
     if(a.loop)return;
     if(a.ended){this.stopEffect('ended');return;}
     const duration=Number.isFinite(a.duration)?a.duration:7;
-    if(this.effectElapsed>duration+3){this.stopEffect('timeout');this.onError?.('音效播放中断，已继续剧情。');}
+    if(this.effectElapsed>duration+3){this.stopEffect('timeout');this.onError?.(t("音效播放中断，已继续剧情。"));}
   }
   stopEffect(reason='stopped'){
     clearInterval(this.effectTimer);this.effectTimer=null;
