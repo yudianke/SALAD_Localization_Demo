@@ -1,5 +1,6 @@
 import {t} from './i18n.js';
 export const CHASE_SECONDS=6;
+export const CHASE_START_TRAVEL=48;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const gap=(pointer,position,size)=>Math.hypot(Math.max(0,Math.abs(pointer.x-position.x-size.width/2)-size.width/2),Math.max(0,Math.abs(pointer.y-position.y-size.height/2)-size.height/2));
 const limits=(bounds,size)=>{
@@ -25,8 +26,8 @@ export function evadePosition(pointer,bounds,button,previous,dt=1/60,phase=0){
   return {x:nextX,y:nextY,vx,vy};
 }
 
-export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>false}){
-  let began=null,lastTime=clock(),ready=false,disposed=false,stationary=reduced;
+export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>false,initialPointer=null}){
+  let began=null,lastTime=clock(),ready=false,disposed=false,stationary=reduced,armed=!initialPointer;
   let position={x:0,y:0,vx:-.8,vy:-.6},pointer={x:-1000,y:-1000},size={width:210,height:48},layer=null;
   const home=button.parentElement,hint=arena.querySelector('[data-decision-hint]'),note=arena.querySelector('[data-decision-note]');
   const bounds=()=>({width:window.innerWidth,height:window.innerHeight});
@@ -51,6 +52,11 @@ export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>fa
   const move=e=>{
     if(e.pointerType!=='mouse'||ready||disposed||isPaused())return;
     pointer={x:e.clientX,y:e.clientY};
+    // A reveal click or tiny cursor drift must not launch the next screen's chase.
+    if(!armed){
+      if(Math.hypot(pointer.x-initialPointer.x,pointer.y-initialPointer.y)<CHASE_START_TRAVEL)return;
+      armed=true;
+    }
     if(began===null){const rect=button.getBoundingClientRect();if(gap(pointer,{x:rect.left,y:rect.top},rect)<220)begin();}
   };
   const resize=()=>{
@@ -76,7 +82,7 @@ export function mountDecision(arena,button,{clock,reduced,commit,isPaused=()=>fa
     if(layer&&dt>0){position=evadePosition(pointer,bounds(),size,position,dt,now-began);paint();}
     if(now-began>=CHASE_SECONDS){
       dock();ready=true;button.setAttribute('aria-disabled','false');button.classList.add('catchable');
-      arena.dataset.state='ready';hint.textContent=t("好吧。这次让你自己决定。");note.textContent=t("按钮回来了。现在可以点击「相信自己的判断」。");
+      arena.dataset.state='ready';hint.textContent=t("好吧。这次让你自己决定。");note.textContent=t("开个玩笑，不过你真的要相信自己吗？");
       if(stationary)button.focus({preventScroll:true});
     }
   },dispose};

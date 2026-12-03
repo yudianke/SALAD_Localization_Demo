@@ -42,7 +42,7 @@ const chinese={
   '离家出走？只是兜个风。':'Running away? Just taking a drive.','收集沿途的三个地标。':'Photograph three landmarks along the way.',
   '让今天留下点记忆。':'Make a memory of today.','在这之后，他又拍了很多照片。':'He took many more photos after that.',
   '更多街角，更多水塔。一个也没记住怎么回去。':'More corners. More towers. Still no idea how to get home.',
-  '同一座城，另一副面孔。':'Same city. A different face.','一整天的照片。一辆迷路的车。':'A day full of photos. One lost car.',
+  '同一座城，另一副面孔。':'Same city. A different face.',
   '导航终点：底片 17 的水塔':'Destination: the water tower in photo 17','水塔很像，旁边的小建筑却不一样。':'The tower looks familiar. Its neighbours do not.',
   'RETURN ROUTE / 归途':'THE ROUTE HOME','水塔 → 甜甜圈店 → 家 · 沿预设路线行驶':'Water tower → Donut shop → Home · Following a scripted route',
   'MOON DONUTS / 熟悉的街角':'MOON DONUTS / A FAMILIAR CORNER','认出熟悉的甜甜圈店。':'That familiar donut shop.','HOME / 终于到家':'HOME, AT LAST','还是那扇熟悉的门。':'The same familiar door.',
@@ -75,16 +75,15 @@ const chinese={
   '午后 / 水塔街区':'Afternoon / Tower district','午后 / 旧商业街':'Afternoon / Old high street','傍晚 / 路口':'Evening / Junction',
   '你的原选择 · 未执行':'Your original choice · Not executed','导航强制接管 · 已执行':'Navigation override · Executed',
   '选择权已被偷走。非常「智能」的导航。':'Your choice was stolen. Very “smart” navigation.','收到。让导航带路。':'Understood. Let navigation lead.',
-  '剧情恶作剧 · 本段固定驶向错误地点，不代表模型实测。':'Story prank · This wrong turn is scripted, not a measured model result.',
   '你点了「相信自己」 → 导航却替你选了 NetVLAD！':'You chose “Trust myself” → Navigation chose NetVLAD for you!',
   '按钮被调包：最终执行底片 17，驶向错误的水塔。':'The buttons swapped. Photo 17 wins. Off to the wrong water tower.',
   '已相信 NetVLAD → 执行底片 17':'Trusting NetVLAD → Following photo 17','导航要带我们去它选中的水塔了……':'Navigation is taking us to its chosen water tower…',
-  '相信导航，还是相信自己？':'Trust navigation, or trust yourself?','你觉得，我们在哪？':'Where do you think we are?',
+  '这是哪里来着？':'Where was this again?','你觉得，我们在哪？':'Where do you think we are?',
   '先看水塔，再看它的邻居。':'Look at the tower. Then its neighbours.',
   '照片已经选好。现在决定：让谁来带路？':'You picked a photo. Now decide: who gets to lead?',
   '先凭直觉选择一张白天照片，再查看导航的判断。':'Pick a daytime photo on instinct, then reveal navigation’s choice.',
   '角度不同也可能是同一地点；外形相似也可能来自另一条街。':'A new angle can show the same place. A familiar shape can belong to another street.',
-  '教学模拟 · 非模型实测':'Teaching illustration · Not a model test','WHAT WE SEE / 现在':'WHAT WE SEE',
+  '教学模拟 · 非模型实测':'Teaching illustration · Not a model test','我们现在所看到的景象':'The scene we see right now',
   '夜间水塔与旁边的红砖修理铺':'Night view of the water tower and neighbouring red-brick repair shop',
   '夜间视角 · 六张候选来自一整天的相册':'Night view · Six candidates from a day of photos','示意分数 ':'Illustrative score ','模型首选':'Model’s top pick',
   'FINAL DECISION / 谁来带路？':'FINAL DECISION / WHO LEADS?','NetVLAD 选择底片 17；你选择了':'NetVLAD chose photo 17; you chose ',
@@ -97,7 +96,8 @@ const chinese={
   '稍等 6 秒，导航才肯交还选择权。':'Give navigation six seconds to return control.','追上它？鼠标越近，它就跑得越快。':'Catch it? The closer your cursor, the faster it runs.',
   '点击自己的判断，等待导航交还选择权。':'Choose “Trust myself” and wait for navigation to return control.',
   '靠近自己的判断试试看；也可使用键盘或触屏。':'Move towards “Trust myself”, or use the keyboard or touchscreen.',
-  '好吧。这次让你自己决定。':'Fine. You decide this time.','按钮回来了。现在可以点击「相信自己的判断」。':'The button is back. You can now choose “Trust myself”.',
+  '好吧。这次让你自己决定。':'Fine. You decide this time.','开个玩笑，不过你真的要相信自己吗？':'Just kidding, but are you really gonna trust yourself?',
+  'NetVLAD 面临挑战的场景':'Scenes that challenge NetVLAD',
   '动态教学示意 · 未运行模型':'Animated illustration · No model inference','REFERENCE / 变化之前':'REFERENCE / BEFORE',
   '：变化前的参考视图':': reference view before the change','主画面：场景实时变化':'Main view: the scene changes live',
   '上一幕':'Previous','重播这一幕':'Replay scene','场景线索':'Scene clues',
@@ -146,7 +146,7 @@ const chinese={
   ' 提取画面特征，':' extracts visual features. ',
   ' 聚合成用于地点检索的“视觉指纹”。':' aggregates them into a “visual fingerprint” for place retrieval.',
   '对比经典方法 ':'Compare it with the classic ',
-  '：天黑了，还能认出同一条街吗？':': can it recognise the same street after dark?',
+  '天黑了，还能认出同一条街吗？':'Can we still recognise the same street after dark?',
   '视觉地点识别 · 教学剧情模拟':'Visual place recognition · An illustrated story',
   '夜路暂时关闭':'The road is temporarily closed','3D 场景未能加载，请使用支持 WebGL 的浏览器并通过本地服务器打开。':'The 3D scene could not load. Use a WebGL-capable browser and open the game through a web server.','重新加载':'Reload'
 };
@@ -158,10 +158,10 @@ const english={
   'AFTER HOURS / 23:47':'入夜之后 / 23:47','A VERY GOOD DAY / 10:24':'美好的一天 / 10:24','YOUR MEMORY':'你的记忆','MEMORY SAVED · ':'记忆已保存 · ',
   'MEMORY':'记忆','YOUR FRAME / YOUR MEMORY':'你的取景 / 你的记忆','EVIDENCE BEFORE CONFIDENCE':'先看证据，再谈信心','AVGR / KNOW WHEN TO STOP':'AVGR / 知道何时停止',
   'TOP 1':'候选 1','TOP 2':'候选 2','TOP 3':'候选 3','TOP 4':'候选 4','TOP 5':'候选 5',
-  'NOT A WORRY IN THE WORLD.':'潇洒上路，无忧无虑。','CHAPTER 01 / DAYLIGHT':'第一章 / 白天','A VERY GOOD DAY':'美好的一天','CHAPTER 02 / AFTER HOURS':'第二章 / 入夜之后',"I'M LOST.":'我迷路了。',
+  'NOT A WORRY IN THE WORLD.':'潇洒上路，无忧无虑。','CHAPTER 01 / DAYLIGHT':'第一章 / 白天','A VERY GOOD DAY':'美好的一天','CHAPTER 02 / AFTER HOURS':'第二章 / 入夜之后',
   'UNEXPECTED ENCOUNTER':'意料之外的相遇','AGNES TACHYON':'爱丽速子','RESEARCHER / PROBABLY':'研究者 / 大概吧',
   'A SMALL EXPERIMENT IN FINDING YOUR WAY':'一场寻找归途的小实验','HOME, AT LAST.':'终于，到家了。','ENGINE IDLING':'引擎怠速中','FROM THE STORY TO THE EVIDENCE':'从故事走向证据',
-  'DRIVER · LITERALLY LOST':'驾驶者 · 真的迷路了','AGNES TACHYON · UNEXPECTED RESEARCHER':'爱丽速子 · 意外出现的研究者','ONBOARD SYSTEM':'车载系统',
+  'AGNES TACHYON · UNEXPECTED RESEARCHER':'爱丽速子 · 意外出现的研究者','ONBOARD SYSTEM':'车载系统',
   'RYAN':'瑞恩','TACHYON':'爱丽速子','SYSTEM':'系统',
   'NETVLAD / CLASSIC EDITION':'NETVLAD / 经典版','DINOv2-SALAD / CONTEXT MATTERS':'DINOv2-SALAD / 周围环境很重要','RANK ':'排名 ',
   'AGNES / FIELD NOTES · ':'速子 / 实地笔记 · ','THE BUS IS NOT THE PLACE.':'公交车不是这个地点。','SAME CORNER. DIFFERENT LIGHT.':'同一街角，不同光线。','SPRING BECOMES WINTER.':'春去冬来。','SAME SIGN. WRONG STREET.':'招牌相同，街道不对。',
@@ -174,7 +174,6 @@ export const messages=Object.freeze(Object.fromEntries([
   ...Object.entries(english).map(([en,zh])=>[en,{en,zh}])
 ]));
 // These source labels originally contained both languages; neither mode repeats them.
-Object.assign(messages['WHAT WE SEE / 现在'],{zh:'眼前的景象'});
 Object.assign(messages['REFERENCE / 变化之前'],{zh:'参考图 / 变化之前'});
 Object.assign(messages['FINAL DECISION / 谁来带路？'],{zh:'最后决定 / 谁来带路？'});
 Object.assign(messages['RETURN ROUTE / 归途'],{zh:'归途'});

@@ -51,11 +51,17 @@ test('retrieval renders one language before and after revealing navigation, incl
     };
     openRetrieval({method:'netvlad',ui,photos:Array(6).fill('photo.jpg'),query:'night.jpg',sound:{click(){}},setActivity(){}});
     assert.ok(ui.value.includes(t('你觉得，我们在哪？')));
+    assert.doesNotMatch(ui.value,/class="candidate model-top /,'navigation has not been revealed yet');
+    assert.ok(ui.value.includes('navigation-reveal-footer'));
     if(language==='en')assert.doesNotMatch(ui.value,/\p{Script=Han}/u);
     ui.querySelector('place-0').onclick();ui.querySelector('#confirm-choice').onclick();
+    assert.ok(ui.value.includes(t('这是哪里来着？')));
+    assert.match(ui.value,/class="candidate model-top [^"]*" data-place="3"/,'highlight navigation’s top candidate, not the player’s choice');
     assert.ok(ui.value.includes(t('相信自己的判断')));assert.ok(ui.value.includes('model-top-score'));
     assert.ok(ui.value.includes(t('示意分数 ')));
     if(language==='en')assert.doesNotMatch(ui.value,/\p{Script=Han}/u);
+    openRetrieval({method:'salad',ui,photos:Array(6).fill('photo.jpg'),query:'night.jpg',sound:{click(){}},setActivity(){}});
+    assert.match(ui.value,/class="candidate model-top [^"]*" data-place="1"/,'SALAD highlights its own top candidate');
   }
   setLanguage('en');
 });

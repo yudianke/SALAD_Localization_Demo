@@ -82,3 +82,13 @@ html[lang="en"] .lesson-heading h2{max-width:780px}
 
 .language-toggle{align-self:flex-start;width:auto}
 .menu:has(#menu-sound-hint:not([hidden])) .film-label{visibility:hidden}
+
+/* Reveal on the left; the next screen's personal choice stays on the right. */
+.memory-console .navigation-reveal-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.navigation-reveal-footer #confirm-choice{grid-column:1;grid-row:1;justify-self:start;max-width:100%;white-space:normal}
+.navigation-reveal-footer #selection-note{grid-column:2;grid-row:1;text-align:right;justify-self:end}
+.memory-console .candidate.model-top{border-color:#69dda0;box-shadow:inset 0 0 0 1px #69dda0}
+.memory-console .candidate.model-top.selected{border-color:#69dda0;box-shadow:inset 0 0 0 1px #69dda0,0 0 0 2px #edecb1}
+.lesson-heading .lesson-scene-title{font-size:19px;font-weight:500;line-height:1.35;margin:0 0 14px;color:#e3e4d4}
+.chapter strong{max-width:1000px;margin:12px auto 0;padding:0 24px;line-height:1.15;text-wrap:balance}
+@media(max-width:760px){.memory-console .navigation-reveal-footer{gap:16px}.navigation-reveal-footer #confirm-choice{font-size:13px;padding:12px 10px}.navigation-reveal-footer #selection-note{font-size:11px}.lesson-heading .lesson-scene-title{font-size:15px;margin-bottom:10px}}

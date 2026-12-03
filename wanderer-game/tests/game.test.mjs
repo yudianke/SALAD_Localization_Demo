@@ -19,7 +19,7 @@ test('coverage uses occupied cells and only inliers, including image boundaries'
   assert.equal(coverage([[0,0],[1,1],[400,400],[200,200]],[true,true,true,false],[400,400]),2/16);
 });
 test('all dialogue speakers are known and narrative ends at home',()=>{
-  for(const items of Object.values(lines))for(const [speaker,en,zh] of items){assert.ok(roles[speaker]);assert.ok(en.length);assert.ok(zh.length);}
+  for(const items of Object.values(lines))for(const [speaker,en,zh] of items){assert.ok(Object.hasOwn(roles,speaker));assert.ok(en.length);assert.ok(zh.length);}
   assert.ok(route.indexOf('geometry')>route.indexOf('salad'));assert.ok(route.indexOf('home')>route.indexOf('budget'));assert.equal(route.at(-1),'ending');
 });
 test('recorded evidence has valid images, full point pairs, and consistent metrics',async()=>{

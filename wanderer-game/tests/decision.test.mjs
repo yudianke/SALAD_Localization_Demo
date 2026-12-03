@@ -26,7 +26,7 @@ test('escape stays on screen without corner teleports and can leave the footer',
   }
 });
 
-function fixture(reduced=false){
+function fixture(reduced=false,initialPointer=null){
   let now=0,commits=0,paused=false;
   const originalWindow=globalThis.window,originalDocument=globalThis.document,listeners=new Map();
   const element=()=>({style:{},dataset:{},attributes:{},children:[],hidden:false,className:'',classes:new Set(),
@@ -42,7 +42,7 @@ function fixture(reduced=false){
   button.getBoundingClientRect=()=>({left:button.parentElement===slot?600:Number.parseFloat(button.style.left),top:button.parentElement===slot?500:Number.parseFloat(button.style.top),width:210,height:48});
   globalThis.document={body,createElement:make};
   globalThis.window={innerWidth:1280,innerHeight:720,addEventListener(type,fn){if(!listeners.has(type))listeners.set(type,new Set());listeners.get(type).add(fn);},removeEventListener(type,fn){listeners.get(type)?.delete(fn);}};
-  const control=mountDecision(arena,button,{clock:()=>now,reduced,isPaused:()=>paused,commit:()=>commits++});
+  const control=mountDecision(arena,button,{clock:()=>now,reduced,isPaused:()=>paused,initialPointer,commit:()=>commits++});
   return {arena,slot,button,body,control,listeners,commits:()=>commits,time:t=>now=t,pause:v=>paused=v,
     move(x,y){for(const fn of listeners.get('pointermove')||[])fn({pointerType:'mouse',clientX:x,clientY:y});},
     restore(){control.dispose();globalThis.window=originalWindow;globalThis.document=originalDocument;}
@@ -65,6 +65,18 @@ test('the original button returns automatically only after six seconds of pursui
     assert.equal(f.button.style.left,'');assert.equal(f.button.style.top,'');
     f.button.onclick({detail:1});assert.equal(f.commits(),1);assert.equal(f.button.onclick,null);
     assert.ok([...f.listeners.values()].every(set=>set.size===0));
+  }finally{f.restore();}
+});
+
+test('the reveal click and incidental pointer drift cannot immediately trigger pursuit',()=>{
+  const f=fixture(false,{x:620,y:510});try{
+    f.time(30);f.control.update();assert.equal(f.arena.dataset.state,'waiting');
+    f.move(620,510);f.move(640,520);f.move(660,510);
+    assert.equal(f.arena.dataset.state,'waiting','even a nearby button waits for deliberate travel');
+    assert.equal(f.body.children.length,0);
+    f.move(680,510);assert.equal(f.arena.dataset.state,'chasing');
+    f.time(35.99);f.control.update();assert.equal(f.arena.dataset.state,'chasing');
+    f.time(36);f.control.update();assert.equal(f.arena.dataset.state,'ready');
   }finally{f.restore();}
 });
 

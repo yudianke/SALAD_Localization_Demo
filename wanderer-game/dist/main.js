@@ -18,7 +18,7 @@ const toast=text=>{clearTimeout(toastTimer);$('#toast').textContent=text;$('#toa
 sound.onError=toast;
 function hideAlert(){sound.stopEffect();$('#alert-mark').hidden=true;document.body.dataset.cue='quiet';}
 world.onFrame=()=>{activity?.update();const mark=$('#alert-mark');if(!mark.hidden){const p=world.ryanScreenPoint();mark.style.left=p.x+'px';mark.style.top=p.y+'px';mark.style.visibility=p.visible?'visible':'hidden';}$('#camera-caption').textContent=['menu','carefree'].includes(stage)?`${t("CINEMATIC / ")}${t(world.shotName||'NIGHT DRIVE')}`:'';const view=$('#photo-view');world.photoFrame=view?.getBoundingClientRect();const zoom=$('#photo-zoom');if(zoom&&document.activeElement!==zoom)zoom.value=world.photoAim.fov;};
-function chapter(kicker,title){clearTimeout(chapterTimer);$('#chapter').innerHTML=`${kicker}<strong>${title}</strong>`;$('#chapter').classList.add('show');chapterTimer=setTimeout(()=>$('#chapter').classList.remove('show'),2800);}
+function chapter(kicker,title){clearTimeout(chapterTimer);$('#chapter').innerHTML=`${kicker}<strong>${title}</strong>`;$('#chapter').classList.add('show');chapterTimer=setTimeout(()=>$('#chapter').classList.remove('show'),4600);}
 function setSoundUI(){$('#sound').textContent=sound.enabled?t("声音 ON"):t("声音 OFF");$('#sound').setAttribute('aria-label',sound.enabled?t("关闭声音"):t("打开声音"));$('#sound').classList.toggle('sound-recommended',!sound.enabled);const hint=$('#menu-sound-hint');if(hint)hint.hidden=sound.enabled;}
 async function toggleSound(){if(sound.enabled)sound.mute();else try{await sound.enable();}catch{toast(t("浏览器未能开启声音；可以静音继续游戏。"));}setSoundUI();}
 $('#sound').onclick=toggleSound;
@@ -30,7 +30,7 @@ function album(){return `<div class="album">${playerPhotos.slice(0,collected).ma
 function paintDialogue(){
   if(!cursor?.current)return;
   const [who]=cursor.current;
-  $('#speaker').textContent=t(who);$('#speaker-role').textContent=t(roles[who]);
+  $('#speaker').textContent=t(who);$('#speaker-role').textContent=t(roles[who]);$('#speaker-role').hidden=!roles[who];
   $('#dialogue-text').textContent=cursor.text.slice(0,cursor.visible);
   $('#line-count').textContent=`${String(cursor.index+1).padStart(2,'0')} / ${String(cursor.items.length).padStart(2,'0')}`;
   $('#dialogue-hint').innerHTML=cursor.complete?`${t('点击或空格继续')} <b>◆</b>`:t('点击显示全部');
@@ -121,7 +121,7 @@ async function startStory(){
     }
     stageSet('carefree');ui.innerHTML=`<div class="film-caption"><span>${t("NOT A WORRY IN THE WORLD.")}</span><p>${t("在这之后，他又拍了很多照片。")}<br>${t("更多街角，更多水塔。一个也没记住怎么回去。")}</p></div>`;
     await act(world.driveAway());await act(sleep(800));
-    stageSet('lost');await act(cut(()=>{sound.stopEffect();world.setNight(true);world.arrive(127);hud(t("同一座城，另一副面孔。"),t("一整天的照片。一辆迷路的车。"));}));sound.setScene('lost');chapter(t("CHAPTER 02 / AFTER HOURS"),t("I'M LOST."));await act(sleep(2000));await act(say(lines.lost));
+    stageSet('lost');await act(cut(()=>{sound.stopEffect();world.setNight(true);world.arrive(127);hud(t("同一座城，另一副面孔。"),t("用照片，找回家的路。"));}));sound.setScene('lost');chapter(t("CHAPTER 02 / AFTER HOURS"),t("天黑了，还能认出同一条街吗？"));await act(sleep(4200));await act(say(lines.lost));
     await act(retrieval('netvlad'));await act(cut(()=>{world.arrive(312);hud(t("导航终点：底片 17 的水塔"),t("水塔很像，旁边的小建筑却不一样。"));}));await act(say(lines.wrong));
     stageSet('arrival');sound.setScene('encounter');world.showTachyon(false);ui.innerHTML='';
     document.body.dataset.cue='laugh';await act(Promise.all([sound.playEffect('laugh'),say(lines.laugh,{focus:'RYAN',cutCamera:true,shot:1})]));
