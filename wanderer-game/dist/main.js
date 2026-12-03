@@ -4,6 +4,7 @@ import {RoadWorld,PLACES,MEMORIES} from './world.js';
 import {openRetrieval} from './retrieval.js';
 import {openTeaching} from './teaching.js';
 import {Soundscape} from './audio.js';
+import {dialogueVoice} from './voice.js';
 import {lines,roles,DialogueCursor,adaptiveDecision} from './story.js';
 import {openLab,drawPairs,loadImage,escapeHTML} from './evidence.js';
 
@@ -37,10 +38,11 @@ function paintDialogue(){
 }
 function say(items,{onFirstClick=null,focus=null,cutCamera=false,shot=null,preserveCamera=false}={}){
   dialogueClick=onFirstClick;dialogue.hidden=false;cursor=new DialogueCursor(items,getLanguage());cursor.preserveCamera=preserveCamera;if(!preserveCamera)world.directDialogue(focus||items[0][0],{force:cutCamera,index:shot});if(reduced)cursor.tick(1000);paintDialogue();clearInterval(typingTimer);
+  sound.voice.play(dialogueVoice(cursor.current,cursor.language));
   typingTimer=setInterval(()=>{if(!paused&&cursor&&!cursor.complete){cursor.tick();paintDialogue();}},25);
   return new Promise(resolve=>{sayResolve=resolve;});
 }
-function advance(){if(paused||!cursor||dialogue.hidden)return;const click=dialogueClick;dialogueClick=null;click?.();sound.click();const result=cursor.advance();if(result==='done'){dialogue.hidden=true;cursor=null;clearInterval(typingTimer);const resolve=sayResolve;sayResolve=null;resolve?.();}else{if(result==='next'&&!cursor.preserveCamera)world.directDialogue(cursor.current[0]);paintDialogue();}}
+function advance(){if(paused||!cursor||dialogue.hidden)return;const click=dialogueClick;dialogueClick=null;click?.();sound.click();const result=cursor.advance();if(result==='done'){sound.voice.stop();dialogue.hidden=true;cursor=null;clearInterval(typingTimer);const resolve=sayResolve;sayResolve=null;resolve?.();}else{if(result==='next'){sound.voice.play(dialogueVoice(cursor.current,cursor.language));if(!cursor.preserveCamera)world.directDialogue(cursor.current[0]);}paintDialogue();}}
 dialogue.onclick=advance;
 
 function showMenu(){

@@ -7,6 +7,7 @@ export function setLanguage(value){
   language=value;
 }
 const chinese={
+  '配音暂不可用，字幕和教学会继续。':'Voice unavailable. Subtitles and the lesson will continue.',
   '。':'.',
   '声音 ON':'Sound ON','声音 OFF':'Sound OFF','关闭声音':'Mute sound','打开声音':'Enable sound','暂停 / ESC':'Pause / ESC',
   '建议开启声音':'Better with sound','点击右上角「声音 OFF」，':'Click “Sound OFF” at the top right,','让音乐与音效陪你上路。':'and take the music on the road.',

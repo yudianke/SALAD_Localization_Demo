@@ -49,9 +49,9 @@ export class LessonScenes {
     const positions=[];for(let i=0;i<160;i++)positions.push((i*17%67)-30,3+i%17,(i*13%43)-20);
     const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));this.flakes=new T.Points(geo,new T.PointsMaterial({color:0xe6e6d8,size:.12,transparent:true,opacity:0}));this.group.add(this.flakes);
   }
-  start(index){this.index=index;this.started=this.world.elapsed;this.group.visible=true;this.update(0);}
-  stop(){this.group.visible=false;}
-  get progress(){return Math.min(1,Math.max(0,(this.world.elapsed-this.started)/this.duration));}
+  start(index){this.progressSource=null;this.index=index;this.started=this.world.elapsed;this.group.visible=true;this.update(0);}
+  stop(){this.progressSource=null;this.group.visible=false;}
+  get progress(){return this.progressSource?this.progressSource():Math.min(1,Math.max(0,(this.world.elapsed-this.started)/this.duration));}
   update(progress=this.progress){
     const w=this.world,p=w.reducedMotion?(progress<.5?0:1):progress,id=LESSONS[this.index].id;
     this.phase=progress<.28?0:progress<.72?1:2;
